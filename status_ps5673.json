@@ -1,16 +1,16 @@
 {
   "account": "PS5673",
-  "timestamp": "2026-12-03 09:14:19 IST",
+  "timestamp": "2026-12-03 09:15:20 IST",
   "bot_running": true,
-  "total_value": 6207763.53,
-  "today_pnl": 4522.24,
+  "total_value": 6208442.42,
+  "today_pnl": 4204.27,
   "today_pnl_pct": 0.07,
   "liquidcase": {
     "quantity": 49843,
     "free_quantity": 0,
-    "price": 117.21,
-    "value": 5842098.03,
-    "pct": 94.11
+    "price": 117.23,
+    "value": 5843094.89,
+    "pct": 94.12
   },
   "slots": {
     "total": 6,
@@ -31,10 +31,10 @@
       "symbol": "GOLDBEES",
       "quantity": 3533,
       "avg": 111.21,
-      "ltp": 103.5,
-      "value": 365665.5,
-      "pnl": 4522.24,
-      "pnl_pct": 1.25,
+      "ltp": 103.41,
+      "value": 365347.53,
+      "pnl": 4204.27,
+      "pnl_pct": 1.16,
       "unrealised_pnl": -27230.89,
       "unrealised_pnl_pct": -6.93,
       "strategy": "active",
@@ -50,9 +50,9 @@
       "quantity": 49843,
       "pledged": 47625,
       "avg": 114.62,
-      "ltp": 117.21,
+      "ltp": 117.23,
       "invested": 5713012.58,
-      "value": 5842098.03,
+      "value": 5843094.89,
       "pnl": 129085.45,
       "pnl_pct": 2.26,
       "day_pnl": 0.0,
@@ -162,9 +162,9 @@
       "quantity": 3533,
       "pledged": 0,
       "avg": 111.21,
-      "ltp": 103.5,
+      "ltp": 103.41,
       "invested": 392896.39,
-      "value": 365665.5,
+      "value": 365347.53,
       "pnl": -27230.89,
       "pnl_pct": -6.93,
       "day_pnl": 4522.24,
@@ -174,8 +174,8 @@
   ],
   "equity_summary": {
     "total_invested": 12573539.01,
-    "total_cur_val": 12567894.99,
-    "total_pnl": -5644.02,
+    "total_cur_val": 12568573.88,
+    "total_pnl": -4965.13,
     "total_pnl_pct": -0.04,
     "day_pnl": 9380.81,
     "day_pnl_pct": 0.07,
@@ -198,45 +198,45 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": null,
-      "change_pct": null,
-      "williams_r": -24.87,
+      "ltp": 797.62,
+      "change_pct": 0.49,
+      "williams_r": -10.21,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": null,
-      "change_pct": null,
-      "williams_r": -34.14,
+      "ltp": 662.72,
+      "change_pct": 0.61,
+      "williams_r": -29.18,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "HDFCSML250",
-      "ltp": null,
-      "change_pct": null,
-      "williams_r": -15.88,
+      "ltp": 182.71,
+      "change_pct": 0.44,
+      "williams_r": -9.33,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "NIFTYBEES",
-      "ltp": null,
-      "change_pct": null,
-      "williams_r": -44.15,
+      "ltp": 294.79,
+      "change_pct": 0.73,
+      "williams_r": -32.09,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "GOLDBEES",
-      "ltp": null,
-      "change_pct": null,
-      "williams_r": -83.02,
+      "ltp": 103.41,
+      "change_pct": 1.16,
+      "williams_r": -71.85,
       "is_held": true,
       "avg_price": 111.21,
       "strategy": "active"
@@ -246,22 +246,22 @@
   "orders": [],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25779.85,
+      "ltp": 25797.0,
       "prev_close": 25670.0,
-      "change": 109.85,
-      "change_pct": 0.43,
+      "change": 127.0,
+      "change_pct": 0.49,
       "open": 25779.85,
-      "high": 25779.85,
-      "low": 25779.85
+      "high": 25816.05,
+      "low": 25754.65
     },
     "INDIA VIX": {
-      "ltp": 16.1,
+      "ltp": 15.31,
       "prev_close": 16.1,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "open": null,
-      "high": null,
-      "low": null
+      "change": -0.79,
+      "change_pct": -4.91,
+      "open": 16.1,
+      "high": 16.1,
+      "low": 14.53
     }
   },
   "mf_holdings": [
@@ -391,6 +391,6 @@
     }
   },
   "available_cash": 32174.2,
-  "available_margin": 4546814.11,
+  "available_margin": 4537379.23,
   "available_margin_note": null
 }
