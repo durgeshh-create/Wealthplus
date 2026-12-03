@@ -1,16 +1,16 @@
 {
   "account": "PS5673",
-  "timestamp": "2026-12-03 09:08:05 IST",
+  "timestamp": "2026-12-03 09:09:07 IST",
   "bot_running": true,
-  "total_value": 6203241.29,
-  "today_pnl": 0.0,
-  "today_pnl_pct": 0.0,
+  "total_value": 6207763.53,
+  "today_pnl": 4522.24,
+  "today_pnl_pct": 0.07,
   "liquidcase": {
     "quantity": 49843,
     "free_quantity": 0,
     "price": 117.21,
     "value": 5842098.03,
-    "pct": 94.18
+    "pct": 94.11
   },
   "slots": {
     "total": 6,
@@ -31,10 +31,10 @@
       "symbol": "GOLDBEES",
       "quantity": 3533,
       "avg": 111.21,
-      "ltp": 102.22,
-      "value": 361143.26,
-      "pnl": 0.0,
-      "pnl_pct": 0.0,
+      "ltp": 103.5,
+      "value": 365665.5,
+      "pnl": 4522.24,
+      "pnl_pct": 1.25,
       "unrealised_pnl": -31753.13,
       "unrealised_pnl_pct": -8.08,
       "strategy": "active",
@@ -114,13 +114,13 @@
       "quantity": 10009,
       "pledged": 0,
       "avg": 99.91,
-      "ltp": 100.78,
+      "ltp": 100.56,
       "invested": 999999.19,
-      "value": 1008707.02,
-      "pnl": 8707.83,
-      "pnl_pct": 0.87,
-      "day_pnl": 0.0,
-      "day_pnl_pct": 0.0,
+      "value": 1006505.04,
+      "pnl": 6505.85,
+      "pnl_pct": 0.65,
+      "day_pnl": -2201.98,
+      "day_pnl_pct": -0.22,
       "tracked": false
     },
     {
@@ -162,9 +162,9 @@
       "quantity": 3533,
       "pledged": 0,
       "avg": 111.21,
-      "ltp": 102.22,
+      "ltp": 103.5,
       "invested": 392896.39,
-      "value": 361143.26,
+      "value": 365665.5,
       "pnl": -31753.13,
       "pnl_pct": -8.08,
       "day_pnl": 0.0,
@@ -174,11 +174,11 @@
   ],
   "equity_summary": {
     "total_invested": 12573539.01,
-    "total_cur_val": 12558514.18,
-    "total_pnl": -15024.83,
-    "total_pnl_pct": -0.12,
-    "day_pnl": 0.0,
-    "day_pnl_pct": 0.0,
+    "total_cur_val": 12560834.44,
+    "total_pnl": -12704.57,
+    "total_pnl_pct": -0.1,
+    "day_pnl": -2201.98,
+    "day_pnl_pct": -0.02,
     "count": 8
   },
   "positions": [
@@ -234,9 +234,9 @@
     },
     {
       "symbol": "GOLDBEES",
-      "ltp": 102.22,
-      "change_pct": 0.0,
-      "williams_r": -81.34,
+      "ltp": 103.5,
+      "change_pct": 1.25,
+      "williams_r": -71.13,
       "is_held": true,
       "avg_price": 111.21,
       "strategy": "active"
@@ -246,13 +246,13 @@
   "orders": [],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25778.15,
+      "ltp": 25779.85,
       "prev_close": 25670.0,
-      "change": 108.15,
-      "change_pct": 0.42,
-      "open": null,
-      "high": null,
-      "low": null
+      "change": 109.85,
+      "change_pct": 0.43,
+      "open": 25779.85,
+      "high": 25779.85,
+      "low": 25779.85
     },
     "INDIA VIX": {
       "ltp": 16.1,
@@ -391,6 +391,6 @@
     }
   },
   "available_cash": 32174.2,
-  "available_margin": 4548042.61,
+  "available_margin": 4546814.11,
   "available_margin_note": null
 }
