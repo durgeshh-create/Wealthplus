@@ -1,15 +1,15 @@
 {
   "account": "RD1858",
-  "timestamp": "2026-12-07 13:09:16 IST",
+  "timestamp": "2026-12-07 13:10:18 IST",
   "bot_running": true,
-  "total_value": 6481746.43,
+  "total_value": 6482272.15,
   "today_pnl": 9229.83,
   "today_pnl_pct": 0.14,
   "liquidcase": {
     "quantity": 52572,
     "free_quantity": 3332,
-    "price": 117.29,
-    "value": 6166169.88,
+    "price": 117.3,
+    "value": 6166695.6,
     "pct": 95.13
   },
   "slots": {
@@ -50,9 +50,9 @@
       "quantity": 52572,
       "pledged": 49240,
       "avg": 114.65,
-      "ltp": 117.29,
+      "ltp": 117.3,
       "invested": 6027352.57,
-      "value": 6166169.88,
+      "value": 6166695.6,
       "pnl": 138817.31,
       "pnl_pct": 2.3,
       "day_pnl": 525.72,
@@ -66,12 +66,12 @@
       "quantity": 5272,
       "pledged": 3057,
       "avg": 230.46,
-      "ltp": 235.88,
+      "ltp": 235.87,
       "invested": 1214986.0,
-      "value": 1243559.36,
-      "pnl": 28573.36,
+      "value": 1243506.64,
+      "pnl": 28520.64,
       "pnl_pct": 2.35,
-      "day_pnl": 738.08,
+      "day_pnl": 685.36,
       "day_pnl_pct": 0.06,
       "tracked": false
     },
@@ -98,13 +98,13 @@
       "quantity": 5841,
       "pledged": 0,
       "avg": 177.28,
-      "ltp": 164.15,
+      "ltp": 164.09,
       "invested": 1035473.7,
-      "value": 958800.15,
-      "pnl": -76673.55,
-      "pnl_pct": -7.4,
-      "day_pnl": 2803.68,
-      "day_pnl_pct": 0.29,
+      "value": 958449.69,
+      "pnl": -77024.01,
+      "pnl_pct": -7.44,
+      "day_pnl": 2453.22,
+      "day_pnl_pct": 0.26,
       "tracked": false
     },
     {
@@ -126,10 +126,10 @@
   ],
   "equity_summary": {
     "total_invested": 9741854.57,
-    "total_cur_val": 9836960.94,
-    "total_pnl": 95106.37,
+    "total_cur_val": 9837083.48,
+    "total_pnl": 95228.91,
     "total_pnl_pct": 0.98,
-    "day_pnl": 9005.37,
+    "day_pnl": 8602.19,
     "day_pnl_pct": 0.09,
     "count": 5
   },
@@ -186,9 +186,9 @@
       "symbol": "PGINVIT-IV",
       "quantity": -10009,
       "avg": 92.2,
-      "ltp": 92.6,
-      "pnl": -4003.6,
-      "unrealised": -4003.6,
+      "ltp": 92.89,
+      "pnl": -6906.21,
+      "unrealised": -6906.21,
       "realised": 0.0,
       "buy_qty": 0,
       "sell_qty": 10009,
@@ -198,36 +198,36 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": 793.99,
-      "change_pct": -0.02,
-      "williams_r": -22.94,
+      "ltp": 793.86,
+      "change_pct": -0.03,
+      "williams_r": -23.4,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": 662.69,
+      "ltp": 662.68,
       "change_pct": -0.49,
-      "williams_r": -33.5,
+      "williams_r": -33.53,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "HDFCSML250",
-      "ltp": 182.01,
-      "change_pct": 0.18,
-      "williams_r": -31.37,
+      "ltp": 182.16,
+      "change_pct": 0.26,
+      "williams_r": -30.25,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "NIFTYBEES",
-      "ltp": 293.89,
-      "change_pct": -0.02,
-      "williams_r": -40.06,
+      "ltp": 293.95,
+      "change_pct": 0.0,
+      "williams_r": -39.59,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -302,19 +302,19 @@
   ],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25752.7,
+      "ltp": 25750.85,
       "prev_close": 25698.9,
-      "change": 53.8,
-      "change_pct": 0.21,
+      "change": 51.95,
+      "change_pct": 0.2,
       "open": 25726.9,
       "high": 25796.45,
       "low": 25677.0
     },
     "INDIA VIX": {
-      "ltp": 15.19,
+      "ltp": 15.21,
       "prev_close": 15.06,
-      "change": 0.13,
-      "change_pct": 0.86,
+      "change": 0.15,
+      "change_pct": 1.0,
       "open": 15.06,
       "high": 15.72,
       "low": 14.0
@@ -481,6 +481,6 @@
     }
   },
   "available_cash": 2091052.52,
-  "available_margin": 5792638.57,
+  "available_margin": 5793480.97,
   "available_margin_note": null
 }
