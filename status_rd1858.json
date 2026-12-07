@@ -1,9 +1,9 @@
 {
   "account": "RD1858",
-  "timestamp": "2026-12-07 12:07:47 IST",
+  "timestamp": "2026-12-07 12:08:48 IST",
   "bot_running": true,
-  "total_value": 6481208.77,
-  "today_pnl": 8692.17,
+  "total_value": 6481149.03,
+  "today_pnl": 8632.43,
   "today_pnl_pct": 0.13,
   "liquidcase": {
     "quantity": 52572,
@@ -31,11 +31,11 @@
       "symbol": "GOLDBEES",
       "quantity": 2987,
       "avg": 111.46,
-      "ltp": 105.47,
-      "value": 315038.89,
-      "pnl": 8692.17,
-      "pnl_pct": 2.84,
-      "unrealised_pnl": -17928.65,
+      "ltp": 105.45,
+      "value": 314979.15,
+      "pnl": 8632.43,
+      "pnl_pct": 2.82,
+      "unrealised_pnl": -17898.78,
       "unrealised_pnl_pct": -5.38,
       "strategy": "active",
       "buys_today": 7,
@@ -66,13 +66,13 @@
       "quantity": 5272,
       "pledged": 3057,
       "avg": 230.46,
-      "ltp": 235.93,
+      "ltp": 235.97,
       "invested": 1214986.0,
-      "value": 1243822.96,
-      "pnl": 28836.96,
-      "pnl_pct": 2.37,
-      "day_pnl": 1001.68,
-      "day_pnl_pct": 0.08,
+      "value": 1244033.84,
+      "pnl": 29047.84,
+      "pnl_pct": 2.39,
+      "day_pnl": 1212.56,
+      "day_pnl_pct": 0.1,
       "tracked": false
     },
     {
@@ -82,13 +82,13 @@
       "quantity": 2329,
       "pledged": 1917,
       "avg": 485.66,
-      "ltp": 495.0,
+      "ltp": 494.8,
       "invested": 1131104.63,
-      "value": 1152855.0,
-      "pnl": 21750.37,
-      "pnl_pct": 1.92,
-      "day_pnl": -4262.07,
-      "day_pnl_pct": -0.37,
+      "value": 1152389.2,
+      "pnl": 21284.57,
+      "pnl_pct": 1.88,
+      "day_pnl": -4727.87,
+      "day_pnl_pct": -0.41,
       "tracked": false
     },
     {
@@ -130,22 +130,22 @@
       "quantity": 2987,
       "pledged": 0,
       "avg": 111.46,
-      "ltp": 105.47,
+      "ltp": 105.45,
       "invested": 332937.67,
-      "value": 315038.89,
-      "pnl": -17928.65,
+      "value": 314979.15,
+      "pnl": -17898.78,
       "pnl_pct": -5.38,
-      "day_pnl": 8662.3,
-      "day_pnl_pct": 2.83,
+      "day_pnl": 8692.17,
+      "day_pnl_pct": 2.84,
       "tracked": true
     }
   ],
   "equity_summary": {
     "total_invested": 10741853.76,
-    "total_cur_val": 10754570.59,
-    "total_pnl": 12716.83,
+    "total_cur_val": 10754255.93,
+    "total_pnl": 12402.17,
     "total_pnl_pct": 0.12,
-    "day_pnl": 9415.53,
+    "day_pnl": 9190.48,
     "day_pnl_pct": 0.09,
     "count": 6
   },
@@ -202,27 +202,27 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": 793.85,
-      "change_pct": -0.03,
-      "williams_r": -23.43,
+      "ltp": 793.74,
+      "change_pct": -0.05,
+      "williams_r": -23.82,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": 662.37,
-      "change_pct": -0.54,
-      "williams_r": -34.27,
+      "ltp": 662.58,
+      "change_pct": -0.51,
+      "williams_r": -33.77,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "HDFCSML250",
-      "ltp": 181.98,
-      "change_pct": 0.17,
-      "williams_r": -31.59,
+      "ltp": 181.93,
+      "change_pct": 0.14,
+      "williams_r": -31.97,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -238,9 +238,9 @@
     },
     {
       "symbol": "GOLDBEES",
-      "ltp": 105.47,
-      "change_pct": 2.84,
-      "williams_r": -48.1,
+      "ltp": 105.45,
+      "change_pct": 2.82,
+      "williams_r": -48.28,
       "is_held": true,
       "avg_price": 111.46,
       "strategy": "active"
@@ -306,10 +306,10 @@
   ],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25732.2,
+      "ltp": 25733.9,
       "prev_close": 25698.9,
-      "change": 33.3,
-      "change_pct": 0.13,
+      "change": 35.0,
+      "change_pct": 0.14,
       "open": 25726.9,
       "high": 25796.45,
       "low": 25688.4
@@ -485,6 +485,6 @@
     }
   },
   "available_cash": 1168222.72,
-  "available_margin": 3958576.01,
+  "available_margin": 3957565.13,
   "available_margin_note": null
 }
