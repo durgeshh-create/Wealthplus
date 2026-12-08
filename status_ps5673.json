@@ -1,6 +1,6 @@
 {
   "account": "PS5673",
-  "timestamp": "2026-12-08 13:55:18 IST",
+  "timestamp": "2026-12-08 13:56:19 IST",
   "bot_running": true,
   "total_value": 6720659.61,
   "today_pnl": -1483.86,
@@ -35,8 +35,8 @@
       "value": 373367.44,
       "pnl": -1483.86,
       "pnl_pct": -0.4,
-      "unrealised_pnl": -19458.29,
-      "unrealised_pnl_pct": -4.95,
+      "unrealised_pnl": -19493.62,
+      "unrealised_pnl_pct": -4.96,
       "strategy": "active",
       "buys_today": 7,
       "max_slots": 6
@@ -82,13 +82,13 @@
       "quantity": 2371,
       "pledged": 1783,
       "avg": 490.11,
-      "ltp": 497.29,
+      "ltp": 496.55,
       "invested": 1162048.97,
-      "value": 1179074.59,
-      "pnl": 17025.62,
-      "pnl_pct": 1.47,
-      "day_pnl": 663.88,
-      "day_pnl_pct": 0.06,
+      "value": 1177320.05,
+      "pnl": 15271.08,
+      "pnl_pct": 1.31,
+      "day_pnl": -1090.66,
+      "day_pnl_pct": -0.09,
       "tracked": false
     },
     {
@@ -117,20 +117,20 @@
       "ltp": 105.68,
       "invested": 392896.39,
       "value": 373367.44,
-      "pnl": -19458.29,
-      "pnl_pct": -4.95,
-      "day_pnl": -1413.2,
-      "day_pnl_pct": -0.38,
+      "pnl": -19493.62,
+      "pnl_pct": -4.96,
+      "day_pnl": -1448.53,
+      "day_pnl_pct": -0.39,
       "tracked": true
     }
   ],
   "equity_summary": {
     "total_invested": 9797549.52,
-    "total_cur_val": 9925646.96,
-    "total_pnl": 128097.44,
-    "total_pnl_pct": 1.31,
-    "day_pnl": 11530.69,
-    "day_pnl_pct": 0.12,
+    "total_cur_val": 9923892.42,
+    "total_pnl": 126342.9,
+    "total_pnl_pct": 1.29,
+    "day_pnl": 9740.82,
+    "day_pnl_pct": 0.1,
     "count": 5
   },
   "positions": [
@@ -138,9 +138,9 @@
       "symbol": "NIFTY26D0825100PE",
       "quantity": -11505,
       "avg": 0.94,
-      "ltp": 0.25,
-      "pnl": 7887.75,
-      "unrealised": 7887.75,
+      "ltp": 0.2,
+      "pnl": 8463.0,
+      "unrealised": 8463.0,
       "realised": 0.0,
       "buy_qty": 0,
       "sell_qty": 11505,
@@ -150,9 +150,9 @@
       "symbol": "NIFTY26D0826700CE",
       "quantity": -10335,
       "avg": 0.62,
-      "ltp": 0.55,
-      "pnl": 770.25,
-      "unrealised": 770.25,
+      "ltp": 0.5,
+      "pnl": 1287.0,
+      "unrealised": 1287.0,
       "realised": 0.0,
       "buy_qty": 0,
       "sell_qty": 10335,
@@ -174,27 +174,27 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": 799.5,
-      "change_pct": 0.5,
-      "williams_r": -6.66,
+      "ltp": 799.14,
+      "change_pct": 0.46,
+      "williams_r": -7.88,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": 666.39,
-      "change_pct": 0.35,
-      "williams_r": -24.62,
+      "ltp": 666.32,
+      "change_pct": 0.34,
+      "williams_r": -24.78,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "HDFCSML250",
-      "ltp": 183.06,
-      "change_pct": 0.4,
-      "williams_r": -23.55,
+      "ltp": 182.97,
+      "change_pct": 0.35,
+      "williams_r": -24.22,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -575,19 +575,19 @@
   ],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25996.35,
+      "ltp": 25990.35,
       "prev_close": 25921.2,
-      "change": 75.15,
-      "change_pct": 0.29,
+      "change": 69.15,
+      "change_pct": 0.27,
       "open": 25885.15,
       "high": 26142.05,
       "low": 25873.95
     },
     "INDIA VIX": {
-      "ltp": 14.36,
+      "ltp": 14.37,
       "prev_close": 14.96,
-      "change": -0.6,
-      "change_pct": -4.01,
+      "change": -0.59,
+      "change_pct": -3.94,
       "open": 14.96,
       "high": 14.96,
       "low": 14.01
@@ -719,7 +719,7 @@
       "las_quantity": 0.0
     }
   },
-  "available_cash": 730036.97,
-  "available_margin": -626616.76,
+  "available_cash": 735278.57,
+  "available_margin": -616133.56,
   "available_margin_note": null
 }
