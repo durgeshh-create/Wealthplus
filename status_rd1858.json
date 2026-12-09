@@ -1,6 +1,6 @@
 {
   "account": "RD1858",
-  "timestamp": "2026-12-09 11:54:34 IST",
+  "timestamp": "2026-12-09 11:55:36 IST",
   "bot_running": true,
   "total_value": 6982087.7,
   "today_pnl": -1792.2,
@@ -35,8 +35,8 @@
       "value": 313754.48,
       "pnl": -1792.2,
       "pnl_pct": -0.57,
-      "unrealised_pnl": -19272.8,
-      "unrealised_pnl_pct": -5.79,
+      "unrealised_pnl": -19183.19,
+      "unrealised_pnl_pct": -5.76,
       "strategy": "active",
       "buys_today": 7,
       "max_slots": 6
@@ -60,35 +60,35 @@
       "tracked": false
     },
     {
-      "symbol": "MINDSPACE-RR",
-      "exchange": "NSE",
-      "isin": "INE0CCU25019",
-      "quantity": 2529,
-      "pledged": 1917,
-      "avg": 486.16,
-      "ltp": 496.22,
-      "invested": 1229500.63,
-      "value": 1254940.38,
-      "pnl": 25439.75,
-      "pnl_pct": 2.07,
-      "day_pnl": 3312.99,
-      "day_pnl_pct": 0.26,
-      "tracked": false
-    },
-    {
       "symbol": "MID150BEES",
       "exchange": "NSE",
       "isin": "INF204KB1V68",
       "quantity": 5272,
       "pledged": 5272,
       "avg": 230.46,
-      "ltp": 238.0,
+      "ltp": 238.1,
       "invested": 1214986.0,
-      "value": 1254736.0,
-      "pnl": 39750.0,
-      "pnl_pct": 3.27,
-      "day_pnl": 1212.56,
-      "day_pnl_pct": 0.1,
+      "value": 1255263.2,
+      "pnl": 40277.2,
+      "pnl_pct": 3.32,
+      "day_pnl": 1739.76,
+      "day_pnl_pct": 0.14,
+      "tracked": false
+    },
+    {
+      "symbol": "MINDSPACE-RR",
+      "exchange": "NSE",
+      "isin": "INE0CCU25019",
+      "quantity": 2529,
+      "pledged": 1917,
+      "avg": 486.16,
+      "ltp": 496.31,
+      "invested": 1229500.63,
+      "value": 1255167.99,
+      "pnl": 25667.36,
+      "pnl_pct": 2.09,
+      "day_pnl": 3540.6,
+      "day_pnl_pct": 0.28,
       "tracked": false
     },
     {
@@ -101,20 +101,20 @@
       "ltp": 105.04,
       "invested": 332937.67,
       "value": 313754.48,
-      "pnl": -19272.8,
-      "pnl_pct": -5.79,
-      "day_pnl": -1881.81,
-      "day_pnl_pct": -0.6,
+      "pnl": -19183.19,
+      "pnl_pct": -5.76,
+      "day_pnl": -1792.2,
+      "day_pnl_pct": -0.57,
       "tracked": true
     }
   ],
   "equity_summary": {
     "total_invested": 9304709.51,
-    "total_cur_val": 9491764.08,
-    "total_pnl": 187054.57,
-    "total_pnl_pct": 2.01,
-    "day_pnl": 3780.42,
-    "day_pnl_pct": 0.04,
+    "total_cur_val": 9492518.89,
+    "total_pnl": 187809.38,
+    "total_pnl_pct": 2.02,
+    "day_pnl": 4624.84,
+    "day_pnl_pct": 0.05,
     "count": 4
   },
   "positions": [
@@ -122,9 +122,9 @@
       "symbol": "NIFTY26D1528000CE",
       "quantity": -24570,
       "avg": 1.05,
-      "ltp": 1.05,
-      "pnl": 0.0,
-      "unrealised": 0.0,
+      "ltp": 1.1,
+      "pnl": -1228.5,
+      "unrealised": -1228.5,
       "realised": 0.0,
       "buy_qty": 0,
       "sell_qty": 24570,
@@ -134,18 +134,18 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": 798.89,
-      "change_pct": 0.23,
-      "williams_r": -8.73,
+      "ltp": 798.42,
+      "change_pct": 0.17,
+      "williams_r": -10.33,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": 667.9,
-      "change_pct": 0.28,
-      "williams_r": -20.99,
+      "ltp": 667.57,
+      "change_pct": 0.23,
+      "williams_r": -21.78,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -414,19 +414,19 @@
   ],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25954.0,
+      "ltp": 25958.85,
       "prev_close": 25935.35,
-      "change": 18.65,
-      "change_pct": 0.07,
+      "change": 23.5,
+      "change_pct": 0.09,
       "open": 25937.9,
       "high": 26041.85,
       "low": 25887.05
     },
     "INDIA VIX": {
-      "ltp": 14.5,
+      "ltp": 14.48,
       "prev_close": 14.43,
-      "change": 0.07,
-      "change_pct": 0.49,
+      "change": 0.05,
+      "change_pct": 0.35,
       "open": 14.43,
       "high": 14.78,
       "low": 13.69
@@ -592,7 +592,7 @@
       "las_quantity": 0.0
     }
   },
-  "available_cash": 1427784.1,
-  "available_margin": 3640644.6,
+  "available_cash": 1426555.6,
+  "available_margin": 3636050.01,
   "available_margin_note": null
 }
