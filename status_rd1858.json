@@ -1,15 +1,15 @@
 {
   "account": "RD1858",
-  "timestamp": "2026-12-09 13:04:57 IST",
+  "timestamp": "2026-12-09 13:05:58 IST",
   "bot_running": true,
-  "total_value": 6981399.88,
+  "total_value": 6981968.22,
   "today_pnl": -1911.68,
   "today_pnl_pct": -0.03,
   "liquidcase": {
     "quantity": 56834,
     "free_quantity": 0,
-    "price": 117.32,
-    "value": 6667764.88,
+    "price": 117.33,
+    "value": 6668333.22,
     "pct": 95.51
   },
   "slots": {
@@ -35,8 +35,8 @@
       "value": 313635.0,
       "pnl": -1911.68,
       "pnl_pct": -0.61,
-      "unrealised_pnl": -19302.67,
-      "unrealised_pnl_pct": -5.8,
+      "unrealised_pnl": -19422.15,
+      "unrealised_pnl_pct": -5.83,
       "strategy": "active",
       "buys_today": 7,
       "max_slots": 6
@@ -50,13 +50,13 @@
       "quantity": 56834,
       "pledged": 56834,
       "avg": 114.85,
-      "ltp": 117.32,
+      "ltp": 117.33,
       "invested": 6527285.21,
-      "value": 6667764.88,
-      "pnl": 141048.01,
-      "pnl_pct": 2.16,
-      "day_pnl": 1136.68,
-      "day_pnl_pct": 0.02,
+      "value": 6668333.22,
+      "pnl": 140479.67,
+      "pnl_pct": 2.15,
+      "day_pnl": 568.34,
+      "day_pnl_pct": 0.01,
       "tracked": false
     },
     {
@@ -82,13 +82,13 @@
       "quantity": 5272,
       "pledged": 5272,
       "avg": 230.46,
-      "ltp": 238.41,
+      "ltp": 238.29,
       "invested": 1214986.0,
-      "value": 1256897.52,
-      "pnl": 41911.52,
-      "pnl_pct": 3.45,
-      "day_pnl": 3374.08,
-      "day_pnl_pct": 0.27,
+      "value": 1256264.88,
+      "pnl": 41278.88,
+      "pnl_pct": 3.4,
+      "day_pnl": 2741.44,
+      "day_pnl_pct": 0.22,
       "tracked": false
     },
     {
@@ -101,20 +101,20 @@
       "ltp": 105.0,
       "invested": 332937.67,
       "value": 313635.0,
-      "pnl": -19302.67,
-      "pnl_pct": -5.8,
-      "day_pnl": -1911.68,
-      "day_pnl_pct": -0.61,
+      "pnl": -19422.15,
+      "pnl_pct": -5.83,
+      "day_pnl": -2031.16,
+      "day_pnl_pct": -0.64,
       "tracked": true
     }
   ],
   "equity_summary": {
     "total_invested": 9304709.51,
-    "total_cur_val": 9498877.45,
-    "total_pnl": 194167.94,
+    "total_cur_val": 9498813.15,
+    "total_pnl": 194103.64,
     "total_pnl_pct": 2.09,
-    "day_pnl": 11551.74,
-    "day_pnl_pct": 0.12,
+    "day_pnl": 10231.28,
+    "day_pnl_pct": 0.11,
     "count": 4
   },
   "positions": [
@@ -122,9 +122,9 @@
       "symbol": "NIFTY26D1528000CE",
       "quantity": -24570,
       "avg": 1.05,
-      "ltp": 0.95,
-      "pnl": 2457.0,
-      "unrealised": 2457.0,
+      "ltp": 1.0,
+      "pnl": 1228.5,
+      "unrealised": 1228.5,
       "realised": 0.0,
       "buy_qty": 0,
       "sell_qty": 24570,
@@ -134,18 +134,18 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": 798.2,
-      "change_pct": 0.14,
-      "williams_r": -11.07,
+      "ltp": 797.82,
+      "change_pct": 0.1,
+      "williams_r": -12.36,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": 666.78,
-      "change_pct": 0.12,
-      "williams_r": -23.68,
+      "ltp": 666.5,
+      "change_pct": 0.07,
+      "williams_r": -24.35,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -161,9 +161,9 @@
     },
     {
       "symbol": "NIFTYBEES",
-      "ltp": 296.05,
-      "change_pct": -0.08,
-      "williams_r": -23.1,
+      "ltp": 295.87,
+      "change_pct": -0.14,
+      "williams_r": -24.51,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -414,19 +414,19 @@
   ],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25924.85,
+      "ltp": 25912.5,
       "prev_close": 25935.35,
-      "change": -10.5,
-      "change_pct": -0.04,
+      "change": -22.85,
+      "change_pct": -0.09,
       "open": 25937.9,
       "high": 26041.85,
       "low": 25887.05
     },
     "INDIA VIX": {
-      "ltp": 14.38,
+      "ltp": 14.44,
       "prev_close": 14.43,
-      "change": -0.05,
-      "change_pct": -0.35,
+      "change": 0.01,
+      "change_pct": 0.07,
       "open": 14.43,
       "high": 14.78,
       "low": 13.69
