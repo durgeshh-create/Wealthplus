@@ -1,6 +1,6 @@
 {
   "account": "PS5673",
-  "timestamp": "2026-12-11 09:09:50 IST",
+  "timestamp": "2026-12-11 09:10:53 IST",
   "bot_running": true,
   "total_value": 8280893.47,
   "today_pnl": -9079.81,
@@ -40,8 +40,8 @@
       "value": 363475.04,
       "pnl": -9079.81,
       "pnl_pct": -2.44,
-      "unrealised_pnl": -20341.54,
-      "unrealised_pnl_pct": -5.18,
+      "unrealised_pnl": -29421.35,
+      "unrealised_pnl_pct": -7.49,
       "strategy": "active",
       "buys_today": 7,
       "max_slots": 6
@@ -101,13 +101,13 @@
       "quantity": 2571,
       "pledged": 1783,
       "avg": 490.25,
-      "ltp": 498.88,
+      "ltp": 498.94,
       "invested": 1260445.42,
-      "value": 1282620.48,
-      "pnl": 22175.06,
-      "pnl_pct": 1.76,
-      "day_pnl": 0.0,
-      "day_pnl_pct": 0.0,
+      "value": 1282774.74,
+      "pnl": 22329.32,
+      "pnl_pct": 1.77,
+      "day_pnl": 154.26,
+      "day_pnl_pct": 0.01,
       "tracked": false
     },
     {
@@ -120,20 +120,20 @@
       "ltp": 102.88,
       "invested": 392896.39,
       "value": 363475.04,
-      "pnl": -20341.54,
-      "pnl_pct": -5.18,
-      "day_pnl": 0.0,
-      "day_pnl_pct": 0.0,
+      "pnl": -29421.35,
+      "pnl_pct": -7.49,
+      "day_pnl": -9079.81,
+      "day_pnl_pct": -2.44,
       "tracked": true
     }
   ],
   "equity_summary": {
     "total_invested": 9413037.38,
-    "total_cur_val": 9563513.95,
-    "total_pnl": 150476.57,
+    "total_cur_val": 9563668.21,
+    "total_pnl": 150630.83,
     "total_pnl_pct": 1.6,
-    "day_pnl": 0.0,
-    "day_pnl_pct": 0.0,
+    "day_pnl": -8925.55,
+    "day_pnl_pct": -0.09,
     "count": 4
   },
   "positions": [
@@ -189,9 +189,9 @@
     },
     {
       "symbol": "GOLDBEES",
-      "ltp": 102.88,
-      "change_pct": -2.44,
-      "williams_r": -55.36,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -17.11,
       "is_held": true,
       "avg_price": 111.21,
       "strategy": "active"
