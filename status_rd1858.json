@@ -1,15 +1,15 @@
 {
   "account": "RD1858",
-  "timestamp": "2026-12-11 11:17:14 IST",
+  "timestamp": "2026-12-11 11:18:16 IST",
   "bot_running": true,
-  "total_value": 8217596.92,
-  "today_pnl": -14424.61,
-  "today_pnl_pct": -0.18,
+  "total_value": 8218323.42,
+  "today_pnl": -14266.45,
+  "today_pnl_pct": -0.17,
   "liquidcase": {
     "quantity": 56834,
     "free_quantity": 0,
-    "price": 117.39,
-    "value": 6671743.26,
+    "price": 117.4,
+    "value": 6672311.6,
     "pct": 81.19
   },
   "slots": {
@@ -50,12 +50,12 @@
       "symbol": "MID150BEES",
       "quantity": 5272,
       "avg": 230.46,
-      "ltp": 235.1,
-      "value": 1239447.2,
-      "pnl": -5851.92,
-      "pnl_pct": -0.47,
-      "unrealised_pnl": 24935.68,
-      "unrealised_pnl_pct": 2.05,
+      "ltp": 235.13,
+      "value": 1239605.36,
+      "pnl": -5693.76,
+      "pnl_pct": -0.46,
+      "unrealised_pnl": 24461.2,
+      "unrealised_pnl_pct": 2.01,
       "strategy": "bnh",
       "buys_today": 0,
       "max_slots": 6
@@ -69,9 +69,9 @@
       "quantity": 56834,
       "pledged": 56834,
       "avg": 114.85,
-      "ltp": 117.39,
+      "ltp": 117.4,
       "invested": 6527285.21,
-      "value": 6671743.26,
+      "value": 6672311.6,
       "pnl": 145026.39,
       "pnl_pct": 2.22,
       "day_pnl": 2841.7,
@@ -101,13 +101,13 @@
       "quantity": 5272,
       "pledged": 5272,
       "avg": 230.46,
-      "ltp": 235.1,
+      "ltp": 235.13,
       "invested": 1214986.0,
-      "value": 1239447.2,
-      "pnl": 24935.68,
-      "pnl_pct": 2.05,
-      "day_pnl": -5377.44,
-      "day_pnl_pct": -0.43,
+      "value": 1239605.36,
+      "pnl": 24461.2,
+      "pnl_pct": 2.01,
+      "day_pnl": -5851.92,
+      "day_pnl_pct": -0.47,
       "tracked": true
     },
     {
@@ -129,11 +129,11 @@
   ],
   "equity_summary": {
     "total_invested": 9304709.51,
-    "total_cur_val": 9481945.18,
-    "total_pnl": 177235.67,
-    "total_pnl_pct": 1.9,
-    "day_pnl": -8427.69,
-    "day_pnl_pct": -0.09,
+    "total_cur_val": 9482671.68,
+    "total_pnl": 177962.17,
+    "total_pnl_pct": 1.91,
+    "day_pnl": -8902.17,
+    "day_pnl_pct": -0.1,
     "count": 4
   },
   "positions": [
@@ -165,18 +165,18 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": 789.54,
+      "ltp": 789.5,
       "change_pct": -0.68,
-      "williams_r": -66.31,
+      "williams_r": -66.5,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": 658.14,
-      "change_pct": -0.75,
-      "williams_r": -61.85,
+      "ltp": 658.35,
+      "change_pct": -0.72,
+      "williams_r": -61.15,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -192,9 +192,9 @@
     },
     {
       "symbol": "NIFTYBEES",
-      "ltp": 292.84,
-      "change_pct": -0.41,
-      "williams_r": -61.62,
+      "ltp": 292.87,
+      "change_pct": -0.4,
+      "williams_r": -61.32,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -210,18 +210,18 @@
     },
     {
       "symbol": "ITBEES",
-      "ltp": 38.03,
-      "change_pct": -1.27,
-      "williams_r": -29.27,
+      "ltp": 38.06,
+      "change_pct": -1.19,
+      "williams_r": -28.6,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "MODEFENCE",
-      "ltp": 106.7,
-      "change_pct": -0.41,
-      "williams_r": -19.96,
+      "ltp": 106.69,
+      "change_pct": -0.42,
+      "williams_r": -20.03,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
@@ -237,9 +237,9 @@
     },
     {
       "symbol": "MID150BEES",
-      "ltp": 235.1,
-      "change_pct": -0.47,
-      "williams_r": -66.2,
+      "ltp": 235.13,
+      "change_pct": -0.46,
+      "williams_r": -65.78,
       "is_held": true,
       "avg_price": 230.46,
       "strategy": "bnh"
@@ -261,19 +261,19 @@
   ],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25640.65,
+      "ltp": 25651.65,
       "prev_close": 25719.45,
-      "change": -78.8,
-      "change_pct": -0.31,
+      "change": -67.8,
+      "change_pct": -0.26,
       "open": 25590.35,
       "high": 25754.45,
       "low": 25549.9
     },
     "INDIA VIX": {
-      "ltp": 14.98,
+      "ltp": 14.93,
       "prev_close": 14.52,
-      "change": 0.46,
-      "change_pct": 3.17,
+      "change": 0.41,
+      "change_pct": 2.82,
       "open": 14.52,
       "high": 15.39,
       "low": 14.02
