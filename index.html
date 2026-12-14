@@ -104,19 +104,15 @@ main{padding:18px 20px;max-width:960px;margin:0 auto}
   .trade-row{padding:8px 10px;gap:8px}
   .sig-row{padding:8px 10px;gap:8px}
   .slots-wrap{padding:10px;gap:10px}
-  .slots-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+  .slots-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
   .slot{padding:7px 8px}
-  .slot-sym{font-size:10px}
-  .slot-status{font-size:8px}
-  .slot-pnl{font-size:8px}
+  .slot-sym{font-size:11px}
+  .slot-status{font-size:9px}
+  .slot-pnl{font-size:10px}
   .cash-body{padding:10px}
   #stale-banner,#offline-banner,#cfg-note{font-size:10px;padding:6px 14px}
   .scroll{max-height:240px}
   .hide-mobile{display:none}
-  #wr-tbl{table-layout:auto !important}
-  #wr-tbl td,#wr-tbl th{white-space:nowrap;overflow:visible;text-overflow:clip;font-size:10px;padding:6px 4px}
-  #wr-tbl td:first-child,#wr-tbl th:first-child{min-width:unset;width:auto;font-size:10px;padding-left:8px}
-  #wr-tbl th:last-child,#wr-tbl td:last-child{padding-right:8px}
   .wr-val{font-size:10px}
   .sym{font-size:11px}
   /* Scanner table has 10 columns — on real phones, fixed-fit becomes
@@ -155,15 +151,8 @@ main{padding:18px 20px;max-width:960px;margin:0 auto}
 .pos{color:var(--green)}
 .neg{color:var(--red)}
 
-#wr-tbl{width:100%;border-collapse:collapse}
-#wr-tbl{table-layout:fixed;width:100%}#wr-tbl td,#wr-tbl th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#wr-tbl td:first-child,#wr-tbl th:first-child{white-space:normal;overflow:visible;width:1%;min-width:160px}
-/* ── williams %r ── */
-.wr-bar-wrap{position:relative;height:5px;background:var(--bg3);border-radius:3px;min-width:70px}
-.wr-bar{position:absolute;right:0;top:0;height:100%;border-radius:3px;transition:width .4s}
 .threshold-line{position:absolute;right:20%;top:-3px;width:1px;height:11px;background:rgba(239,68,68,.5)}
 /* Override global .tbl right-align for WR table specifically */
-#wr-tbl th, #wr-tbl td{text-align:left !important}
 
 /* ── trades ── */
 .trade-row{display:flex;align-items:center;gap:10px;padding:9px 15px;border-bottom:1px solid var(--border)}
@@ -183,30 +172,41 @@ main{padding:18px 20px;max-width:960px;margin:0 auto}
 
 /* ── slots ── */
 .slots-wrap{padding:14px;display:flex;flex-direction:column;gap:12px}
-.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-.slot{border-radius:6px;border:1px solid var(--border2);background:var(--bg3);padding:8px 10px;cursor:default;transition:all .2s;min-width:0}
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.slot{border-radius:6px;border:1px solid var(--border2);background:var(--bg3);padding:10px 12px;display:flex;flex-direction:column;gap:8px;cursor:default;transition:all .2s;min-width:0}
 .slot.used{background:var(--acc-d);border-color:rgba(99,102,241,.4)}
 .slot.liq{background:var(--green-d);border-color:rgba(34,197,94,.3)}
 /* Line 1: symbol + holding value side-by-side */
 .slot-line1{display:flex;align-items:baseline;justify-content:space-between;gap:4px;min-width:0}
-.slot-sym{font-family:var(--head);font-size:11px;font-weight:700;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
+.slot-sym{font-family:var(--head);font-size:13px;font-weight:700;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
 .slot.used .slot-sym{color:var(--accent)}
 .slot.liq .slot-sym{color:var(--green)}
-.slot-val{font-size:10px;font-family:var(--head);font-weight:600;color:var(--muted2);white-space:nowrap;flex-shrink:0}
+.slot-val{font-size:12px;font-family:var(--head);font-weight:600;color:var(--muted2);white-space:nowrap;flex-shrink:0}
 .slot.used .slot-val{color:var(--accent)}
 .slot.liq .slot-val{color:var(--green)}
 .slot.bnh.held .slot-val{color:var(--blue)}
 /* Line 2: slots counter (active) or status label + P&L */
-.slot-line2{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:4px;min-width:0}
-.slot-status{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+.slot-line2{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-top:auto;min-width:0}
+.slot-status{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
 .slot.used .slot-status{color:var(--accent);opacity:.8}
 .slot.liq .slot-status{color:var(--green);opacity:.8}
 .slot.bnh .slot-status{color:var(--blue);opacity:.8}
-.slot-pnl{font-size:9px;font-family:var(--head);font-weight:600;white-space:nowrap;flex-shrink:0}
+.slot-pnl{font-size:11px;font-family:var(--head);font-weight:600;white-space:nowrap;flex-shrink:0}
 .slot.bnh{background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,.35)}
 .slot.bnh .slot-sym{color:var(--blue)}
 .slot.bnh.held{background:rgba(37,99,235,0.16);border-color:rgba(37,99,235,.5)}
 .slots-section-label{font-family:var(--head);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+ .slot-sig{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.slot-sig>div{display:flex;flex-direction:column;gap:2px}
+.slot-sig>div:last-child{text-align:right}
+.slot-k{font-size:9px;color:var(--muted)}
+.slot-v{font-family:var(--head);font-size:12px;font-weight:700}
+.slot-v.buy{color:var(--blue)}
+.slot-v.sell{color:var(--red)}
+.sig-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--border2);flex-shrink:0}
+.sig-dot.buy{background:var(--blue)}
+.sig-dot.sell{background:var(--red)}
+.slot-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:10px;color:var(--muted)}
 .slot-leg span{display:flex;align-items:center;gap:5px}
 .ld{width:8px;height:8px;border-radius:2px;flex-shrink:0}
 
@@ -592,10 +592,10 @@ code{font-family:var(--mono);font-size:11px;background:var(--bg3);border:1px sol
     </div>
   </div><!-- /two-col -->
 
-  <!-- Slot Matrix full-width — moved above Williams %R -->
+  <!-- Slot & Signal Matrix full-width -->
   <div class="panel" style="margin-bottom:14px">
     <div class="ph">
-      <span class="pt">Slot Matrix</span>
+      <span class="pt">Slot &amp; Signal Matrix</span>
       <div style="display:flex;align-items:center;gap:16px">
         <span style="font-size:10px;color:var(--muted)">Active strategy + Dip Accumulator (B&amp;H)</span>
         <div id="sm-pnl-wrap" style="display:none;text-align:right">
@@ -621,23 +621,6 @@ code{font-family:var(--mono);font-size:11px;background:var(--bg3);border:1px sol
         <thead><tr><th>SYMBOL</th><th>QTY</th><th>AVG ₹</th><th>LTP ₹</th><th>VALUE</th><th>DAY P&amp;L</th><th>UNREALISED P&amp;L</th></tr></thead>
         <tbody id="eq-body"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
       </table>
-    </div>
-  </div>
-
-  <!-- Williams %R -->
-  <div class="panel" style="margin-bottom:14px">
-    <div class="ph"><span class="pt">Williams %R &nbsp;<span style="font-size:10px;font-weight:400;color:var(--muted)">≤ −75 oversold → BUY zone</span></span></div>
-    <div class="tbl-wrap">
-    <table class="tbl" id="wr-tbl" style="table-layout:fixed;width:100%">
-      <thead><tr>
-        <th style="text-align:left;padding-left:14px;width:38%">Symbol / Price</th>
-        <th style="text-align:center;width:8%">Signal</th>
-        <th style="text-align:left;width:13%">Value</th>
-        <th style="text-align:left;width:19%">Signal</th>
-        <th style="text-align:right;padding-right:14px;width:22%"><span class="hide-mobile">vs </span>20DMA</th>
-      </tr></thead>
-      <tbody id="wr-tbl-body"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
-    </table>
     </div>
   </div>
 
@@ -3063,8 +3046,6 @@ const fmtL = n => {
 };
 const fmtR  = n => n == null ? "—" : "₹" + n.toLocaleString("en-IN");
 const fmtPct = n => n == null ? "—" : (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
-const wrCol  = v => v == null ? "#6b7280" : v <= -75 ? "#22c55e" : v <= -55 ? "#f59e0b" : "#6b7280";
-const wrBarW = v => v == null ? 0 : ((v + 100) / 100) * 100;
 const tStr   = ts => {
   if (!ts) return "—";
   const d = new Date(ts);
@@ -3218,61 +3199,6 @@ function render(data) {
   // clobber each other regardless of execution order.
   sb.innerHTML = `<div id="sig-list">${sigHtml}</div><div id="ord-list"></div>`;
 
-  // Williams %R
-  const wr = (data.williams_r ?? []).slice().sort((a,b) => (a.williams_r??0) - (b.williams_r??0));
-  const wt = document.getElementById("wr-tbl-body");
-  wt.innerHTML = wr.length ? wr.map(item => {
-    const v   = item.williams_r;
-    const col = wrCol(v);
-    const bw  = wrBarW(v);
-    const sig = v != null && v <= -75 ? `<span style="color:var(--green);font-size:10px">OVERSOLD</span>`
-              : v != null && v <= -55 ? `<span style="color:var(--amber);font-size:10px">WATCH</span>`
-              : `<span style="color:var(--muted);font-size:10px">NEUTRAL</span>`;
-    const held = item.is_held ? `<span style="font-size:9px;color:var(--accent);margin-left:4px">●</span>` : "";
-    const bnhTag = item.strategy === "bnh" ? `<span class="tag tag-b" style="margin-left:4px">B&H</span>` : "";
-    const chg  = item.change_pct;
-    const chgS = chg != null ? `<span style="color:${chg>=0?'var(--green)':'var(--red)'};font-size:10px">${chg>=0?"+":""}${chg.toFixed(2)}%</span>` : "";
-    const bulb = v != null && v <= -80 ? `<span title="Oversold — BUY zone" style="font-size:14px">🔵</span>`
-               : v != null && v >= -20 ? `<span title="Overbought" style="font-size:14px">🔴</span>`
-               : `<span style="font-size:14px;opacity:.25">⚪</span>`;
-    return `<tr>
-      <td style="padding-left:14px;overflow:hidden;text-overflow:ellipsis"><div class="sym" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.symbol}${held}${bnhTag}</div><div style="font-size:10px;color:var(--muted2)">${item.ltp ? fmtR(item.ltp) : "—"} ${chgS}</div></td>
-      <td style="text-align:center">${bulb}</td>
-      <td style="font-size:12px;color:${col}">${v != null ? v.toFixed(1) : "—"}</td>
-      <td>${sig}</td>
-      <td style="text-align:right;padding-right:14px;font-size:11px" id="dma-${item.symbol}"><span style="color:var(--muted);opacity:.4">…</span></td>
-    </tr>`;
-  }).join("") : `<tr><td colspan="5" class="empty">No market data</td></tr>`;
-
-  // vs 20DMA — recalculate from live LTP using cached DMA values.
-  // CSVs are fetched once per symbol and stored in _dma20Cache (module-level).
-  // Every render() call then updates the cells with fresh LTP immediately.
-  (async () => {
-    for (const item of wr) {
-      const sym = item.symbol;
-      const el  = document.getElementById(`dma-${sym}`);
-      if (!el) continue;
-
-      // Fetch + cache DMA once if not yet loaded
-      if (_dma20Cache[sym] === undefined) {
-        _dma20Cache[sym] = null; // mark as in-flight
-        try {
-          const daily = await _fetchCSV(`${getRepoRaw()}/daily/${sym}.csv`);
-          _dma20Cache[sym] = _calcDMA20(daily);
-        } catch { _dma20Cache[sym] = null; }
-      }
-
-      // Render using live LTP from current snapshot
-      const dma20 = _dma20Cache[sym];
-      const ltp   = item.ltp;
-      if (dma20 == null || !ltp) { el.innerHTML = `<span style="color:var(--muted)">—</span>`; continue; }
-      const pct = ((ltp - dma20) / dma20) * 100;
-      const cls = pct >= 0 ? "dma-above" : "dma-below";
-      el.innerHTML = `<span class="${cls}" style="font-size:11px">${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%</span>`;
-    }
-  })();
-
-
   // ── Mutual Fund Holdings ─────────────────────────────────────────────────
   const mfHoldings = data.mf_holdings ?? [];
   const mfSummary  = data.mf_summary  ?? {};
@@ -3332,6 +3258,20 @@ function render(data) {
     }
   }
 
+  // Williams %R signal + vs 20DMA, shown inside each box
+  const wrMap = {};
+  (data.williams_r ?? []).forEach(i => { wrMap[i.symbol] = i; });
+  const signalRow = sym => {
+    const v = wrMap[sym]?.williams_r;
+    const [sig, tip] = v != null && v <= -80 ? ["buy", "Oversold (W%R ≤ −80)"]
+                     : v != null && v >= -20 ? ["sell", "Overbought (W%R ≥ −20)"]
+                     : ["none", "No signal"];
+    return `<div class="slot-sig">
+      <div><span class="slot-k">W%R</span><span class="slot-v ${sig}" title="${tip}"><i class="sig-dot ${sig}"></i>${v != null ? v.toFixed(1) : "—"}</span></div>
+      <div><span class="slot-k">vs 20DMA</span><span class="slot-v" data-dma="${sym}">—</span></div>
+    </div>`;
+  };
+
   const activeBlocks = allEtfs.map(sym => {
     const u = heldSet.has(sym);
     const h = holdingMap[sym];
@@ -3357,6 +3297,7 @@ function render(data) {
 
     return `<div class="slot ${u?'used':''}" title="${sym}${u && h && h.buys_today != null && h.max_slots != null ? ` — ${h.buys_today}/${h.max_slots} slots used in current position (persists until fully sold)` : ''}">
       <div class="slot-line1"><span class="slot-sym">${sym}</span>${line1Val}</div>
+      ${signalRow(sym)}
       <div class="slot-line2"><span class="slot-status">${slotsLabel}</span>${pnlHtml}</div>
     </div>`;
   });
@@ -3384,6 +3325,7 @@ function render(data) {
 
     return `<div class="slot bnh ${u?'held':''}" title="${sym}">
       <div class="slot-line1"><span class="slot-sym">${sym}</span>${line1Val}</div>
+      ${signalRow(sym)}
       <div class="slot-line2"><span class="slot-status">${u ? "● Accumulating" : "○ Watching"}</span>${pnlHtml}</div>
     </div>`;
   });
@@ -3398,11 +3340,26 @@ function render(data) {
       <div class="slots-grid">${bnhBlocks.join("")}</div>
     </div>` : ""}
     <div class="slot-leg">
+      <span><i class="sig-dot buy"></i> W%R ≤ −80 oversold</span>
+      <span><i class="sig-dot sell"></i> W%R ≥ −20 overbought</span>
       <span><div class="ld" style="background:var(--acc-d);border:1px solid rgba(99,102,241,.4)"></div> Active Holding</span>
       <span><div class="ld" style="background:var(--bg3);border:1px solid var(--border2)"></div> Empty</span>
       <span><div class="ld" style="background:var(--green-d);border:1px solid rgba(34,197,94,.3)"></div> LIQUIDCASE buffer</span>
       <span><div class="ld" style="background:rgba(37,99,235,0.16);border:1px solid rgba(37,99,235,.5)"></div> B&amp;H Accumulating</span>
     </div>`;
+
+  // vs 20DMA: DMA fetched once per symbol, % recalculated on every render
+  [...new Set([...allEtfs, ...bnhSyms])].forEach(async sym => {
+    _dma20Cache[sym] ??= _fetchCSV(`${getRepoRaw()}/daily/${sym}.csv`).then(_calcDMA20).catch(() => null);
+    const dma20 = await _dma20Cache[sym];
+    const ltp = wrMap[sym]?.ltp;
+    if (dma20 == null || !ltp) return;
+    const pct = (ltp - dma20) / dma20 * 100;
+    sw.querySelectorAll(`[data-dma="${sym}"]`).forEach(el => {
+      el.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+      el.className = `slot-v ${pct >= 0 ? "dma-above" : "dma-below"}`;
+    });
+  });
 
   // Today's Orders — filter to today's IST date as a client-side safety net
   // (guards against stale AMO / prior-session orders surviving in the snapshot)
@@ -3521,29 +3478,6 @@ function patchLive() {
   if (!_lastSnapshot) return;
 
   const holdings  = _lastSnapshot.holdings  ?? [];
-  const wr        = _lastSnapshot.williams_r ?? [];
-
-  // ── Patch Williams %R table LTP column ────────────────────────────────────
-  // WR table rows: symbol is in a .sym div inside first td
-  // FIX: was querying "#wr-body tr, .wr-table tr" — actual tbody id is "wr-tbl-body"
-  const wrRows = document.querySelectorAll("#wr-tbl-body tr");
-  wrRows.forEach(row => {
-    const symEl = row.querySelector(".sym");
-    if (!symEl) return;
-    const sym = symEl.textContent.trim();
-    const q   = _liveQuotes["NSE:" + sym];
-    if (!q) return;
-    const ltp      = q.last_price;
-    const prevClose = q.ohlc?.close;
-    const chgPct   = prevClose && prevClose > 0 ? (ltp - prevClose) / prevClose * 100 : null;
-    // LTP sub-line is the second child of first td — match existing render pattern
-    const ltpLine  = row.querySelector("td div[style*='font-size:10px']");
-    if (ltpLine) {
-      const sign = chgPct != null ? (chgPct >= 0 ? "+" : "") : "";
-      const chgStr = chgPct != null ? ` ${sign}${chgPct.toFixed(2)}%` : "";
-      ltpLine.textContent = "₹" + ltp.toLocaleString("en-IN", {maximumFractionDigits: 2}) + chgStr;
-    }
-  });
 
   // ── Patch stat cards: total portfolio value + today P&L ──────────────────
   let liveTotalVal = 0;
