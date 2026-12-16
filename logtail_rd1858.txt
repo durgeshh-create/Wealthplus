@@ -1,0 +1,17 @@
+2026-12-16 10:18:25 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [B(W%R=-61.0+drop=1.10%)]: BANKBEES | Price=₹657.81 | PrevClose=₹665.15 | AvgBuy=None | Slot 1/6
+2026-12-16 10:18:25 IST | INFO     | __main__             |   🟢 BUY: BANKBEES | W%R=-60.97 | ₹657.81
+2026-12-16 10:18:25 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: BANKBEES                        
+2026-12-16 10:18:25 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹16607.50 + sell 27 LIQUIDCASE × ₹117.46 = ₹3171.42 (shortfall) → Buy 30 BANKBEES × ₹657.81 = ₹19734.30
+2026-12-16 10:18:25 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹658.04 for BANKBEES (LTP was ₹657.81, top_ask from depth)
+2026-12-16 10:18:25 IST | INFO     | backend.orders.manager | smart_buy 30 × BANKBEES @ ₹658.04 (cost ₹19,741.20) | Available cash: ₹31,607.50 (spendable after ₹15000 reserve: ₹16,607.50)
+2026-12-16 10:18:26 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.46 (top_bid from depth)
+2026-12-16 10:18:26 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 29 x LIQUIDCASE
+2026-12-16 10:18:26 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261216190396373
+2026-12-16 10:18:26 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.46
+2026-12-16 10:18:26 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 29 units @ ₹117.46
+2026-12-16 10:18:28 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹658.04 → ₹658.04 (top_ask from depth)
+2026-12-16 10:18:28 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 30 x BANKBEES
+2026-12-16 10:18:29 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261216190396520
+2026-12-16 10:18:29 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: BANKBEES @ ₹657.99233333
+2026-12-16 10:18:29 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 30 × BANKBEES @ ₹658.04
+2026-12-16 10:18:30 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: BANKBEES x30 @ ₹657.81
