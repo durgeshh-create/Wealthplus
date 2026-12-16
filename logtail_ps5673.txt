@@ -3,3 +3,6 @@
 2026-12-16 12:17:37 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261216150780507
 2026-12-16 12:17:37 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹235
 2026-12-16 12:17:38 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 8 × ₹235.00 = ₹1880 | LIMIT | Available Cash
+2026-12-16 12:34:05 IST | ERROR    | kiteconnect.ticker   | Connection error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-16 12:34:05 IST | ERROR    | backend.data.realtime | ❌ WebSocket error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-16 12:34:05 IST | ERROR    | kiteconnect.ticker   | Connection closed: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
