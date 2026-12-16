@@ -2,6 +2,9 @@
 Signal Generator
 ================
 BUY TRIGGERS (any one fires a buy):
+  Entry rule: W%R <= williams_r_threshold (settings.json, default -80). This is the ONLY
+              entry condition — price drop alone never overrides the W%R threshold.
+  (Former Triggers B/C removed: they allowed buys at W%R -60/-75 when price dropped.)
   Trigger A: W%R <= williams_r_threshold (default -75, configurable in settings.json)
              Deep oversold — no price drop required.
   Trigger B: W%R <= -60  AND  price drop >= min_price_drop_pct% from prev close
@@ -460,16 +463,10 @@ class SignalGenerator:
     def _check_buy_signal(self, symbol: str, williams_r: float,
                           live_price: float, prev_close: float) -> bool:
         """
-        TRIGGER CONDITIONS (any one fires):
-          Trigger A: W%R <= williams_r_threshold (default -75, read from settings.json)
-                     Deep oversold — no price drop required.
-          Trigger B: W%R <= -60 AND price dropped >= min_drop% from prev_close
-                     Moderate oversold with meaningful price drop confirmation.
-          Trigger C: W%R <= -75 AND price dropped >= min_drop% from prev_close
-                     Fills the gap — genuinely oversold with any confirmed drop.
-                     Catches cases like W%R=-78, drop=1.5% that Trigger A misses
-                     when threshold is at -80, and that Trigger B misses because
-                     W%R is already deep enough to not need B's loose entry.
+        ENTRY CONDITION (single, strict):
+          W%R <= williams_r_threshold (read from settings.json, default -80).
+          Price drop from prev close does NOT relax this — a buy is never
+          allowed when W%R is above the threshold.
 
         SLOT RULES:
           Slot 1 (first buy): Any trigger fires and no existing holding.
@@ -491,22 +488,15 @@ class SignalGenerator:
 
         drop_from_prev = ((prev_close - live_price) / prev_close * 100) if prev_close > 0 else 0.0
 
-        trigger_a = wr_val <= wr_threshold                              # deep oversold, no drop needed
-        trigger_b = (wr_val <= -60) and (drop_from_prev >= min_drop)   # moderate oversold + drop
-        trigger_c = (wr_val <= -75) and (drop_from_prev >= min_drop)   # genuinely oversold + any drop
-
-        if not trigger_a and not trigger_b and not trigger_c:
+        # Strict gate: only buy when W%R is at/below the configured threshold.
+        if wr_val > wr_threshold:
             logger.debug(
-                f"No trigger {symbol}: W%R={wr_val:.1f} "
-                f"(A<={wr_threshold}, B<=-60+drop>={min_drop}%, C<=-75+drop>={min_drop}%), "
-                f"drop={drop_from_prev:.2f}%"
+                f"No trigger {symbol}: W%R={wr_val:.1f} > threshold {wr_threshold} "
+                f"(drop={drop_from_prev:.2f}%)"
             )
             return False
 
-        trigger_str = []
-        if trigger_a: trigger_str.append(f"A(W%R={wr_val:.1f})")
-        if trigger_b: trigger_str.append(f"B(W%R={wr_val:.1f}+drop={drop_from_prev:.2f}%)")
-        if trigger_c: trigger_str.append(f"C(W%R={wr_val:.1f}+drop={drop_from_prev:.2f}%)")
+        trigger_str = [f"A(W%R={wr_val:.1f}<={wr_threshold})"]
 
         max_slots     = self._get_max_slots()
         buys_today    = self._get_buys_today(symbol)
