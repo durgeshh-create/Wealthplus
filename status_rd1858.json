@@ -1,6 +1,6 @@
 {
   "account": "RD1858",
-  "timestamp": "2026-12-16 15:30:40 IST",
+  "timestamp": "2026-12-16 15:31:43 IST",
   "bot_running": true,
   "total_value": 8211316.78,
   "today_pnl": -9404.8,
@@ -39,8 +39,8 @@
       "value": 305928.54,
       "pnl": -2867.52,
       "pnl_pct": -0.93,
-      "unrealised_pnl": -27158.48,
-      "unrealised_pnl_pct": -8.16,
+      "unrealised_pnl": -27009.13,
+      "unrealised_pnl_pct": -8.11,
       "strategy": "active",
       "buys_today": 7,
       "max_slots": 6
@@ -71,10 +71,10 @@
       "ltp": 117.46,
       "invested": 6516948.87,
       "value": 6665150.24,
-      "pnl": 148768.81,
-      "pnl_pct": 2.28,
-      "day_pnl": 1702.32,
-      "day_pnl_pct": 0.03,
+      "pnl": 148201.37,
+      "pnl_pct": 2.27,
+      "day_pnl": 1134.88,
+      "day_pnl_pct": 0.02,
       "tracked": false
     },
     {
@@ -119,10 +119,10 @@
       "ltp": 102.42,
       "invested": 332937.67,
       "value": 305928.54,
-      "pnl": -27158.48,
-      "pnl_pct": -8.16,
-      "day_pnl": -3016.87,
-      "day_pnl_pct": -0.98,
+      "pnl": -27009.13,
+      "pnl_pct": -8.11,
+      "day_pnl": -2867.52,
+      "day_pnl_pct": -0.93,
       "tracked": true
     }
   ],
@@ -131,7 +131,7 @@
     "total_cur_val": 9475310.98,
     "total_pnl": 180937.81,
     "total_pnl_pct": 1.95,
-    "day_pnl": -4690.58,
+    "day_pnl": -5108.67,
     "day_pnl_pct": -0.05,
     "count": 4
   },
@@ -140,9 +140,9 @@
       "symbol": "NIFTY26D2227800CE",
       "quantity": -26325,
       "avg": 1.02,
-      "ltp": 1.0,
-      "pnl": 614.25,
-      "unrealised": 614.25,
+      "ltp": 1.05,
+      "pnl": -702.0,
+      "unrealised": -702.0,
       "realised": 0.0,
       "buy_qty": 0,
       "sell_qty": 26325,
@@ -200,72 +200,72 @@
   "williams_r": [
     {
       "symbol": "JUNIORBEES",
-      "ltp": 788.9,
-      "change_pct": -0.79,
-      "williams_r": -78.33,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -43.5,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "BANKBEES",
-      "ltp": 655.09,
-      "change_pct": -1.51,
-      "williams_r": -72.09,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -30.98,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "HDFCSML250",
-      "ltp": 180.4,
-      "change_pct": -0.82,
-      "williams_r": -55.11,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -32.19,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "NIFTYBEES",
-      "ltp": 293.19,
-      "change_pct": -0.89,
-      "williams_r": -69.38,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -38.04,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "GOLDBEES",
-      "ltp": 102.42,
-      "change_pct": -0.93,
-      "williams_r": -74.11,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -54.95,
       "is_held": true,
       "avg_price": 111.46,
       "strategy": "active"
     },
     {
       "symbol": "MODEFENCE",
-      "ltp": 106.6,
-      "change_pct": -0.74,
-      "williams_r": -21.8,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -16.04,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "PHARMABEES",
-      "ltp": 31.7,
-      "change_pct": -0.47,
-      "williams_r": -31.2,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -22.44,
       "is_held": false,
       "avg_price": null,
       "strategy": "active"
     },
     {
       "symbol": "MID150BEES",
-      "ltp": 235.25,
-      "change_pct": -0.52,
-      "williams_r": -70.09,
+      "ltp": null,
+      "change_pct": null,
+      "williams_r": -46.7,
       "is_held": true,
       "avg_price": 230.47,
       "strategy": "bnh"
@@ -549,10 +549,10 @@
       "low": 25637.0
     },
     "INDIA VIX": {
-      "ltp": 14.58,
+      "ltp": 14.57,
       "prev_close": 14.25,
-      "change": 0.33,
-      "change_pct": 2.32,
+      "change": 0.32,
+      "change_pct": 2.25,
       "open": 14.25,
       "high": 14.8,
       "low": 13.88
@@ -718,7 +718,7 @@
       "las_quantity": 0.0
     }
   },
-  "available_cash": 27722.76,
-  "available_margin": 2016088.02,
+  "available_cash": 27020.76,
+  "available_margin": 2014684.02,
   "available_margin_note": null
 }
