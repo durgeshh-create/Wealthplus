@@ -15,3 +15,6 @@
 2026-12-17 13:02:32 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: NIFTYBEES @ ₹292.4
 2026-12-17 13:02:32 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 68 × NIFTYBEES @ ₹292.43
 2026-12-17 13:02:33 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: NIFTYBEES x68 @ ₹292.30
+2026-12-17 15:32:35 IST | ERROR    | kiteconnect.ticker   | Connection error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-17 15:32:35 IST | ERROR    | backend.data.realtime | ❌ WebSocket error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-17 15:32:35 IST | ERROR    | kiteconnect.ticker   | Connection closed: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
