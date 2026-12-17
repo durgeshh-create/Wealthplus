@@ -16,3 +16,243 @@
 2026-12-17 11:19:12 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 70 units @ ₹117.47
 2026-12-17 11:20:54 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Margin not credited after 90s: live_balance ₹30,356.39 < required ₹34,849.20. LIQUIDCASE was sold (70 units) — cash should credit shortly.
 2026-12-17 12:25:36 IST | ERROR    | kiteconnect.ticker   | Connection closed: 1001 - CloudFlare WebSocket proxy restarting
+2026-12-17 12:26:20 IST | WARNING  | backend.data.realtime | REST LTP fallback for GOLDBEES (3693569): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:20 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:22 IST | WARNING  | backend.data.realtime | REST LTP fallback for JUNIORBEES (2800385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:22 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:22 IST | WARNING  | backend.data.realtime | REST LTP fallback for BANKBEES (2928385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:22 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:22 IST | WARNING  | backend.data.realtime | REST LTP fallback for HDFCSML250 (3643649): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:22 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:23 IST | WARNING  | backend.data.realtime | REST LTP fallback for NIFTYBEES (2707457): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:23 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:23 IST | WARNING  | backend.data.realtime | REST LTP fallback for GOLDBEES (3693569): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:23 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:23 IST | WARNING  | backend.data.realtime | REST LTP fallback for MODEFENCE (6385665): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:23 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:23 IST | WARNING  | backend.data.realtime | REST LTP fallback for PHARMABEES (1273089): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:23 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:23 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:23 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:24 IST | WARNING  | backend.data.realtime | REST LTP fallback for JUNIORBEES (2800385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:24 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:24 IST | WARNING  | backend.data.realtime | REST LTP fallback for BANKBEES (2928385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:24 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:25 IST | WARNING  | backend.data.realtime | REST LTP fallback for HDFCSML250 (3643649): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:25 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:25 IST | WARNING  | backend.data.realtime | REST LTP fallback for NIFTYBEES (2707457): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:25 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:25 IST | WARNING  | backend.data.realtime | REST LTP fallback for GOLDBEES (3693569): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:25 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:25 IST | WARNING  | backend.data.realtime | REST LTP fallback for MODEFENCE (6385665): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:25 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:25 IST | WARNING  | backend.data.realtime | REST LTP fallback for PHARMABEES (1273089): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:25 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:26 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:26 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:26 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:26 IST | WARNING  | backend.data.realtime | REST LTP fallback for JUNIORBEES (2800385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:26 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:26 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:27 IST | WARNING  | backend.data.realtime | REST LTP fallback for BANKBEES (2928385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:27 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:27 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:27 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for MID150BEES — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:27 IST | WARNING  | backend.data.realtime | REST LTP fallback for HDFCSML250 (3643649): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:27 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:27 IST | WARNING  | backend.data.realtime | REST LTP fallback for LIQUIDCASE (5568001): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:27 IST | WARNING  | backend.data.realtime | REST LTP fallback for NIFTYBEES (2707457): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:27 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:27 IST | WARNING  | backend.data.realtime | REST LTP fallback for GOLDBEES (3693569): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:27 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:28 IST | WARNING  | backend.data.realtime | REST LTP fallback for MODEFENCE (6385665): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:28 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:28 IST | WARNING  | backend.data.realtime | REST LTP fallback for PHARMABEES (1273089): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:28 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:28 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:28 IST | WARNING  | backend.data.realtime | REST LTP fallback for JUNIORBEES (2800385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:28 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:29 IST | WARNING  | backend.data.realtime | REST LTP fallback for BANKBEES (2928385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:29 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:29 IST | WARNING  | backend.data.realtime | REST LTP fallback for HDFCSML250 (3643649): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:29 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:29 IST | WARNING  | backend.data.realtime | REST LTP fallback for NIFTYBEES (2707457): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:29 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:29 IST | WARNING  | backend.data.realtime | REST LTP fallback for GOLDBEES (3693569): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:29 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for GOLDBEES — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:29 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:29 IST | WARNING  | backend.data.realtime | REST LTP fallback for MODEFENCE (6385665): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:29 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:30 IST | WARNING  | backend.data.realtime | REST LTP fallback for PHARMABEES (1273089): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:30 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:30 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:31 IST | WARNING  | backend.data.realtime | REST LTP fallback for JUNIORBEES (2800385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:31 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for JUNIORBEES — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:31 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:31 IST | WARNING  | backend.data.realtime | REST LTP fallback for BANKBEES (2928385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:31 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for BANKBEES — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:31 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:31 IST | WARNING  | backend.data.realtime | REST LTP fallback for HDFCSML250 (3643649): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:31 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for HDFCSML250 — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:31 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:32 IST | WARNING  | backend.data.realtime | REST LTP fallback for NIFTYBEES (2707457): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:32 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for NIFTYBEES — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:32 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:32 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:32 IST | WARNING  | backend.data.realtime | REST LTP fallback for MODEFENCE (6385665): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:32 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for MODEFENCE — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:32 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:32 IST | WARNING  | backend.data.realtime | REST LTP fallback for PHARMABEES (1273089): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:32 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for PHARMABEES — pausing REST quote calls for this symbol for 30s (trip #1 for this symbol)
+2026-12-17 12:26:32 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:32 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:33 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:35 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:37 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:39 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:41 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:42 IST | WARNING  | backend.data.realtime | REST LTP fallback for LIQUIDCASE (5568001): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:43 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:45 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:47 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:49 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:51 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:53 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:55 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:57 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:57 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:58 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:58 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:58 IST | WARNING  | backend.data.realtime | REST LTP fallback for LIQUIDCASE (5568001): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:26:59 IST | WARNING  | backend.data.realtime | REST LTP fallback for MID150BEES (2177537): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:26:59 IST | WARNING  | backend.data.realtime | 🔌 REST LTP fallback circuit breaker OPEN for MID150BEES — pausing REST quote calls for this symbol for 60s (trip #2 for this symbol)
+2026-12-17 12:26:59 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:02 IST | WARNING  | backend.data.realtime | REST LTP fallback for JUNIORBEES (2800385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:02 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:02 IST | WARNING  | backend.data.realtime | REST LTP fallback for BANKBEES (2928385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:02 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:02 IST | WARNING  | backend.data.realtime | REST LTP fallback for HDFCSML250 (3643649): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:02 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:02 IST | WARNING  | backend.data.realtime | REST LTP fallback for NIFTYBEES (2707457): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:02 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:03 IST | WARNING  | backend.data.realtime | REST LTP fallback for GOLDBEES (3693569): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:03 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:03 IST | WARNING  | backend.data.realtime | REST LTP fallback for MODEFENCE (6385665): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:03 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:03 IST | WARNING  | backend.data.realtime | REST LTP fallback for PHARMABEES (1273089): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:03 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:03 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:04 IST | WARNING  | backend.data.realtime | REST LTP fallback for JUNIORBEES (2800385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:04 IST | WARNING  | backend.strategy.signal_generator | ⚠️ JUNIORBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:04 IST | WARNING  | backend.data.realtime | REST LTP fallback for BANKBEES (2928385): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:04 IST | WARNING  | backend.strategy.signal_generator | ⚠️ BANKBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:05 IST | WARNING  | backend.data.realtime | REST LTP fallback for HDFCSML250 (3643649): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:05 IST | WARNING  | backend.strategy.signal_generator | ⚠️ HDFCSML250: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:05 IST | WARNING  | backend.data.realtime | REST LTP fallback for NIFTYBEES (2707457): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:05 IST | WARNING  | backend.strategy.signal_generator | ⚠️ NIFTYBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:05 IST | WARNING  | backend.data.realtime | REST LTP fallback for GOLDBEES (3693569): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:05 IST | WARNING  | backend.strategy.signal_generator | ⚠️ GOLDBEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:05 IST | WARNING  | backend.data.realtime | REST LTP fallback for MODEFENCE (6385665): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:05 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MODEFENCE: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:05 IST | WARNING  | backend.data.realtime | REST LTP fallback for PHARMABEES (1273089): HTTP 400 — {"status": "error","message": "Bad Request","error_type": "InputException"}
+2026-12-17 12:27:05 IST | WARNING  | backend.strategy.signal_generator | ⚠️ PHARMABEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
+2026-12-17 12:27:05 IST | WARNING  | backend.strategy.signal_generator | ⚠️ MID150BEES: no live price available — skipping signal generation this cycle (not using stale daily close as a substitute)
