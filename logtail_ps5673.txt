@@ -14,3 +14,4 @@
 2026-12-17 09:20:07 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217150109871
 2026-12-17 09:20:15 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹234.5
 2026-12-17 09:20:16 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 10 × ₹234.50 = ₹2345 | LIMIT | Available Cash
+2026-12-17 09:21:43 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Margin not credited after 90s: live_balance ₹26,201.80 < required ₹34,832.20. LIQUIDCASE was sold (65 units) — cash should credit shortly.
