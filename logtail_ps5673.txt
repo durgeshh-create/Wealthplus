@@ -1,0 +1,16 @@
+2026-12-17 09:20:01 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-89.2<=-80.0)]: NIFTYBEES | Price=₹291.53 | PrevClose=₹293.26 | AvgBuy=None | Slot 1/6
+2026-12-17 09:20:01 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-89.23 | ₹291.53
+2026-12-17 09:20:01 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: NIFTYBEES                       
+2026-12-17 09:20:01 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹12850.00 + sell 60 LIQUIDCASE × ₹117.47 = ₹7048.20 (shortfall) → Buy 68 NIFTYBEES × ₹291.53 = ₹19824.04
+2026-12-17 09:20:01 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹291.65 for NIFTYBEES (LTP was ₹291.53, top_ask from depth)
+2026-12-17 09:20:01 IST | INFO     | backend.orders.manager | smart_buy 68 × NIFTYBEES @ ₹291.65 (cost ₹19,832.20) | Available cash: ₹27,850.00 (spendable after ₹15000 reserve: ₹12,850.00)
+2026-12-17 09:20:01 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.47 (top_bid from depth)
+2026-12-17 09:20:01 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 65 x LIQUIDCASE
+2026-12-17 09:20:02 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217150108836
+2026-12-17 09:20:02 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.47
+2026-12-17 09:20:02 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 65 units @ ₹117.47
+2026-12-17 09:20:06 IST | INFO     | backend.orders.manager | smart_buy 10 × MID150BEES @ ₹234.50 (cost ₹2,345.00) | Available cash: ₹27,850.00 (spendable after ₹15000 reserve: ₹12,850.00)
+2026-12-17 09:20:06 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 10 x MID150BEES
+2026-12-17 09:20:07 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217150109871
+2026-12-17 09:20:15 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹234.5
+2026-12-17 09:20:16 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 10 × ₹234.50 = ₹2345 | LIMIT | Available Cash
