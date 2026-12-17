@@ -15,3 +15,20 @@
 2026-12-17 09:20:15 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹234.5
 2026-12-17 09:20:16 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 10 × ₹234.50 = ₹2345 | LIMIT | Available Cash
 2026-12-17 09:21:43 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Margin not credited after 90s: live_balance ₹26,569.15 < required ₹34,835.60. LIQUIDCASE was sold (70 units) — cash should credit shortly.
+2026-12-17 09:33:59 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-87.2<=-80.0)]: BANKBEES | Price=₹651.40 | PrevClose=₹654.95 | AvgBuy=₹657.99 | Slot 1/6
+2026-12-17 09:33:59 IST | INFO     | __main__             |   🟢 BUY: BANKBEES | W%R=-87.17 | ₹651.40
+2026-12-17 09:33:59 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: BANKBEES                        
+2026-12-17 09:33:59 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹12272.50 + sell 62 LIQUIDCASE × ₹117.47 = ₹7283.14 (shortfall) → Buy 30 BANKBEES × ₹651.40 = ₹19542.00
+2026-12-17 09:33:59 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹651.77 for BANKBEES (LTP was ₹651.40, top_ask from depth)
+2026-12-17 09:33:59 IST | INFO     | backend.orders.manager | smart_buy 30 × BANKBEES @ ₹651.77 (cost ₹19,553.10) | Available cash: ₹27,272.50 (spendable after ₹15000 reserve: ₹12,272.50)
+2026-12-17 09:34:00 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.46 (top_bid from depth)
+2026-12-17 09:34:00 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 67 x LIQUIDCASE
+2026-12-17 09:34:00 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217190207904
+2026-12-17 09:34:01 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.46
+2026-12-17 09:34:01 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 67 units @ ₹117.47
+2026-12-17 09:34:03 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹651.77 → ₹651.77 (top_ask from depth)
+2026-12-17 09:34:03 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 30 x BANKBEES
+2026-12-17 09:34:03 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217190208226
+2026-12-17 09:34:04 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: BANKBEES @ ₹651.73
+2026-12-17 09:34:04 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 30 × BANKBEES @ ₹651.77
+2026-12-17 09:34:04 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: BANKBEES x30 @ ₹651.40
