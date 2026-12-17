@@ -1,0 +1,17 @@
+2026-12-17 13:02:25 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-80.0<=-80.0)]: NIFTYBEES | Price=₹292.30 | PrevClose=₹293.26 | AvgBuy=None | Slot 1/6
+2026-12-17 13:02:25 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-80.02 | ₹292.30
+2026-12-17 13:02:25 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: NIFTYBEES                       
+2026-12-17 13:02:25 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹12272.50 + sell 65 LIQUIDCASE × ₹117.46 = ₹7634.90 (shortfall) → Buy 68 NIFTYBEES × ₹292.30 = ₹19876.40
+2026-12-17 13:02:25 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹292.43 for NIFTYBEES (LTP was ₹292.30, top_ask from depth)
+2026-12-17 13:02:26 IST | INFO     | backend.orders.manager | smart_buy 68 × NIFTYBEES @ ₹292.43 (cost ₹19,885.24) | Available cash: ₹27,272.50 (spendable after ₹15000 reserve: ₹12,272.50)
+2026-12-17 13:02:26 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.46 (top_bid from depth)
+2026-12-17 13:02:26 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 70 x LIQUIDCASE
+2026-12-17 13:02:26 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217190971067
+2026-12-17 13:02:27 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.46
+2026-12-17 13:02:27 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 70 units @ ₹117.46
+2026-12-17 13:02:29 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹292.43 → ₹292.40 (top_ask from depth)
+2026-12-17 13:02:29 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 68 x NIFTYBEES
+2026-12-17 13:02:29 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217190971250
+2026-12-17 13:02:32 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: NIFTYBEES @ ₹292.4
+2026-12-17 13:02:32 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 68 × NIFTYBEES @ ₹292.43
+2026-12-17 13:02:33 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: NIFTYBEES x68 @ ₹292.30
