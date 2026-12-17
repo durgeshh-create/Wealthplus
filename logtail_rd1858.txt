@@ -3,3 +3,14 @@
 2026-12-17 11:18:09 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217190669475
 2026-12-17 11:18:10 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹234.86
 2026-12-17 11:18:10 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 8 × ₹234.90 = ₹1879 | LIMIT | Available Cash
+2026-12-17 11:19:10 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-84.9<=-80.0)]: NIFTYBEES | Price=₹291.89 | PrevClose=₹293.26 | AvgBuy=None | Slot 1/6
+2026-12-17 11:19:10 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-84.93 | ₹291.89
+2026-12-17 11:19:10 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: NIFTYBEES                       
+2026-12-17 11:19:10 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹12272.50 + sell 65 LIQUIDCASE × ₹117.47 = ₹7635.55 (shortfall) → Buy 68 NIFTYBEES × ₹291.89 = ₹19848.52
+2026-12-17 11:19:10 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹291.90 for NIFTYBEES (LTP was ₹291.89, top_ask from depth)
+2026-12-17 11:19:10 IST | INFO     | backend.orders.manager | smart_buy 68 × NIFTYBEES @ ₹291.90 (cost ₹19,849.20) | Available cash: ₹27,272.50 (spendable after ₹15000 reserve: ₹12,272.50)
+2026-12-17 11:19:11 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.46 (top_bid from depth)
+2026-12-17 11:19:11 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 70 x LIQUIDCASE
+2026-12-17 11:19:11 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261217190673254
+2026-12-17 11:19:12 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.46
+2026-12-17 11:19:12 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 70 units @ ₹117.47
