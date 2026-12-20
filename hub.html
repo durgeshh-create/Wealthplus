@@ -49,6 +49,7 @@
             transition: background 0.2s ease;
         }
         .mkt-chip:hover { background: #fff; }
+        .mkt-chip:last-child:nth-child(odd) { grid-column: span 2; }
         .mkt-label { color: #64748b; font-weight: 700; letter-spacing: 0.02em; }
         .mkt-price { color: #1e293b; font-weight: 700; }
         .mkt-change { font-weight: 700; margin-left: 4px; }
@@ -245,7 +246,8 @@
             { id: 'nifty',  label: 'NIFTY 50',   symbols: ['%5ENSEI'],                    decimals: 2, url: 'https://www.google.com/finance/quote/NIFTY_50:INDEXNSE' },
             { id: 'vix',    label: 'INDIA VIX',  symbols: ['%5EINDIAVIX'],                decimals: 2, url: 'https://www.google.com/finance/quote/INDIA_VIX:INDEXNSE' },
             { id: 'gold',   label: 'GOLDBEES',   symbols: ['GOLDBEES.NS'],                decimals: 2, url: 'https://www.google.com/finance/quote/GOLDBEES:NSE' },
-            { id: 'mid',    label: 'MID150BEES', symbols: ['MID150BEES.NS'],              decimals: 2, url: 'https://www.google.com/finance/quote/MID150BEES:NSE' }
+            { id: 'mid',    label: 'MID150BEES', symbols: ['MID150BEES.NS'],              decimals: 2, url: 'https://www.google.com/finance/quote/MID150BEES:NSE' },
+            { id: 'dow',    label: 'DOW FUT',    symbols: ['YM=F'],                       decimals: 2, url: 'https://finance.yahoo.com/quote/YM%3DF' }
         ];
 
         const REFRESH_MS = 60 * 1000;
