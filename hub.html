@@ -44,7 +44,7 @@
         /* Live market ticker */
         .mkt-chip {
             display: flex; flex-direction: column; align-items: center; gap: 1px;
-            padding: 4px 8px; border-radius: 8px; background: rgba(241,245,249,0.8);
+            padding: 5px 6px; border-radius: 8px; min-width: 0; background: rgba(241,245,249,0.8);
             border: 1px solid #e2e8f0; white-space: nowrap; line-height: 1.25;
             transition: background 0.2s ease;
         }
@@ -95,8 +95,8 @@
                                 <p class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mt-0.5">Algorithmic Trading & Analytics</p>
                             </div>
                         </div>
-                        <div class="flex flex-col items-start sm:items-end gap-1">
-                            <div class="flex flex-wrap sm:justify-end gap-1.5" id="mkt-ticker"></div>
+                        <div class="flex flex-col items-end gap-1 w-full sm:w-auto">
+                            <div class="grid grid-cols-3 gap-1.5 w-full sm:w-[400px]" id="mkt-ticker"></div>
                             <span class="text-[9px] font-semibold text-slate-400 flex items-center gap-1.5">
                                 <span class="mkt-dot off" id="mkt-dot"></span><span id="mkt-updated">&mdash;</span>
                             </span>
