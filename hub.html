@@ -40,6 +40,26 @@
             transform: scale(1.1) rotate(-5deg);
             opacity: 0.12;
         }
+
+        /* Live market ticker */
+        .mkt-chip {
+            display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+            padding: 5px 8px; border-radius: 8px; background: rgba(241,245,249,0.8);
+            border: 1px solid #e2e8f0; font-size: 11px; white-space: nowrap;
+            transition: background 0.2s ease;
+        }
+        .mkt-chip:hover { background: #fff; }
+        .mkt-label { color: #64748b; font-weight: 700; letter-spacing: 0.02em; }
+        .mkt-price { color: #1e293b; font-weight: 700; }
+        .mkt-change { font-weight: 700; margin-left: 4px; }
+        .mkt-change.up { color: #0a8f6e; }
+        .mkt-change.down { color: #c62828; }
+        .mkt-change.flat { color: #64748b; }
+        .mkt-chip.loading .mkt-price, .mkt-chip.loading .mkt-change { opacity: 0.4; }
+        .mkt-chip.stale .mkt-price { color: #b45309; }
+        @keyframes mktPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .mkt-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; animation: mktPulse 2s infinite; }
+        .mkt-dot.off { background: #f59e0b; animation: none; }
     </style>
 </head>
 <body class="relative flex flex-col items-center justify-start lg:justify-center p-4 sm:p-6 overflow-y-auto lg:overflow-y-hidden min-h-screen lg:min-h-0">
@@ -128,6 +148,16 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
                                 </a>
                             </div>
+
+                            <div class="mt-2 pt-2 border-t border-slate-100">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <span class="mkt-dot off" id="mkt-dot"></span> Live Market
+                                    </span>
+                                    <span class="text-[10px] font-semibold text-slate-400" id="mkt-updated">&mdash;</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5" id="mkt-ticker"></div>
+                            </div>
                         </div>
 
                     </div>
@@ -195,5 +225,177 @@
         </div>
     </main>
 
+
+    <script>
+    (function () {
+        // ===== Same data source as portfolio_analyzer.html =====
+        // Yahoo Finance chart API, reached through the same own Cloudflare Worker
+        // (tried alone first) with the shared free CORS proxies as fallback.
+        const OWN_PROXY_URL = "https://portfolio-cors-proxy.durgeshh.workers.dev/?url=";
+        const corsProxies = [
+            ...(OWN_PROXY_URL ? [{ url: OWN_PROXY_URL, name: "own-worker" }] : []),
+            { url: "https://api.codetabs.com/v1/proxy?quest=", name: "codetabs" },
+            { url: "https://corsproxy.io/?url=", name: "corsproxy" },
+            { url: "https://api.allorigins.win/raw?url=", name: "allorigins" },
+            { url: "https://thingproxy.freeboard.io/fetch/", name: "thingproxy" }
+        ];
+
+        // Add or remove instruments here. `symbols` are tried in order.
+        const instruments = [
+            { id: 'nifty',  label: 'NIFTY 50',   symbols: ['%5ENSEI'],                    decimals: 2, url: 'https://www.google.com/finance/quote/NIFTY_50:INDEXNSE' },
+            { id: 'vix',    label: 'INDIA VIX',  symbols: ['%5EINDIAVIX'],                decimals: 2, url: 'https://www.google.com/finance/quote/INDIA_VIX:INDEXNSE' },
+            { id: 'gold',   label: 'GOLDBEES',   symbols: ['GOLDBEES.NS'],                decimals: 2, url: 'https://www.google.com/finance/quote/GOLDBEES:NSE' },
+            { id: 'mind',   label: 'MINDSPACE',  symbols: ['MINDSPACE.BO', '543217.BO'],  decimals: 2, url: 'https://www.google.com/finance/beta/quote/543217:BOM' }
+        ];
+
+        const REFRESH_MS = 60 * 1000;
+        const CACHE_KEY = 'hub_market_cache_v1';
+        const MAX_AGE_MS = 4 * 24 * 60 * 60 * 1000; // reject stale proxy copies (covers weekends/holidays)
+
+        async function fetchViaSingleProxy(url, idx, timeoutMs) {
+            const proxy = corsProxies[idx];
+            const controller = new AbortController();
+            const t = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(proxy.url + encodeURIComponent(url), { signal: controller.signal, cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const text = await res.text();
+                if (!text || text.length < 2) throw new Error('Empty response');
+                return text;
+            } finally { clearTimeout(t); }
+        }
+
+        async function fetchViaProxies(url, timeoutMs) {
+            const hasOwn = corsProxies[0] && corsProxies[0].name === 'own-worker';
+            if (hasOwn) {
+                try { return await fetchViaSingleProxy(url, 0, timeoutMs); }
+                catch (e) { console.warn('Own proxy failed, falling back:', e.message); }
+            }
+            const start = hasOwn ? 1 : 0;
+            return Promise.any(corsProxies.slice(start).map((_, i) => fetchViaSingleProxy(url, start + i, timeoutMs)));
+        }
+
+        async function fetchQuoteSingle(symbol) {
+            const hosts = ['https://query1.finance.yahoo.com', 'https://query2.finance.yahoo.com'];
+            let lastErr;
+            for (let i = 0; i < hosts.length; i++) {
+                const url = `${hosts[i]}/v8/finance/chart/${symbol}?range=1d&interval=5m&_=${Date.now()}`;
+                try {
+                    const json = JSON.parse(await fetchViaProxies(url, 12000));
+                    const meta = json && json.chart && json.chart.result && json.chart.result[0] && json.chart.result[0].meta;
+                    if (!meta || meta.regularMarketPrice === undefined) throw new Error('No meta in chart response');
+                    const price = meta.regularMarketPrice;
+                    const prev = (meta.previousClose !== undefined && meta.previousClose !== null) ? meta.previousClose : meta.chartPreviousClose;
+                    const changePct = prev ? ((price - prev) / prev) * 100 : null;
+                    const marketTimeMs = (meta.regularMarketTime || 0) * 1000;
+                    if (!marketTimeMs || Date.now() - marketTimeMs > MAX_AGE_MS) throw new Error('Stale quote');
+                    return { price, changePct };
+                } catch (e) {
+                    lastErr = e;
+                    if (i < hosts.length - 1) await new Promise(r => setTimeout(r, 300));
+                }
+            }
+            throw lastErr || new Error('Quote fetch failed');
+        }
+
+        async function fetchQuote(symbols) {
+            let lastErr;
+            for (const s of symbols) {
+                try { return await fetchQuoteSingle(s); } catch (e) { lastErr = e; }
+            }
+            throw lastErr || new Error('All symbols failed');
+        }
+
+        // ===== Rendering =====
+        const container = document.getElementById('mkt-ticker');
+        const dot = document.getElementById('mkt-dot');
+        const updatedEl = document.getElementById('mkt-updated');
+
+        instruments.forEach(inst => {
+            const a = document.createElement('a');
+            a.href = inst.url; a.target = '_blank'; a.rel = 'noopener';
+            a.id = 'mkt-' + inst.id;
+            a.className = 'mkt-chip loading';
+            a.innerHTML = '<span class="mkt-label">' + inst.label + '</span>' +
+                          '<span><span class="mkt-price">&mdash;</span><span class="mkt-change flat"></span></span>';
+            container.appendChild(a);
+        });
+
+        function ageLabel(ts) {
+            const ms = Date.now() - ts;
+            if (ms < 60000) return 'just now';
+            if (ms < 3600000) return Math.floor(ms / 60000) + 'm ago';
+            if (ms < 86400000) return Math.floor(ms / 3600000) + 'h ago';
+            return Math.floor(ms / 86400000) + 'd ago';
+        }
+
+        function renderChip(inst, price, changePct, stale, ts) {
+            const el = document.getElementById('mkt-' + inst.id);
+            if (!el) return;
+            el.querySelector('.mkt-price').textContent =
+                price.toLocaleString('en-IN', { minimumFractionDigits: inst.decimals, maximumFractionDigits: inst.decimals });
+            const ch = el.querySelector('.mkt-change');
+            if (changePct === null || changePct === undefined || isNaN(changePct)) {
+                ch.textContent = ''; ch.className = 'mkt-change flat';
+            } else {
+                ch.textContent = (changePct > 0 ? '+' : '') + changePct.toFixed(2) + '%';
+                ch.className = 'mkt-change ' + (changePct > 0 ? 'up' : changePct < 0 ? 'down' : 'flat');
+            }
+            el.classList.remove('loading');
+            el.classList.toggle('stale', !!stale);
+            el.title = stale && ts ? 'Cached ' + ageLabel(ts) : 'Live';
+        }
+
+        function readCache() {
+            try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function writeCache(id, price, changePct) {
+            try {
+                const c = readCache();
+                c[id] = { price, changePct, ts: Date.now() };
+                localStorage.setItem(CACHE_KEY, JSON.stringify(c));
+            } catch (e) {}
+        }
+
+        function setStatus(live, ts) {
+            dot.classList.toggle('off', !live);
+            updatedEl.textContent = ts ? (live ? 'Updated ' : 'Cached ') + (live ? new Date(ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : ageLabel(ts)) : '\u2014';
+        }
+
+        // Show cached values instantly while live fetch is in flight
+        (function loadCache() {
+            const c = readCache();
+            let newest = 0;
+            instruments.forEach(inst => {
+                const v = c[inst.id];
+                if (v) { renderChip(inst, v.price, v.changePct, true, v.ts); newest = Math.max(newest, v.ts); }
+            });
+            if (newest) setStatus(false, newest);
+        })();
+
+        let inFlight = false;
+        async function update() {
+            if (inFlight) return;
+            inFlight = true;
+            let okCount = 0;
+            await Promise.all(instruments.map(async inst => {
+                try {
+                    const q = await fetchQuote(inst.symbols);
+                    renderChip(inst, q.price, q.changePct, false);
+                    writeCache(inst.id, q.price, q.changePct);
+                    okCount++;
+                } catch (e) {
+                    console.warn('Market fetch failed for ' + inst.label + ':', e.message);
+                }
+            }));
+            if (okCount > 0) setStatus(true, Date.now());
+            inFlight = false;
+        }
+
+        update();
+        setInterval(() => { if (!document.hidden) update(); }, REFRESH_MS);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+    })();
+    </script>
 </body>
 </html>
