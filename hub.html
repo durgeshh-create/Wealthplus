@@ -43,16 +43,15 @@
 
         /* Live market ticker */
         .mkt-chip {
-            display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
-            padding: 5px 8px; border-radius: 8px; background: rgba(241,245,249,0.8);
-            border: 1px solid #e2e8f0; font-size: 11px; white-space: nowrap;
+            display: flex; flex-direction: column; align-items: center; gap: 1px;
+            padding: 4px 8px; border-radius: 8px; background: rgba(241,245,249,0.8);
+            border: 1px solid #e2e8f0; white-space: nowrap; line-height: 1.25;
             transition: background 0.2s ease;
         }
         .mkt-chip:hover { background: #fff; }
-        .mkt-chip:last-child:nth-child(odd) { grid-column: span 2; }
-        .mkt-label { color: #64748b; font-weight: 700; letter-spacing: 0.02em; }
-        .mkt-price { color: #1e293b; font-weight: 700; }
-        .mkt-change { font-weight: 700; margin-left: 4px; }
+        .mkt-label { color: #64748b; font-weight: 700; letter-spacing: 0.03em; font-size: 9px; }
+        .mkt-price { color: #1e293b; font-weight: 700; font-size: 11px; }
+        .mkt-change { font-weight: 700; margin-left: 4px; font-size: 10.5px; }
         .mkt-change.up { color: #0a8f6e; }
         .mkt-change.down { color: #c62828; }
         .mkt-change.flat { color: #64748b; }
@@ -96,9 +95,12 @@
                                 <p class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mt-0.5">Algorithmic Trading & Analytics</p>
                             </div>
                         </div>
-                        <p class="text-slate-500 text-xs font-medium leading-relaxed max-w-md sm:text-right">
-                            Automated trading engine and execution dashboard integrated with Zerodha Kite, alongside strategic enhancement models.
-                        </p>
+                        <div class="flex flex-col items-start sm:items-end gap-1">
+                            <div class="flex flex-wrap sm:justify-end gap-1.5" id="mkt-ticker"></div>
+                            <span class="text-[9px] font-semibold text-slate-400 flex items-center gap-1.5">
+                                <span class="mkt-dot off" id="mkt-dot"></span><span id="mkt-updated">&mdash;</span>
+                            </span>
+                        </div>
                     </div>
 
                     <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
@@ -148,16 +150,6 @@
                                     <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-slate-400"></i> Workflow scheduling</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
                                 </a>
-                            </div>
-
-                            <div class="mt-2 pt-2 border-t border-slate-100">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                                        <span class="mkt-dot off" id="mkt-dot"></span> Live Market
-                                    </span>
-                                    <span class="text-[10px] font-semibold text-slate-400" id="mkt-updated">&mdash;</span>
-                                </div>
-                                <div class="grid grid-cols-2 gap-1.5" id="mkt-ticker"></div>
                             </div>
                         </div>
 
@@ -245,9 +237,10 @@
         const instruments = [
             { id: 'nifty',  label: 'NIFTY 50',   symbols: ['%5ENSEI'],                    decimals: 2, url: 'https://www.google.com/finance/quote/NIFTY_50:INDEXNSE' },
             { id: 'vix',    label: 'INDIA VIX',  symbols: ['%5EINDIAVIX'],                decimals: 2, url: 'https://www.google.com/finance/quote/INDIA_VIX:INDEXNSE' },
+            { id: 'dow',    label: 'DOW FUT',    symbols: ['YM=F'],                       decimals: 2, url: 'https://finance.yahoo.com/quote/YM%3DF' },
             { id: 'gold',   label: 'GOLDBEES',   symbols: ['GOLDBEES.NS'],                decimals: 2, url: 'https://www.google.com/finance/quote/GOLDBEES:NSE' },
             { id: 'mid',    label: 'MID150BEES', symbols: ['MID150BEES.NS'],              decimals: 2, url: 'https://www.google.com/finance/quote/MID150BEES:NSE' },
-            { id: 'dow',    label: 'DOW FUT',    symbols: ['YM=F'],                       decimals: 2, url: 'https://finance.yahoo.com/quote/YM%3DF' }
+            { id: 'mind',   label: 'MINDSPACE',  symbols: ['MINDSPACE.BO', '543217.BO'],  decimals: 2, url: 'https://kite.zerodha.com/' }
         ];
 
         const REFRESH_MS = 60 * 1000;
