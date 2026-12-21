@@ -1,0 +1,17 @@
+2026-12-21 09:20:01 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-99.3<=-80.0)]: MOREALTY | Price=₹92.34 | PrevClose=₹93.56 | AvgBuy=None | Slot 1/6
+2026-12-21 09:20:01 IST | INFO     | __main__             |   🟢 BUY: MOREALTY | W%R=-99.34 | ₹92.34
+2026-12-21 09:20:01 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MOREALTY                        
+2026-12-21 09:20:01 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹3641.60 + sell 139 LIQUIDCASE × ₹117.54 = ₹16338.06 (shortfall) → Buy 216 MOREALTY × ₹92.34 = ₹19945.44
+2026-12-21 09:20:01 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹92.34 for MOREALTY (LTP was ₹92.34, top_ask from depth)
+2026-12-21 09:20:01 IST | INFO     | backend.orders.manager | smart_buy 216 × MOREALTY @ ₹92.34 (cost ₹19,945.44) | Available cash: ₹18,641.60 (spendable after ₹15000 reserve: ₹3,641.60)
+2026-12-21 09:20:02 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.54 (top_bid from depth)
+2026-12-21 09:20:02 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 150 x LIQUIDCASE
+2026-12-21 09:20:02 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261221190091698
+2026-12-21 09:20:02 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.54
+2026-12-21 09:20:02 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 150 units @ ₹117.54
+2026-12-21 09:20:05 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹92.34 → ₹92.43 (top_ask from depth)
+2026-12-21 09:20:05 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 216 x MOREALTY
+2026-12-21 09:20:05 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261221190092152
+2026-12-21 09:20:05 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MOREALTY @ ₹92.39
+2026-12-21 09:20:05 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 216 × MOREALTY @ ₹92.34
+2026-12-21 09:20:06 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: MOREALTY x216 @ ₹92.34
