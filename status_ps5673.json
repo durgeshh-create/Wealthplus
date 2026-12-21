@@ -1,9 +1,9 @@
 {
   "account": "PS5673",
-  "timestamp": "2026-12-21 09:07:30 IST",
+  "timestamp": "2026-12-21 09:08:35 IST",
   "bot_running": true,
-  "total_value": 8349095.59,
-  "today_pnl": 0.0,
+  "total_value": 8349484.22,
+  "today_pnl": 388.63,
   "today_pnl_pct": 0.0,
   "liquidcase": {
     "quantity": 53850,
@@ -52,10 +52,10 @@
       "symbol": "GOLDBEES",
       "quantity": 3533,
       "avg": 111.21,
-      "ltp": 102.39,
-      "value": 361743.87,
-      "pnl": 0.0,
-      "pnl_pct": 0.0,
+      "ltp": 102.5,
+      "value": 362132.5,
+      "pnl": 388.63,
+      "pnl_pct": 0.11,
       "unrealised_pnl": -31152.52,
       "unrealised_pnl_pct": -7.93,
       "strategy": "active",
@@ -161,9 +161,9 @@
       "quantity": 3533,
       "pledged": 0,
       "avg": 111.21,
-      "ltp": 102.39,
+      "ltp": 102.5,
       "invested": 392896.39,
-      "value": 361743.87,
+      "value": 362132.5,
       "pnl": -31152.52,
       "pnl_pct": -7.93,
       "day_pnl": 0.0,
@@ -221,8 +221,8 @@
   ],
   "equity_summary": {
     "total_invested": 9471101.62,
-    "total_cur_val": 9651821.29,
-    "total_pnl": 180719.67,
+    "total_cur_val": 9652209.92,
+    "total_pnl": 181108.3,
     "total_pnl_pct": 1.91,
     "day_pnl": 0.0,
     "day_pnl_pct": 0.0,
@@ -281,9 +281,9 @@
     },
     {
       "symbol": "GOLDBEES",
-      "ltp": 102.39,
-      "change_pct": 0.0,
-      "williams_r": -74.65,
+      "ltp": 102.5,
+      "change_pct": 0.11,
+      "williams_r": -72.7,
       "is_held": true,
       "avg_price": 111.21,
       "strategy": "active"
@@ -355,13 +355,13 @@
   "orders": [],
   "indices": {
     "NIFTY 50": {
-      "ltp": 25751.45,
+      "ltp": 25730.15,
       "prev_close": 25728.55,
-      "change": 22.9,
-      "change_pct": 0.09,
-      "open": null,
-      "high": null,
-      "low": null
+      "change": 1.6,
+      "change_pct": 0.01,
+      "open": 25730.15,
+      "high": 25730.15,
+      "low": 25730.15
     },
     "INDIA VIX": {
       "ltp": 13.39,
@@ -500,6 +500,6 @@
     }
   },
   "available_cash": 16873.7,
-  "available_margin": 1748199.08,
+  "available_margin": 1760770.34,
   "available_margin_note": null
 }
