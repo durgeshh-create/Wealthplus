@@ -30,3 +30,13 @@
 2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190267254
 2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
 2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 3 units @ ₹117.57
+2026-12-22 09:45:35 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [BANKBEES]: Margin not credited after 90s: live_balance ₹30,947.88 < required ₹34,419.30. LIQUIDCASE was sold (3 units) — cash should credit shortly.
+2026-12-22 09:45:35 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: HDFCSML250                       
+2026-12-22 09:45:35 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19165.80 + sell 7 LIQUIDCASE × ₹117.56 = ₹822.92 (shortfall) → Buy 111 HDFCSML250 × ₹179.20 = ₹19891.20
+2026-12-22 09:45:35 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹179.24 for HDFCSML250 (LTP was ₹179.20, top_ask from depth)
+2026-12-22 09:45:36 IST | INFO     | backend.orders.manager | smart_buy 111 × HDFCSML250 @ ₹179.24 (cost ₹19,895.64) | Available cash: ₹34,165.80 (spendable after ₹15000 reserve: ₹19,165.80)
+2026-12-22 09:45:36 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
+2026-12-22 09:45:36 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 7 x LIQUIDCASE
+2026-12-22 09:45:36 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190276279
+2026-12-22 09:45:37 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
+2026-12-22 09:45:37 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 7 units @ ₹117.56
