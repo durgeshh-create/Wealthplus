@@ -20,3 +20,13 @@
 2026-12-22 09:42:12 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190258184
 2026-12-22 09:42:12 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.55
 2026-12-22 09:42:12 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 3 units @ ₹117.55
+2026-12-22 09:43:53 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [JUNIORBEES]: Margin not credited after 90s: live_balance ₹30,595.20 < required ₹34,456.75. LIQUIDCASE was sold (3 units) — cash should credit shortly.
+2026-12-22 09:43:53 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: BANKBEES                        
+2026-12-22 09:43:53 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19165.80 + sell 3 LIQUIDCASE × ₹117.57 = ₹352.71 (shortfall) → Buy 30 BANKBEES × ₹647.35 = ₹19420.50
+2026-12-22 09:43:53 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹647.31 for BANKBEES (LTP was ₹647.35, top_ask from depth)
+2026-12-22 09:43:53 IST | INFO     | backend.orders.manager | smart_buy 30 × BANKBEES @ ₹647.31 (cost ₹19,419.30) | Available cash: ₹34,165.80 (spendable after ₹15000 reserve: ₹19,165.80)
+2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
+2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 3 x LIQUIDCASE
+2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190267254
+2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
+2026-12-22 09:43:54 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 3 units @ ₹117.57
