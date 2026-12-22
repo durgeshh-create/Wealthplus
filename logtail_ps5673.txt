@@ -63,3 +63,14 @@
 2026-12-22 10:07:24 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
 2026-12-22 10:07:24 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 6 units @ ₹117.56
 2026-12-22 10:09:07 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [MOREALTY]: Margin not credited after 90s: live_balance ₹33,110.31 < required ₹34,940.46. LIQUIDCASE was sold (6 units) — cash should credit shortly.
+2026-12-22 12:14:30 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-99.4<=-80.0)]: NIFTYBEES | Price=₹289.46 | PrevClose=₹291.73 | AvgBuy=₹292.4 | Slot 1/6
+2026-12-22 12:14:30 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-99.44 | ₹289.46
+2026-12-22 12:14:30 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: NIFTYBEES                       
+2026-12-22 12:14:30 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19310.20 + sell 6 LIQUIDCASE × ₹117.56 = ₹705.36 (shortfall) → Buy 69 NIFTYBEES × ₹289.46 = ₹19972.74
+2026-12-22 12:14:30 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹289.59 for NIFTYBEES (LTP was ₹289.46, top_ask from depth)
+2026-12-22 12:14:31 IST | INFO     | backend.orders.manager | smart_buy 69 × NIFTYBEES @ ₹289.59 (cost ₹19,981.71) | Available cash: ₹34,310.20 (spendable after ₹15000 reserve: ₹19,310.20)
+2026-12-22 12:14:31 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
+2026-12-22 12:14:31 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 7 x LIQUIDCASE
+2026-12-22 12:14:31 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222150925322
+2026-12-22 12:14:32 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
+2026-12-22 12:14:32 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 7 units @ ₹117.56
