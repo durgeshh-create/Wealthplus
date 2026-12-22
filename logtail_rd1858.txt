@@ -1,46 +1,5 @@
-2026-12-22 12:36:39 IST | INFO     | backend.orders.manager | smart_buy 48 × MID150BEES @ ₹230.27 (cost ₹11,052.96) | Available cash: ₹34,165.80 (spendable after ₹15000 reserve: ₹19,165.80)
-2026-12-22 12:36:39 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 48 x MID150BEES
-2026-12-22 12:36:40 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190892311
-2026-12-22 12:36:45 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹230.27
-2026-12-22 12:36:46 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 48 × ₹230.27 = ₹11053 | LIMIT | Available Cash
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-98.9<=-80.0)]: JUNIORBEES | Price=₹770.93 | PrevClose=₹781.66 | AvgBuy=₹789.3 | Slot 1/6
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-98.7<=-80.0)]: BANKBEES | Price=₹641.90 | PrevClose=₹651.89 | AvgBuy=₹654.86 | Slot 1/6
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-100.0<=-80.0)]: HDFCSML250 | Price=₹177.77 | PrevClose=₹181.02 | AvgBuy=None | Slot 1/6
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-98.3<=-80.0)]: NIFTYBEES | Price=₹288.69 | PrevClose=₹291.73 | AvgBuy=₹292.4 | Slot 1/6
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-99.1<=-80.0)]: MOREALTY | Price=₹91.30 | PrevClose=₹93.10 | AvgBuy=₹92.39 | Slot 1/6
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-96.5<=-80.0)]: ALPHA | Price=₹50.85 | PrevClose=₹51.97 | AvgBuy=None | Slot 1/6
-2026-12-22 12:37:40 IST | INFO     | __main__             |   🟢 BUY: JUNIORBEES | W%R=-98.86 | ₹770.93
-2026-12-22 12:37:40 IST | INFO     | __main__             |   🟢 BUY: BANKBEES | W%R=-98.72 | ₹641.90
-2026-12-22 12:37:40 IST | INFO     | __main__             |   🟢 BUY: HDFCSML250 | W%R=-100.00 | ₹177.77
-2026-12-22 12:37:40 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-98.27 | ₹288.69
-2026-12-22 12:37:40 IST | INFO     | __main__             |   🟢 BUY: MOREALTY | W%R=-99.13 | ₹91.30
-2026-12-22 12:37:40 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-96.46 | ₹50.85
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: JUNIORBEES                       
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19165.80 + sell 1 LIQUIDCASE × ₹117.56 = ₹117.56 (shortfall) → Buy 25 JUNIORBEES × ₹770.93 = ₹19273.25
-2026-12-22 12:37:40 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹770.88 for JUNIORBEES (LTP was ₹770.93, top_ask from depth)
-2026-12-22 12:37:40 IST | INFO     | backend.orders.manager | smart_buy 25 × JUNIORBEES @ ₹770.88 (cost ₹19,272.00) | Available cash: ₹34,165.80 (spendable after ₹15000 reserve: ₹19,165.80)
-2026-12-22 12:37:40 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
-2026-12-22 12:37:40 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 1 x LIQUIDCASE
-2026-12-22 12:37:40 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190898130
-2026-12-22 12:37:41 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
-2026-12-22 12:37:41 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 1 units @ ₹117.56
-2026-12-22 12:39:21 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [JUNIORBEES]: Margin not credited after 90s: live_balance ₹6,987.59 < required ₹34,272.00. LIQUIDCASE was sold (1 units) — cash should credit shortly.
-2026-12-22 12:39:21 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: BANKBEES                        
-2026-12-22 12:39:22 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19165.80 + sell 7 LIQUIDCASE × ₹117.56 = ₹822.92 (shortfall) → Buy 31 BANKBEES × ₹641.90 = ₹19898.90
-2026-12-22 12:39:22 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹641.90 for BANKBEES (LTP was ₹641.90, top_ask from depth)
-2026-12-22 12:39:22 IST | INFO     | backend.orders.manager | smart_buy 31 × BANKBEES @ ₹641.90 (cost ₹19,898.90) | Available cash: ₹34,165.80 (spendable after ₹15000 reserve: ₹19,165.80)
-2026-12-22 12:39:22 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
-2026-12-22 12:39:22 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 7 x LIQUIDCASE
-2026-12-22 12:39:22 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190906182
-2026-12-22 12:39:23 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
-2026-12-22 12:39:23 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 7 units @ ₹117.56
-2026-12-22 12:41:03 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [BANKBEES]: Margin not credited after 90s: live_balance ₹7,654.51 < required ₹34,898.90. LIQUIDCASE was sold (7 units) — cash should credit shortly.
-2026-12-22 12:41:03 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: HDFCSML250                       
-2026-12-22 12:41:03 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19165.80 + sell 7 LIQUIDCASE × ₹117.56 = ₹822.92 (shortfall) → Buy 112 HDFCSML250 × ₹177.77 = ₹19910.24
-2026-12-22 12:41:03 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹177.80 for HDFCSML250 (LTP was ₹177.77, top_ask from depth)
-2026-12-22 12:41:04 IST | INFO     | backend.orders.manager | smart_buy 112 × HDFCSML250 @ ₹177.80 (cost ₹19,913.60) | Available cash: ₹34,165.80 (spendable after ₹15000 reserve: ₹19,165.80)
-2026-12-22 12:41:04 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
-2026-12-22 12:41:04 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 7 x LIQUIDCASE
-2026-12-22 12:41:04 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222190914767
-2026-12-22 12:41:05 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
-2026-12-22 12:41:05 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 7 units @ ₹117.57
+2026-12-22 13:07:04 IST | INFO     | backend.orders.manager | smart_buy 17 × MID150BEES @ ₹230.54 (cost ₹3,919.18) | Available cash: ₹34,165.80 (spendable after ₹15000 reserve: ₹19,165.80)
+2026-12-22 13:07:04 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 17 x MID150BEES
+2026-12-22 13:07:04 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222191012851
+2026-12-22 13:07:05 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹230.53
+2026-12-22 13:07:06 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 17 × ₹230.54 = ₹3919 | LIMIT | Available Cash
