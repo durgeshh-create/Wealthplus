@@ -65,3 +65,13 @@
 2026-12-22 13:13:19 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222151170134
 2026-12-22 13:13:20 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
 2026-12-22 13:13:20 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 6 units @ ₹117.57
+2026-12-22 13:15:02 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Margin not credited after 90s: live_balance ₹33,638.98 < required ₹34,915.47. LIQUIDCASE was sold (6 units) — cash should credit shortly.
+2026-12-22 13:15:02 IST | INFO     | backend.strategy.executor |                          EXECUTING AUTOMATED BUY: ALPHA                         
+2026-12-22 13:15:02 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19310.20 + sell 6 LIQUIDCASE × ₹117.56 = ₹705.36 (shortfall) → Buy 391 ALPHA × ₹51.05 = ₹19960.55
+2026-12-22 13:15:02 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹51.05 for ALPHA (LTP was ₹51.05, top_ask from depth)
+2026-12-22 13:15:03 IST | INFO     | backend.orders.manager | smart_buy 391 × ALPHA @ ₹51.05 (cost ₹19,960.55) | Available cash: ₹34,310.20 (spendable after ₹15000 reserve: ₹19,310.20)
+2026-12-22 13:15:03 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
+2026-12-22 13:15:03 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 6 x LIQUIDCASE
+2026-12-22 13:15:03 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222151176735
+2026-12-22 13:15:04 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
+2026-12-22 13:15:04 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 6 units @ ₹117.56
