@@ -51,3 +51,14 @@
 2026-12-22 09:47:26 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
 2026-12-22 09:47:26 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 7 units @ ₹117.56
 2026-12-22 09:49:09 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [ALPHA]: Margin not credited after 90s: live_balance ₹32,999.70 < required ₹34,994.60. LIQUIDCASE was sold (7 units) — cash should credit shortly.
+2026-12-22 10:07:23 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-100.0<=-80.0)]: MOREALTY | Price=₹91.34 | PrevClose=₹93.10 | AvgBuy=₹92.39 | Slot 1/6
+2026-12-22 10:07:23 IST | INFO     | __main__             |   🟢 BUY: MOREALTY | W%R=-100.00 | ₹91.34
+2026-12-22 10:07:23 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MOREALTY                        
+2026-12-22 10:07:23 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹19310.20 + sell 6 LIQUIDCASE × ₹117.56 = ₹705.36 (shortfall) → Buy 218 MOREALTY × ₹91.34 = ₹19912.12
+2026-12-22 10:07:23 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹91.47 for MOREALTY (LTP was ₹91.34, top_ask from depth)
+2026-12-22 10:07:23 IST | INFO     | backend.orders.manager | smart_buy 218 × MOREALTY @ ₹91.47 (cost ₹19,940.46) | Available cash: ₹34,310.20 (spendable after ₹15000 reserve: ₹19,310.20)
+2026-12-22 10:07:24 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.56 (top_bid from depth)
+2026-12-22 10:07:24 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 6 x LIQUIDCASE
+2026-12-22 10:07:24 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261222150439935
+2026-12-22 10:07:24 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.56
+2026-12-22 10:07:24 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 6 units @ ₹117.56
