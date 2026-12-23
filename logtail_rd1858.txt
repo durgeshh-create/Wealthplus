@@ -24,3 +24,11 @@
 2026-12-23 10:22:27 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.58 (top_bid from depth)
 2026-12-23 10:22:27 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 66 x LIQUIDCASE
 2026-12-23 10:22:28 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261223190373375
+2026-12-23 10:22:28 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.58
+2026-12-23 10:22:28 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 66 units @ ₹117.59
+2026-12-23 10:22:30 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹289.49 → ₹289.41 (top_ask from depth)
+2026-12-23 10:22:30 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 69 x NIFTYBEES
+2026-12-23 10:22:31 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261223190373715
+2026-12-23 10:22:31 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 36716.97. Margin available: 27875.00. Check orderbook for open orders.
+2026-12-23 10:22:31 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: NIFTYBEES buy incomplete after LIQUIDCASE sell
+2026-12-23 10:22:31 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 36716.97. Margin available: 27875.00. Check orderbook for open orders.
