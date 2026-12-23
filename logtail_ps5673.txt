@@ -1,0 +1,17 @@
+2026-12-23 09:21:07 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-80.1<=-80.0)]: ALPHA | Price=₹51.00 | PrevClose=₹51.31 | AvgBuy=None | Slot 1/6
+2026-12-23 09:21:07 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-80.08 | ₹51.00
+2026-12-23 09:21:07 IST | INFO     | backend.strategy.executor |                          EXECUTING AUTOMATED BUY: ALPHA                         
+2026-12-23 09:21:07 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹18217.30 + sell 16 LIQUIDCASE × ₹117.58 = ₹1881.28 (shortfall) → Buy 392 ALPHA × ₹51.00 = ₹19992.00
+2026-12-23 09:21:07 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹51.08 for ALPHA (LTP was ₹51.00, top_ask from depth)
+2026-12-23 09:21:08 IST | INFO     | backend.orders.manager | smart_buy 392 × ALPHA @ ₹51.08 (cost ₹20,023.36) | Available cash: ₹33,217.30 (spendable after ₹15000 reserve: ₹18,217.30)
+2026-12-23 09:21:08 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.57 (top_bid from depth)
+2026-12-23 09:21:08 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 17 x LIQUIDCASE
+2026-12-23 09:21:08 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261223150106714
+2026-12-23 09:21:09 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.57
+2026-12-23 09:21:09 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 17 units @ ₹117.58
+2026-12-23 09:21:11 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹51.08 → ₹51.08 (top_ask from depth)
+2026-12-23 09:21:11 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 392 x ALPHA
+2026-12-23 09:21:11 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261223150107157
+2026-12-23 09:21:11 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹51.08
+2026-12-23 09:21:11 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 392 × ALPHA @ ₹51.08
+2026-12-23 09:21:12 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x392 @ ₹51.00
