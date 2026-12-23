@@ -32,3 +32,8 @@
 2026-12-23 10:22:31 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 34584.14. Margin available: 33218.00. Check orderbook for open orders.
 2026-12-23 10:22:31 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: NIFTYBEES buy incomplete after LIQUIDCASE sell
 2026-12-23 10:22:31 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 34584.14. Margin available: 33218.00. Check orderbook for open orders.
+2026-12-23 10:26:56 IST | INFO     | backend.orders.manager | smart_buy 8 × MID150BEES @ ₹232.02 (cost ₹1,856.16) | Available cash: ₹33,217.30 (spendable after ₹15000 reserve: ₹18,217.30)
+2026-12-23 10:26:56 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 8 x MID150BEES
+2026-12-23 10:26:57 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261223150454522
+2026-12-23 10:26:57 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹231.92
+2026-12-23 10:26:58 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 8 × ₹232.02 = ₹1856 | LIMIT | Available Cash
