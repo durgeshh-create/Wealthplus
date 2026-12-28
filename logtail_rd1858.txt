@@ -40,3 +40,23 @@
 2026-12-28 09:33:46 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹287.89 → ₹287.85 (top_ask from depth)
 2026-12-28 09:33:46 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 69 x NIFTYBEES
 2026-12-28 09:33:46 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169799
+2026-12-28 09:33:47 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: NIFTYBEES @ ₹287.83
+2026-12-28 09:33:47 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 69 × NIFTYBEES @ ₹287.89
+2026-12-28 09:33:47 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: NIFTYBEES x69 @ ₹287.85
+2026-12-28 09:33:47 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MOREALTY                        
+2026-12-28 09:33:47 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹91.33 for MOREALTY (LTP was ₹91.33, top_ask from depth)
+2026-12-28 09:33:48 IST | INFO     | backend.orders.manager | smart_buy 218 × MOREALTY @ ₹91.33 (cost ₹19,909.94) | Available cash: ₹36,616.50 (spendable after ₹15000 reserve: ₹21,616.50)
+2026-12-28 09:33:48 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 218 x MOREALTY
+2026-12-28 09:33:48 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169937
+2026-12-28 09:33:48 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 40611545.60. Margin available: 40607939.00. Check orderbook for open orders.
+2026-12-28 09:33:49 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.66 (top_bid from depth)
+2026-12-28 09:33:49 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 183 x LIQUIDCASE
+2026-12-28 09:33:49 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169995
+2026-12-28 09:33:50 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.66
+2026-12-28 09:33:50 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 183 units @ ₹117.66
+2026-12-28 09:33:52 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹91.33 → ₹91.26 (top_ask from depth)
+2026-12-28 09:33:52 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 218 x MOREALTY
+2026-12-28 09:33:52 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190170199
+2026-12-28 09:33:53 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MOREALTY @ ₹91.26
+2026-12-28 09:33:53 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 218 × MOREALTY @ ₹91.33
+2026-12-28 09:33:53 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: MOREALTY x218 @ ₹91.33
