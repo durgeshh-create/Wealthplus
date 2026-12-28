@@ -3,3 +3,40 @@
 2026-12-28 09:32:34 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190164311
 2026-12-28 09:32:34 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹230.43
 2026-12-28 09:32:35 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 19 × ₹230.48 = ₹4379 | LIMIT | Available Cash
+2026-12-28 09:33:34 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-89.8<=-80.0)]: HDFCSML250 | Price=₹178.52 | PrevClose=₹180.33 | AvgBuy=None | Slot 1/6
+2026-12-28 09:33:34 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-93.3<=-80.0)]: NIFTYBEES | Price=₹287.85 | PrevClose=₹288.53 | AvgBuy=₹290.91 | Slot 1/6
+2026-12-28 09:33:34 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-96.6<=-80.0)]: MOREALTY | Price=₹91.33 | PrevClose=₹91.82 | AvgBuy=₹92.39 | Slot 1/6
+2026-12-28 09:33:34 IST | INFO     | __main__             |   🟢 BUY: HDFCSML250 | W%R=-89.80 | ₹178.52
+2026-12-28 09:33:34 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-93.35 | ₹287.85
+2026-12-28 09:33:34 IST | INFO     | __main__             |   🟢 BUY: MOREALTY | W%R=-96.59 | ₹91.33
+2026-12-28 09:33:34 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: HDFCSML250                       
+2026-12-28 09:33:34 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹178.53 for HDFCSML250 (LTP was ₹178.52, top_ask from depth)
+2026-12-28 09:33:34 IST | INFO     | backend.orders.manager | smart_buy 112 × HDFCSML250 @ ₹178.53 (cost ₹19,995.36) | Available cash: ₹36,616.50 (spendable after ₹15000 reserve: ₹21,616.50)
+2026-12-28 09:33:34 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 112 x HDFCSML250
+2026-12-28 09:33:34 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169003
+2026-12-28 09:33:35 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 40614961.09. Margin available: 40607939.00. Check orderbook for open orders.
+2026-12-28 09:33:35 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.66 (top_bid from depth)
+2026-12-28 09:33:35 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 184 x LIQUIDCASE
+2026-12-28 09:33:35 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169089
+2026-12-28 09:33:36 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.66
+2026-12-28 09:33:36 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 184 units @ ₹117.67
+2026-12-28 09:33:38 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹178.53 → ₹178.49 (top_ask from depth)
+2026-12-28 09:33:38 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 112 x HDFCSML250
+2026-12-28 09:33:38 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169276
+2026-12-28 09:33:40 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: HDFCSML250 @ ₹178.49
+2026-12-28 09:33:40 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 112 × HDFCSML250 @ ₹178.53
+2026-12-28 09:33:41 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: HDFCSML250 x112 @ ₹178.52
+2026-12-28 09:33:41 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: NIFTYBEES                       
+2026-12-28 09:33:41 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹287.89 for NIFTYBEES (LTP was ₹287.85, top_ask from depth)
+2026-12-28 09:33:41 IST | INFO     | backend.orders.manager | smart_buy 69 × NIFTYBEES @ ₹287.89 (cost ₹19,864.41) | Available cash: ₹36,616.50 (spendable after ₹15000 reserve: ₹21,616.50)
+2026-12-28 09:33:41 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 69 x NIFTYBEES
+2026-12-28 09:33:41 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169482
+2026-12-28 09:33:42 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 40613171.58. Margin available: 40607939.00. Check orderbook for open orders.
+2026-12-28 09:33:42 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.66 (top_bid from depth)
+2026-12-28 09:33:42 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 183 x LIQUIDCASE
+2026-12-28 09:33:43 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169587
+2026-12-28 09:33:44 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.66
+2026-12-28 09:33:44 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 183 units @ ₹117.66
+2026-12-28 09:33:46 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹287.89 → ₹287.85 (top_ask from depth)
+2026-12-28 09:33:46 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 69 x NIFTYBEES
+2026-12-28 09:33:46 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190169799
