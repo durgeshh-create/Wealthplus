@@ -60,3 +60,22 @@
 2026-12-28 09:33:53 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MOREALTY @ ₹91.26
 2026-12-28 09:33:53 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 218 × MOREALTY @ ₹91.33
 2026-12-28 09:33:53 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: MOREALTY x218 @ ₹91.33
+2026-12-28 09:35:21 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-88.8<=-80.0)]: JUNIORBEES | Price=₹772.11 | PrevClose=₹776.48 | AvgBuy=₹779.96 | Slot 1/6
+2026-12-28 09:35:21 IST | INFO     | __main__             |   🟢 BUY: JUNIORBEES | W%R=-88.76 | ₹772.11
+2026-12-28 09:35:21 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: JUNIORBEES                       
+2026-12-28 09:35:21 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹772.75 for JUNIORBEES (LTP was ₹772.11, top_ask from depth)
+2026-12-28 09:35:22 IST | INFO     | backend.orders.manager | smart_buy 25 × JUNIORBEES @ ₹772.75 (cost ₹19,318.75) | Available cash: ₹36,616.50 (spendable after ₹15000 reserve: ₹21,616.50)
+2026-12-28 09:35:22 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 25 x JUNIORBEES
+2026-12-28 09:35:22 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190177449
+2026-12-28 09:35:22 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 40609317.31. Margin available: 40607939.00. Check orderbook for open orders.
+2026-12-28 09:35:23 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.66 (top_bid from depth)
+2026-12-28 09:35:23 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 178 x LIQUIDCASE
+2026-12-28 09:35:23 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190177543
+2026-12-28 09:35:23 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.66
+2026-12-28 09:35:23 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 178 units @ ₹117.67
+2026-12-28 09:35:26 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹772.75 → ₹772.85 (top_ask from depth)
+2026-12-28 09:35:26 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 25 x JUNIORBEES
+2026-12-28 09:35:26 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190177829
+2026-12-28 09:35:28 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: JUNIORBEES @ ₹772.85
+2026-12-28 09:35:28 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 25 × JUNIORBEES @ ₹772.75
+2026-12-28 09:35:28 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: JUNIORBEES x25 @ ₹772.11
