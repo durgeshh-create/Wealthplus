@@ -83,3 +83,18 @@
 2026-12-28 09:39:01 IST | INFO     | __main__             |   🟢 BUY: MOCAPITAL | W%R=-80.79 | ₹60.34
 2026-12-28 09:39:01 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MOCAPITAL                       
 2026-12-28 09:39:02 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹60.40 for MOCAPITAL (LTP was ₹60.34, top_ask from depth)
+2026-12-28 09:39:03 IST | INFO     | backend.orders.manager | smart_buy 331 × MOCAPITAL @ ₹60.40 (cost ₹19,992.40) | Available cash: ₹36,616.50 (spendable after ₹15000 reserve: ₹21,616.50)
+2026-12-28 09:39:03 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 331 x MOCAPITAL
+2026-12-28 09:39:03 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190198884
+2026-12-28 09:39:03 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 40608368.73. Margin available: 40607939.00. Check orderbook for open orders.
+2026-12-28 09:39:04 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.67 (top_bid from depth)
+2026-12-28 09:39:04 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 184 x LIQUIDCASE
+2026-12-28 09:39:04 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190198972
+2026-12-28 09:39:04 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.67
+2026-12-28 09:39:04 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 184 units @ ₹117.67
+2026-12-28 09:39:07 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹60.4 → ₹60.40 (top_ask from depth)
+2026-12-28 09:39:07 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 331 x MOCAPITAL
+2026-12-28 09:39:07 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228190199255
+2026-12-28 09:39:07 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MOCAPITAL @ ₹60.4
+2026-12-28 09:39:07 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 331 × MOCAPITAL @ ₹60.40
+2026-12-28 09:39:08 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: MOCAPITAL x331 @ ₹60.34
