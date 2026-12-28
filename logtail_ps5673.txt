@@ -32,3 +32,17 @@
 2026-12-28 09:35:25 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹287.96 → ₹287.96 (top_ask from depth)
 2026-12-28 09:35:25 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 68 x NIFTYBEES
 2026-12-28 09:35:25 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228150213692
+2026-12-28 09:36:48 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE (caught after timeout): NIFTYBEES @ ₹287.96
+2026-12-28 09:36:48 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 68 × NIFTYBEES @ ₹287.96
+2026-12-28 09:36:49 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: NIFTYBEES x69 @ ₹287.98
+2026-12-28 09:36:49 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MOREALTY                        
+2026-12-28 09:36:49 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹6157.60 + sell 118 LIQUIDCASE × ₹117.67 = ₹13885.06 (shortfall) → Buy 219 MOREALTY × ₹91.30 = ₹19994.70
+2026-12-28 09:36:49 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹91.26 for MOREALTY (LTP was ₹91.30, top_ask from depth)
+2026-12-28 09:36:49 IST | INFO     | backend.orders.manager | smart_buy 219 × MOREALTY @ ₹91.26 (cost ₹19,985.94) | Available cash: ₹21,157.60 (spendable after ₹15000 reserve: ₹6,157.60)
+2026-12-28 09:36:49 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.66 (top_bid from depth)
+2026-12-28 09:36:49 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 127 x LIQUIDCASE
+2026-12-28 09:36:50 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261228150222938
+2026-12-28 09:36:50 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.66
+2026-12-28 09:36:50 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 127 units @ ₹117.67
+2026-12-28 09:36:53 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹91.26 → ₹91.26 (top_ask from depth)
+2026-12-28 09:36:53 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 219 x MOREALTY
