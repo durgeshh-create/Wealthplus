@@ -1,0 +1,15 @@
+2026-12-29 09:20:12 IST | INFO     | backend.orders.manager | smart_buy 17 × MID150BEES @ ₹230.97 (cost ₹3,926.49) | Available cash: ₹20,909.00 (spendable after ₹15000 reserve: ₹5,909.00)
+2026-12-29 09:20:12 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 17 x MID150BEES
+2026-12-29 09:20:12 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261229190083840
+2026-12-29 09:20:12 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 60189663.45. Margin available: 42630345.14. Check orderbook for open orders.
+2026-12-29 09:20:13 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.68 (top_bid from depth)
+2026-12-29 09:20:13 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 37 x LIQUIDCASE
+2026-12-29 09:20:13 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261229190083971
+2026-12-29 09:20:13 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.68
+2026-12-29 09:20:13 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 37 units @ ₹117.69
+2026-12-29 09:20:16 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹230.97 → ₹230.98 (top_ask from depth)
+2026-12-29 09:20:16 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 17 x MID150BEES
+2026-12-29 09:20:16 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261229190084288
+2026-12-29 09:20:16 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 60185397.21. Margin available: 42626252.58. Check orderbook for open orders.
+2026-12-29 09:20:16 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: MID150BEES buy incomplete after LIQUIDCASE sell
+2026-12-29 09:20:16 IST | ERROR    | backend.strategy.intraday_engine | [MID150BEES] smart_buy failed: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 60185397.21. Margin available: 42626252.58. Check orderbook for open orders.
