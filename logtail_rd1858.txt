@@ -78,3 +78,20 @@
 2026-12-30 12:53:07 IST | ERROR    | backend.orders.manager | Order 261230190808857 still not complete after 66s — giving up
 2026-12-30 12:53:07 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: MODEFENCE buy incomplete after LIQUIDCASE sell
 2026-12-30 12:53:07 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [MODEFENCE]: Buy order did not complete after LIQUIDCASE sell: None
+2026-12-30 13:25:11 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-100.0<=-80.0)]: NIFTYBEES | Price=₹286.21 | PrevClose=₹287.34 | AvgBuy=₹289.16 | Slot 1/6
+2026-12-30 13:25:11 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-100.00 | ₹286.21
+2026-12-30 13:25:11 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: NIFTYBEES                       
+2026-12-30 13:25:12 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹146.60 + sell 167 LIQUIDCASE × ₹117.71 = ₹19657.57 (shortfall) → Buy 69 NIFTYBEES × ₹286.21 = ₹19748.49
+2026-12-30 13:25:12 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹286.24 for NIFTYBEES (LTP was ₹286.21, top_ask from depth)
+2026-12-30 13:25:12 IST | INFO     | backend.orders.manager | smart_buy 69 × NIFTYBEES @ ₹286.24 (cost ₹19,750.56) | Available cash: ₹15,146.60 (spendable after ₹15000 reserve: ₹146.60)
+2026-12-30 13:25:12 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.71 (top_bid from depth)
+2026-12-30 13:25:12 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 180 x LIQUIDCASE
+2026-12-30 13:25:12 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230190903413
+2026-12-30 13:25:13 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.71
+2026-12-30 13:25:13 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 180 units @ ₹117.71
+2026-12-30 13:25:15 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹286.24 → ₹286.24 (top_ask from depth)
+2026-12-30 13:25:15 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 69 x NIFTYBEES
+2026-12-30 13:25:15 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230190903566
+2026-12-30 13:25:16 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: NIFTYBEES @ ₹286.24
+2026-12-30 13:25:16 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 69 × NIFTYBEES @ ₹286.24
+2026-12-30 13:25:17 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: NIFTYBEES x69 @ ₹286.21
