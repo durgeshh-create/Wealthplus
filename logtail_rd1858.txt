@@ -27,3 +27,6 @@
 2026-12-30 10:07:31 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹50.54
 2026-12-30 10:07:31 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 395 × ALPHA @ ₹50.58
 2026-12-30 10:07:31 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x395 @ ₹50.56
+2026-12-30 12:10:23 IST | ERROR    | kiteconnect.ticker   | Connection error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-30 12:10:23 IST | ERROR    | backend.data.realtime | ❌ WebSocket error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-30 12:10:23 IST | ERROR    | kiteconnect.ticker   | Connection closed: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
