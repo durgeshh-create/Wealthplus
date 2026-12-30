@@ -75,3 +75,6 @@
 2026-12-30 12:51:42 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹103.9 → ₹103.90 (top_ask from depth)
 2026-12-30 12:51:42 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 192 x MODEFENCE
 2026-12-30 12:51:42 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230190808857
+2026-12-30 12:53:07 IST | ERROR    | backend.orders.manager | Order 261230190808857 still not complete after 66s — giving up
+2026-12-30 12:53:07 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: MODEFENCE buy incomplete after LIQUIDCASE sell
+2026-12-30 12:53:07 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [MODEFENCE]: Buy order did not complete after LIQUIDCASE sell: None
