@@ -61,3 +61,17 @@
 2026-12-30 12:42:35 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: HDFCSML250 @ ₹176.72
 2026-12-30 12:42:35 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 113 × HDFCSML250 @ ₹176.72
 2026-12-30 12:42:36 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: HDFCSML250 x113 @ ₹176.68
+2026-12-30 12:51:38 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-80.5<=-80.0)]: MODEFENCE | Price=₹103.84 | PrevClose=₹104.81 | AvgBuy=None | Slot 1/6
+2026-12-30 12:51:38 IST | INFO     | __main__             |   🟢 BUY: MODEFENCE | W%R=-80.52 | ₹103.84
+2026-12-30 12:51:38 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MODEFENCE                       
+2026-12-30 12:51:38 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹146.60 + sell 169 LIQUIDCASE × ₹117.71 = ₹19892.99 (shortfall) → Buy 192 MODEFENCE × ₹103.84 = ₹19937.28
+2026-12-30 12:51:38 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹103.90 for MODEFENCE (LTP was ₹103.84, top_ask from depth)
+2026-12-30 12:51:39 IST | INFO     | backend.orders.manager | smart_buy 192 × MODEFENCE @ ₹103.90 (cost ₹19,948.80) | Available cash: ₹15,146.60 (spendable after ₹15000 reserve: ₹146.60)
+2026-12-30 12:51:39 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.71 (top_bid from depth)
+2026-12-30 12:51:39 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 182 x LIQUIDCASE
+2026-12-30 12:51:39 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230190808719
+2026-12-30 12:51:40 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.71
+2026-12-30 12:51:40 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 182 units @ ₹117.71
+2026-12-30 12:51:42 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹103.9 → ₹103.90 (top_ask from depth)
+2026-12-30 12:51:42 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 192 x MODEFENCE
+2026-12-30 12:51:42 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230190808857
