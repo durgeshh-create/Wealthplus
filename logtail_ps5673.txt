@@ -37,3 +37,4 @@
 2026-12-30 11:14:50 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 38272.98. Margin available: 33345.00. Check orderbook for open orders.
 2026-12-30 11:14:50 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: HDFCSML250 buy incomplete after LIQUIDCASE sell
 2026-12-30 11:14:50 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [HDFCSML250]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 38272.98. Margin available: 33345.00. Check orderbook for open orders.
+2026-12-30 11:46:42 IST | ERROR    | backend.portfolio.tracker | Error fetching holdings: HTTPSConnectionPool(host='kite.zerodha.com', port=443): Read timed out. (read timeout=10)
