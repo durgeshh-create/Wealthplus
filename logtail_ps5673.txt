@@ -3,3 +3,18 @@
 2026-12-30 12:36:57 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150877727
 2026-12-30 12:36:58 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹229.48
 2026-12-30 12:36:58 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 43 × ₹229.48 = ₹9868 | LIMIT | Available Cash
+2026-12-30 12:37:57 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-97.3<=-80.0)]: JUNIORBEES | Price=₹769.15 | PrevClose=₹772.31 | AvgBuy=₹777.83 | Slot 1/6
+2026-12-30 12:37:57 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-97.9<=-80.0)]: HDFCSML250 | Price=₹176.99 | PrevClose=₹178.94 | AvgBuy=₹179.13 | Slot 1/6
+2026-12-30 12:37:57 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-99.1<=-80.0)]: ALPHA | Price=₹49.39 | PrevClose=₹50.91 | AvgBuy=₹50.81 | Slot 1/6
+2026-12-30 12:37:57 IST | INFO     | __main__             |   🟢 BUY: JUNIORBEES | W%R=-97.27 | ₹769.15
+2026-12-30 12:37:57 IST | INFO     | __main__             |   🟢 BUY: HDFCSML250 | W%R=-97.93 | ₹176.99
+2026-12-30 12:37:57 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-99.10 | ₹49.39
+2026-12-30 12:37:57 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: JUNIORBEES                       
+2026-12-30 12:37:58 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹18345.00 + sell 15 LIQUIDCASE × ₹117.72 = ₹1765.80 (shortfall) → Buy 26 JUNIORBEES × ₹769.15 = ₹19997.90
+2026-12-30 12:37:58 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹769.26 for JUNIORBEES (LTP was ₹769.15, top_ask from depth)
+2026-12-30 12:37:58 IST | INFO     | backend.orders.manager | smart_buy 26 × JUNIORBEES @ ₹769.26 (cost ₹20,000.76) | Available cash: ₹33,345.00 (spendable after ₹15000 reserve: ₹18,345.00)
+2026-12-30 12:37:58 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.71 (top_bid from depth)
+2026-12-30 12:37:58 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 16 x LIQUIDCASE
+2026-12-30 12:37:58 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150881022
+2026-12-30 12:37:59 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.71
+2026-12-30 12:37:59 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 16 units @ ₹117.72
