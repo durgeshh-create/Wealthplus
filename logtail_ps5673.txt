@@ -39,3 +39,37 @@
 2026-12-30 12:41:26 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.7
 2026-12-30 12:41:26 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 16 units @ ₹117.71
 2026-12-30 12:43:08 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [ALPHA]: Margin not credited after 90s: live_balance ₹32,431.48 < required ₹34,981.84. LIQUIDCASE was sold (16 units) — cash should credit shortly.
+2026-12-30 12:43:48 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-80.8<=-80.0)]: MOCAPITAL | Price=₹60.34 | PrevClose=₹61.03 | AvgBuy=None | Slot 1/6
+2026-12-30 12:43:48 IST | INFO     | __main__             |   🟢 BUY: MOCAPITAL | W%R=-80.79 | ₹60.34
+2026-12-30 12:43:48 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MOCAPITAL                       
+2026-12-30 12:43:48 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹18345.00 + sell 14 LIQUIDCASE × ₹117.71 = ₹1647.94 (shortfall) → Buy 331 MOCAPITAL × ₹60.34 = ₹19972.54
+2026-12-30 12:43:48 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹60.35 for MOCAPITAL (LTP was ₹60.34, top_ask from depth)
+2026-12-30 12:43:48 IST | INFO     | backend.orders.manager | smart_buy 331 × MOCAPITAL @ ₹60.35 (cost ₹19,975.85) | Available cash: ₹33,345.00 (spendable after ₹15000 reserve: ₹18,345.00)
+2026-12-30 12:43:48 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.70 (top_bid from depth)
+2026-12-30 12:43:48 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 15 x LIQUIDCASE
+2026-12-30 12:43:49 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150901162
+2026-12-30 12:43:49 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.7
+2026-12-30 12:43:49 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 15 units @ ₹117.71
+2026-12-30 12:43:56 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹60.35 → ₹60.35 (top_ask from depth)
+2026-12-30 12:43:56 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 331 x MOCAPITAL
+2026-12-30 12:43:56 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150901689
+2026-12-30 12:43:57 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 40008.37. Margin available: 33345.00. Check orderbook for open orders.
+2026-12-30 12:43:57 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: MOCAPITAL buy incomplete after LIQUIDCASE sell
+2026-12-30 12:43:57 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [MOCAPITAL]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 40008.37. Margin available: 33345.00. Check orderbook for open orders.
+2026-12-30 12:44:07 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-99.2<=-80.0)]: NIFTYBEES | Price=₹287.03 | PrevClose=₹287.34 | AvgBuy=₹289.93 | Slot 1/6
+2026-12-30 12:44:07 IST | INFO     | __main__             |   🟢 BUY: NIFTYBEES | W%R=-99.23 | ₹287.03
+2026-12-30 12:44:07 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: NIFTYBEES                       
+2026-12-30 12:44:08 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹18345.00 + sell 13 LIQUIDCASE × ₹117.70 = ₹1530.10 (shortfall) → Buy 69 NIFTYBEES × ₹287.03 = ₹19805.07
+2026-12-30 12:44:08 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹287.03 for NIFTYBEES (LTP was ₹287.03, top_ask from depth)
+2026-12-30 12:44:08 IST | INFO     | backend.orders.manager | smart_buy 69 × NIFTYBEES @ ₹287.03 (cost ₹19,805.07) | Available cash: ₹33,345.00 (spendable after ₹15000 reserve: ₹18,345.00)
+2026-12-30 12:44:08 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.70 (top_bid from depth)
+2026-12-30 12:44:08 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 14 x LIQUIDCASE
+2026-12-30 12:44:08 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150902543
+2026-12-30 12:44:09 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.7
+2026-12-30 12:44:09 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 14 units @ ₹117.70
+2026-12-30 12:44:11 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹287.03 → ₹287.03 (top_ask from depth)
+2026-12-30 12:44:11 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 69 x NIFTYBEES
+2026-12-30 12:44:11 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150902758
+2026-12-30 12:44:12 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 38189.79. Margin available: 33345.00. Check orderbook for open orders.
+2026-12-30 12:44:12 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: NIFTYBEES buy incomplete after LIQUIDCASE sell
+2026-12-30 12:44:12 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 38189.79. Margin available: 33345.00. Check orderbook for open orders.
