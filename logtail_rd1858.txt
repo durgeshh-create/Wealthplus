@@ -10,3 +10,20 @@
 2026-12-30 09:52:52 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹231.83
 2026-12-30 09:52:52 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 8 × MID150BEES @ ₹231.84
 2026-12-30 09:52:53 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 8 × ₹231.84 = ₹1855 | LIMIT | Available Cash
+2026-12-30 10:07:26 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-85.8<=-80.0)]: ALPHA | Price=₹50.56 | PrevClose=₹50.91 | AvgBuy=₹51.08 | Slot 1/6
+2026-12-30 10:07:26 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-85.75 | ₹50.56
+2026-12-30 10:07:26 IST | INFO     | backend.strategy.executor |                          EXECUTING AUTOMATED BUY: ALPHA                         
+2026-12-30 10:07:26 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹146.60 + sell 169 LIQUIDCASE × ₹117.71 = ₹19892.99 (shortfall) → Buy 395 ALPHA × ₹50.56 = ₹19971.20
+2026-12-30 10:07:26 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹50.58 for ALPHA (LTP was ₹50.56, top_ask from depth)
+2026-12-30 10:07:27 IST | INFO     | backend.orders.manager | smart_buy 395 × ALPHA @ ₹50.58 (cost ₹19,979.10) | Available cash: ₹15,146.60 (spendable after ₹15000 reserve: ₹146.60)
+2026-12-30 10:07:27 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.70 (top_bid from depth)
+2026-12-30 10:07:27 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 182 x LIQUIDCASE
+2026-12-30 10:07:27 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230190302007
+2026-12-30 10:07:28 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.7
+2026-12-30 10:07:28 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 182 units @ ₹117.71
+2026-12-30 10:07:30 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹50.58 → ₹50.54 (top_ask from depth)
+2026-12-30 10:07:30 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 395 x ALPHA
+2026-12-30 10:07:30 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230190302144
+2026-12-30 10:07:31 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹50.54
+2026-12-30 10:07:31 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 395 × ALPHA @ ₹50.58
+2026-12-30 10:07:31 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x395 @ ₹50.56
