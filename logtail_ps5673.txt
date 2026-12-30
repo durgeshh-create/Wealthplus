@@ -20,3 +20,20 @@
 2026-12-30 10:07:29 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹50.54
 2026-12-30 10:07:29 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 395 × ALPHA @ ₹50.58
 2026-12-30 10:07:30 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x395 @ ₹50.56
+2026-12-30 11:14:44 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-100.0<=-80.0)]: HDFCSML250 | Price=₹177.28 | PrevClose=₹178.94 | AvgBuy=₹179.13 | Slot 1/6
+2026-12-30 11:14:44 IST | INFO     | __main__             |   🟢 BUY: HDFCSML250 | W%R=-100.00 | ₹177.28
+2026-12-30 11:14:44 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: HDFCSML250                       
+2026-12-30 11:14:45 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹18345.00 + sell 13 LIQUIDCASE × ₹117.71 = ₹1530.23 (shortfall) → Buy 112 HDFCSML250 × ₹177.28 = ₹19855.36
+2026-12-30 11:14:45 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹177.40 for HDFCSML250 (LTP was ₹177.28, top_ask from depth)
+2026-12-30 11:14:45 IST | INFO     | backend.orders.manager | smart_buy 112 × HDFCSML250 @ ₹177.40 (cost ₹19,868.80) | Available cash: ₹33,345.00 (spendable after ₹15000 reserve: ₹18,345.00)
+2026-12-30 11:14:45 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.71 (top_bid from depth)
+2026-12-30 11:14:45 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 14 x LIQUIDCASE
+2026-12-30 11:14:45 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150614596
+2026-12-30 11:14:46 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.71
+2026-12-30 11:14:46 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 14 units @ ₹117.71
+2026-12-30 11:14:49 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹177.4 → ₹177.40 (top_ask from depth)
+2026-12-30 11:14:49 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 112 x HDFCSML250
+2026-12-30 11:14:49 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150614852
+2026-12-30 11:14:50 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 38272.98. Margin available: 33345.00. Check orderbook for open orders.
+2026-12-30 11:14:50 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: HDFCSML250 buy incomplete after LIQUIDCASE sell
+2026-12-30 11:14:50 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [HDFCSML250]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 38272.98. Margin available: 33345.00. Check orderbook for open orders.
