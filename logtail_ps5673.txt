@@ -73,3 +73,20 @@
 2026-12-30 12:44:12 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 38189.79. Margin available: 33345.00. Check orderbook for open orders.
 2026-12-30 12:44:12 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: NIFTYBEES buy incomplete after LIQUIDCASE sell
 2026-12-30 12:44:12 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 38189.79. Margin available: 33345.00. Check orderbook for open orders.
+2026-12-30 12:51:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-80.4<=-80.0)]: MODEFENCE | Price=₹103.85 | PrevClose=₹104.81 | AvgBuy=None | Slot 1/6
+2026-12-30 12:51:40 IST | INFO     | __main__             |   🟢 BUY: MODEFENCE | W%R=-80.40 | ₹103.85
+2026-12-30 12:51:40 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MODEFENCE                       
+2026-12-30 12:51:40 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹18345.00 + sell 14 LIQUIDCASE × ₹117.71 = ₹1647.94 (shortfall) → Buy 192 MODEFENCE × ₹103.85 = ₹19939.20
+2026-12-30 12:51:40 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹103.90 for MODEFENCE (LTP was ₹103.85, top_ask from depth)
+2026-12-30 12:51:40 IST | INFO     | backend.orders.manager | smart_buy 192 × MODEFENCE @ ₹103.90 (cost ₹19,948.80) | Available cash: ₹33,345.00 (spendable after ₹15000 reserve: ₹18,345.00)
+2026-12-30 12:51:40 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.71 (top_bid from depth)
+2026-12-30 12:51:40 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 15 x LIQUIDCASE
+2026-12-30 12:51:41 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150925127
+2026-12-30 12:51:41 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.71
+2026-12-30 12:51:41 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 15 units @ ₹117.71
+2026-12-30 12:51:43 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹103.9 → ₹103.90 (top_ask from depth)
+2026-12-30 12:51:43 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 192 x MODEFENCE
+2026-12-30 12:51:44 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261230150925259
+2026-12-30 12:51:44 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 36567.87. Margin available: 33345.00. Check orderbook for open orders.
+2026-12-30 12:51:44 IST | ERROR    | backend.orders.manager | 🚨 ORPHAN: MODEFENCE buy incomplete after LIQUIDCASE sell
+2026-12-30 12:51:44 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [MODEFENCE]: Buy order did not complete after LIQUIDCASE sell: Insufficient funds. Margin required: 36567.87. Margin available: 33345.00. Check orderbook for open orders.
