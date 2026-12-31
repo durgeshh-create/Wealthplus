@@ -27,3 +27,11 @@
 2026-12-31 09:20:03 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.73
 2026-12-31 09:20:03 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 183 units @ ₹117.74
 2026-12-31 09:20:03 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 25 × ₹228.82 = ₹5720 | LIMIT | Available Cash
+2026-12-31 09:21:43 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [HDFCSML250]: Margin not credited after 90s: live_balance ₹32,554.27 < required ₹34,848.45. LIQUIDCASE was sold (183 units) — cash should credit shortly.
+2026-12-31 09:21:43 IST | INFO     | backend.strategy.executor |                          EXECUTING AUTOMATED BUY: ALPHA                         
+2026-12-31 09:21:43 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹48.82 for ALPHA (LTP was ₹48.81, top_ask from depth)
+2026-12-31 09:21:43 IST | INFO     | backend.orders.manager | smart_buy 409 × ALPHA @ ₹48.82 (cost ₹19,967.38) | Available cash: ₹36,674.00 (spendable after ₹15000 reserve: ₹21,674.00)
+2026-12-31 09:21:43 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 409 x ALPHA
+2026-12-31 09:21:44 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190097604
+2026-12-31 09:21:44 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹48.82
+2026-12-31 09:21:44 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x409 @ ₹48.81
