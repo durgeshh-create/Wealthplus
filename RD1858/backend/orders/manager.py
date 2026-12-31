@@ -26,6 +26,10 @@ class PostSellError(RuntimeError):
     """
 
 
+class OrderUncertainError(PostSellError):
+    """An order may still be live or filled. The caller must NOT place another."""
+
+
 class OrderManager:
     """Manages order placement and monitoring"""
     
@@ -275,6 +279,33 @@ class OrderManager:
         logger.error(f"Order {order_id} still not complete after {max_wait + 6}s — giving up")
         return False
     
+    def has_buy_today(self, symbol: str) -> Optional[bool]:
+        """
+        True if today's Zerodha order book already has a CNC BUY for symbol
+        that is filled (fully or partly) or still live. None if it could not
+        be checked, in which case the caller should not buy.
+
+        The order book survives restarts and is shared by every running copy
+        of the bot, unlike the in-memory guards.
+        """
+        if Config.is_dry_run():
+            return False
+        try:
+            r = self.auth.session.get(f"{Config.ZERODHA_API_BASE}/oms/orders", timeout=(4, 10))
+            if r.status_code != 200:
+                return None
+            for o in r.json()['data'] or []:
+                if (o.get('tradingsymbol') == symbol
+                        and o.get('transaction_type') == 'BUY'
+                        and o.get('product') == 'CNC'
+                        and (o.get('status') not in ('REJECTED', 'CANCELLED')
+                             or int(o.get('filled_quantity') or 0) > 0)):
+                    return True
+            return False
+        except Exception as e:
+            logger.warning(f"Could not check today's orders for {symbol}: {e}")
+            return None
+
     def get_open_buy_orders(self) -> list:
         """Fetch all open/pending BUY orders blocking margin."""
         try:
@@ -484,10 +515,34 @@ class OrderManager:
                     portfolio_tracker.sync()
                     return True
                 else:
+                    terminal = ('COMPLETE', 'CANCELLED', 'REJECTED')
                     status = self.get_order_status(order_id)
-                    direct_buy_failed_reason = (status.get('status_message', '') if status else '') or "order did not complete"
+                    if not status or status.get('status') not in terminal:
+                        self.cancel_order(order_id)
+                        time.sleep(1)
+                        status = self.get_order_status(order_id)
+                    if not status or status.get('status') not in terminal:
+                        raise OrderUncertainError(
+                            f"Buy order {order_id} for {buy_symbol} could not be confirmed "
+                            f"or cancelled. Not placing another. Check Kite."
+                        )
+                    filled = int(status.get('filled_quantity') or 0)
+                    if filled > 0 or status.get('status') == 'COMPLETE':
+                        logger.warning(
+                            f"Order {order_id} filled {filled}/{buy_quantity} {buy_symbol}. "
+                            f"Not placing another."
+                        )
+                        portfolio_tracker.sync()
+                        return True
+                    direct_buy_failed_reason = status.get('status_message', '') or "order did not complete"
             else:
                 direct_buy_failed_reason = msg or "order placement failed"
+                # A network timeout can lose the reply to an accepted order.
+                if self.has_buy_today(buy_symbol) is not False:
+                    raise OrderUncertainError(
+                        f"Buy of {buy_symbol} may have reached Zerodha ({direct_buy_failed_reason}). "
+                        f"Not placing another. Check Kite."
+                    )
 
             logger.warning(
                 f"⚠️ Direct buy of {buy_symbol} failed despite cash appearing sufficient "
