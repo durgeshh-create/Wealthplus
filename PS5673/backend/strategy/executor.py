@@ -155,6 +155,20 @@ class StrategyExecutor:
         log_separator(logger, f"EXECUTING {'AUTOMATED' if is_automated else 'MANUAL'} BUY: {symbol}")
 
         try:
+            # ── one automated buy per symbol per day ─────────────
+            if is_automated:
+                already = self.orders.has_buy_today(symbol)
+                if already is not False:
+                    reason = (f"{symbol} already has a buy order today" if already
+                              else f"could not check today's orders for {symbol}")
+                    logger.warning(f"⏸ BUY skipped: {reason}")
+                    if self.signal_generator:
+                        if already:
+                            self.signal_generator.mark_attempted(symbol)
+                        self.signal_generator.unlock_symbol(
+                            symbol, success=False, allow_retry=already is None)
+                    return False, reason
+
             # ── prices ──────────────────────────────────────────
             liquidcase_price = self.realtime.get_ltp(LIQUIDCASE_SYMBOL)
             if not liquidcase_price:
