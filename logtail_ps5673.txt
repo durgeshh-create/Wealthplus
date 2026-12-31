@@ -40,3 +40,50 @@
 2026-12-31 09:20:13 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150089230
 2026-12-31 09:20:13 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹228.82
 2026-12-31 09:20:13 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 29 × ₹228.82 = ₹6636 | LIMIT | Available Cash
+2026-12-31 09:21:47 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [NIFTYBEES]: Margin not credited after 90s: live_balance ₹16,182.82 < required ₹34,722.27. LIQUIDCASE was sold (181 units) — cash should credit shortly.
+2026-12-31 09:21:47 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MODEFENCE                       
+2026-12-31 09:21:47 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹103.79 for MODEFENCE (LTP was ₹103.82, top_ask from depth)
+2026-12-31 09:21:48 IST | INFO     | backend.orders.manager | smart_buy 192 × MODEFENCE @ ₹103.79 (cost ₹19,927.68) | Available cash: ₹41,302.00 (spendable after ₹15000 reserve: ₹26,302.00)
+2026-12-31 09:21:48 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 192 x MODEFENCE
+2026-12-31 09:21:48 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150105545
+2026-12-31 09:21:48 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 45046.86. Margin available: 41302.00. Check orderbook for open orders.
+2026-12-31 09:21:49 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.73 (top_bid from depth)
+2026-12-31 09:21:49 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 183 x LIQUIDCASE
+2026-12-31 09:21:49 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150105657
+2026-12-31 09:21:49 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.73
+2026-12-31 09:21:49 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 183 units @ ₹117.74
+2026-12-31 09:21:51 IST | INFO     | backend.orders.manager | [smart_buy] Price moved ₹103.79→₹103.82 — qty 192→191 (budget cap 191 @ orig. budget ₹19,927.68, cash cap 218 @ avail ₹22,727.41)
+2026-12-31 09:21:51 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹103.79 → ₹103.84 (top_ask from depth)
+2026-12-31 09:21:51 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 191 x MODEFENCE
+2026-12-31 09:21:52 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150106062
+2026-12-31 09:21:52 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MODEFENCE @ ₹103.78
+2026-12-31 09:21:52 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 191 × MODEFENCE @ ₹103.79
+2026-12-31 09:21:52 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: MODEFENCE x192 @ ₹103.82
+2026-12-31 09:21:52 IST | INFO     | backend.strategy.executor |                          EXECUTING AUTOMATED BUY: ALPHA                         
+2026-12-31 09:21:53 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹48.82 for ALPHA (LTP was ₹48.81, top_ask from depth)
+2026-12-31 09:21:53 IST | INFO     | backend.orders.manager | smart_buy 409 × ALPHA @ ₹48.82 (cost ₹19,967.38) | Available cash: ₹41,302.00 (spendable after ₹15000 reserve: ₹26,302.00)
+2026-12-31 09:21:53 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 409 x ALPHA
+2026-12-31 09:21:53 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150106275
+2026-12-31 09:21:53 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 43363.95. Margin available: 41302.00. Check orderbook for open orders.
+2026-12-31 09:21:54 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.73 (top_bid from depth)
+2026-12-31 09:21:54 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 184 x LIQUIDCASE
+2026-12-31 09:21:54 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150106403
+2026-12-31 09:21:54 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.73
+2026-12-31 09:21:54 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 184 units @ ₹117.74
+2026-12-31 09:21:57 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹48.82 → ₹48.82 (top_ask from depth)
+2026-12-31 09:21:57 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 409 x ALPHA
+2026-12-31 09:21:57 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150106798
+2026-12-31 09:21:57 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹48.82
+2026-12-31 09:21:57 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 409 × ALPHA @ ₹48.82
+2026-12-31 09:21:58 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x409 @ ₹48.81
+2026-12-31 09:21:58 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: MOCAPITAL                       
+2026-12-31 09:21:58 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹60.43 for MOCAPITAL (LTP was ₹60.35, top_ask from depth)
+2026-12-31 09:21:58 IST | INFO     | backend.orders.manager | smart_buy 331 × MOCAPITAL @ ₹60.43 (cost ₹20,002.33) | Available cash: ₹41,302.00 (spendable after ₹15000 reserve: ₹26,302.00)
+2026-12-31 09:21:58 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 331 x MOCAPITAL
+2026-12-31 09:21:59 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150107029
+2026-12-31 09:21:59 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 41703.96. Margin available: 41302.00. Check orderbook for open orders.
+2026-12-31 09:21:59 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.73 (top_bid from depth)
+2026-12-31 09:21:59 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 184 x LIQUIDCASE
+2026-12-31 09:21:59 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150107174
+2026-12-31 09:22:00 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.73
+2026-12-31 09:22:00 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 184 units @ ₹117.74
