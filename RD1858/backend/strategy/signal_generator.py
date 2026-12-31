@@ -126,6 +126,9 @@ class SignalGenerator:
 
     def rebuild_from_order_history(self) -> None:
         """Fetch today's completed BUY orders and populate _buys_today."""
+        # Set the session date first. Otherwise the first generate_signals()
+        # call sees a "new day" and wipes everything rebuilt here.
+        self._reset_daily_if_needed()
         try:
             session = self.portfolio.auth.session
             from backend.core.config import Config
@@ -810,6 +813,10 @@ class SignalGenerator:
             del self.pending_buys[s]
 
     # ── Execution locking ─────────────────────────────────────────────────────
+
+    def mark_attempted(self, symbol: str):
+        """Block further automated buys of this symbol for the rest of today."""
+        self._attempted_today.add(symbol)
 
     def lock_symbol_for_execution(self, symbol: str, signal_type: str):
         self.executing_symbols[symbol] = {

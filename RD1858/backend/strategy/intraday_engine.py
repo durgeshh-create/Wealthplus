@@ -493,6 +493,15 @@ class IntradayEngine:
         if raw_budget <= 0.0:
             return
 
+        # Session state is lost on restart, so confirm with the order book.
+        already = self.orders.has_buy_today(symbol)
+        if already is None:
+            st.buy_attempted_today = False   # could not check: retry later
+            return
+        if already:
+            logger.info(f"[{symbol}] Skip: already has a buy order today")
+            return
+
         budget = min(raw_budget, max_etf - st.total_deployed)
 
         ltp = self.realtime.get_ltp(symbol) if self.realtime else None
@@ -599,6 +608,10 @@ class IntradayEngine:
         """
         symbol  = st.symbol
         max_etf = self._max_cash_per_etf()
+
+        already = self.orders.has_buy_today(symbol)
+        if already is not False:
+            return bool(already)   # None -> False (retry), True -> latch
 
         if st.total_deployed >= max_etf:
             logger.debug(f"[{symbol}] weekday-buy: cumulative cap reached — skipping")
