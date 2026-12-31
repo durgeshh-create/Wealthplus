@@ -174,13 +174,13 @@ main{padding:18px 20px;max-width:960px;margin:0 auto}
 .slots-wrap{padding:14px;display:flex;flex-direction:column;gap:12px}
 .slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .slot{border-radius:6px;border:1px solid var(--border2);background:var(--bg3);padding:10px 12px;display:flex;flex-direction:column;gap:8px;cursor:default;transition:all .2s;min-width:0}
-.slot.used{background:var(--acc-d);border-color:rgba(99,102,241,.4)}
-.slot.liq{background:var(--green-d);border-color:rgba(34,197,94,.3)}
 /* Line 1: symbol + holding value side-by-side */
+.slot.buy{background:rgba(37,99,235,.16);border-color:rgba(37,99,235,.5)}
+.slot.sell{background:rgba(220,38,38,.16);border-color:rgba(220,38,38,.5)}
+.slot-leg .ld.buy{background:rgba(37,99,235,.16);border:1px solid rgba(37,99,235,.5)}
+.slot-leg .ld.sell{background:rgba(220,38,38,.16);border:1px solid rgba(220,38,38,.5)}
 .slot-line1{display:flex;align-items:baseline;justify-content:space-between;gap:4px;min-width:0}
-.slot-sym{font-family:var(--head);font-size:13px;font-weight:700;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
-.slot.used .slot-sym{color:var(--accent)}
-.slot.liq .slot-sym{color:var(--green)}
+.slot-sym{font-family:var(--head);font-size:13px;font-weight:800;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
 .slot-val{font-size:12px;font-family:var(--head);font-weight:600;color:var(--muted2);white-space:nowrap;flex-shrink:0}
 .slot.used .slot-val{color:var(--accent)}
 .slot.liq .slot-val{color:var(--green)}
@@ -192,9 +192,6 @@ main{padding:18px 20px;max-width:960px;margin:0 auto}
 .slot.liq .slot-status{color:var(--green);opacity:.8}
 .slot.bnh .slot-status{color:var(--blue);opacity:.8}
 .slot-pnl{font-size:11px;font-family:var(--head);font-weight:600;white-space:nowrap;flex-shrink:0}
-.slot.bnh{background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,.35)}
-.slot.bnh .slot-sym{color:var(--blue)}
-.slot.bnh.held{background:rgba(37,99,235,0.16);border-color:rgba(37,99,235,.5)}
 .slots-section-label{font-family:var(--head);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
  .slot-sig{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
 .slot-sig>div{display:flex;flex-direction:column;gap:2px}
@@ -203,9 +200,6 @@ main{padding:18px 20px;max-width:960px;margin:0 auto}
 .slot-v{font-family:var(--head);font-size:12px;font-weight:700}
 .slot-v.buy{color:var(--blue)}
 .slot-v.sell{color:var(--red)}
-.sig-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--border2);flex-shrink:0}
-.sig-dot.buy{background:var(--blue)}
-.sig-dot.sell{background:var(--red)}
 .slot-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:10px;color:var(--muted)}
 .slot-leg span{display:flex;align-items:center;gap:5px}
 .ld{width:8px;height:8px;border-radius:2px;flex-shrink:0}
@@ -3261,13 +3255,16 @@ function render(data) {
   // Williams %R signal + vs 20DMA, shown inside each box
   const wrMap = {};
   (data.williams_r ?? []).forEach(i => { wrMap[i.symbol] = i; });
+  const sigOf = sym => {
+    const v = wrMap[sym]?.williams_r;
+    return v != null && v <= -80 ? "buy" : v != null && v >= -20 ? "sell" : "none";
+  };
   const signalRow = sym => {
     const v = wrMap[sym]?.williams_r;
-    const [sig, tip] = v != null && v <= -80 ? ["buy", "Oversold (W%R ≤ −80)"]
-                     : v != null && v >= -20 ? ["sell", "Overbought (W%R ≥ −20)"]
-                     : ["none", "No signal"];
+    const sig = sigOf(sym);
+    const tip = { buy: "Oversold (W%R ≤ −80)", sell: "Overbought (W%R ≥ −20)", none: "No signal" }[sig];
     return `<div class="slot-sig">
-      <div><span class="slot-k">W%R</span><span class="slot-v ${sig}" title="${tip}"><i class="sig-dot ${sig}"></i>${v != null ? v.toFixed(1) : "—"}</span></div>
+      <div><span class="slot-k">W%R</span><span class="slot-v ${sig}" title="${tip}">${v != null ? v.toFixed(1) : "—"}</span></div>
       <div><span class="slot-k">vs 20DMA</span><span class="slot-v" data-dma="${sym}">—</span></div>
     </div>`;
   };
@@ -3295,7 +3292,7 @@ function render(data) {
       pnlHtml = `<span class="slot-pnl ${pnlCls}">${_p>=0?"+":""}${fmtL(_p)} <span style="opacity:.75">${fmtPct(_pp)}</span></span>`;
     }
 
-    return `<div class="slot ${u?'used':''}" title="${sym}${u && h && h.buys_today != null && h.max_slots != null ? ` — ${h.buys_today}/${h.max_slots} slots used in current position (persists until fully sold)` : ''}">
+    return `<div class="slot ${sigOf(sym)}" title="${sym}${u && h && h.buys_today != null && h.max_slots != null ? ` — ${h.buys_today}/${h.max_slots} slots used in current position (persists until fully sold)` : ''}">
       <div class="slot-line1"><span class="slot-sym">${sym}</span>${line1Val}</div>
       ${signalRow(sym)}
       <div class="slot-line2"><span class="slot-status">${slotsLabel}</span>${pnlHtml}</div>
@@ -3323,7 +3320,7 @@ function render(data) {
       pnlHtml = `<span class="slot-pnl ${pnlCls}">${_p>=0?"+":""}${fmtL(_p)} <span style="opacity:.75">${fmtPct(_pp)}</span></span>`;
     }
 
-    return `<div class="slot bnh ${u?'held':''}" title="${sym}">
+    return `<div class="slot bnh ${sigOf(sym)}" title="${sym}">
       <div class="slot-line1"><span class="slot-sym">${sym}</span>${line1Val}</div>
       ${signalRow(sym)}
       <div class="slot-line2"><span class="slot-status">${u ? "● Accumulating" : "○ Watching"}</span>${pnlHtml}</div>
@@ -3340,12 +3337,8 @@ function render(data) {
       <div class="slots-grid">${bnhBlocks.join("")}</div>
     </div>` : ""}
     <div class="slot-leg">
-      <span><i class="sig-dot buy"></i> W%R ≤ −80 oversold</span>
-      <span><i class="sig-dot sell"></i> W%R ≥ −20 overbought</span>
-      <span><div class="ld" style="background:var(--acc-d);border:1px solid rgba(99,102,241,.4)"></div> Active Holding</span>
-      <span><div class="ld" style="background:var(--bg3);border:1px solid var(--border2)"></div> Empty</span>
-      <span><div class="ld" style="background:var(--green-d);border:1px solid rgba(34,197,94,.3)"></div> LIQUIDCASE buffer</span>
-      <span><div class="ld" style="background:rgba(37,99,235,0.16);border:1px solid rgba(37,99,235,.5)"></div> B&amp;H Accumulating</span>
+      <span><div class="ld buy"></div> W%R ≤ −80 oversold</span>
+      <span><div class="ld sell"></div> W%R ≥ −20 overbought</span>
     </div>`;
 
   // vs 20DMA: DMA fetched once per symbol, % recalculated on every render
