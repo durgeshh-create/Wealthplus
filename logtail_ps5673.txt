@@ -99,3 +99,6 @@
 2026-12-31 10:40:46 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: JUNIORBEES @ ₹767.49
 2026-12-31 10:40:46 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 26 × JUNIORBEES @ ₹767.64
 2026-12-31 10:40:46 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: JUNIORBEES x26 @ ₹767.12
+2026-12-31 12:10:36 IST | ERROR    | kiteconnect.ticker   | Connection error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-31 12:10:36 IST | ERROR    | backend.data.realtime | ❌ WebSocket error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-31 12:10:36 IST | ERROR    | kiteconnect.ticker   | Connection closed: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
