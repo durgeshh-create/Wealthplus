@@ -80,3 +80,16 @@
 2026-12-31 09:57:00 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: BANKBEES @ ₹646.93
 2026-12-31 09:57:00 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 30 × BANKBEES @ ₹647.23
 2026-12-31 09:57:01 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: BANKBEES x30 @ ₹647.00
+2026-12-31 10:40:40 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-92.9<=-80.0)]: JUNIORBEES | Price=₹767.12 | PrevClose=₹767.67 | AvgBuy=₹775.04 | Slot 1/6
+2026-12-31 10:40:40 IST | INFO     | __main__             |   🟢 BUY: JUNIORBEES | W%R=-92.91 | ₹767.12
+2026-12-31 10:40:40 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: JUNIORBEES                       
+2026-12-31 10:40:40 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹767.64 for JUNIORBEES (LTP was ₹767.12, top_ask from depth)
+2026-12-31 10:40:41 IST | INFO     | backend.orders.manager | smart_buy 26 × JUNIORBEES @ ₹767.64 (cost ₹19,958.64) | Available cash: ₹41,302.00 (spendable after ₹15000 reserve: ₹26,302.00)
+2026-12-31 10:40:41 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 26 x JUNIORBEES
+2026-12-31 10:40:41 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150460798
+2026-12-31 10:40:41 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 41667.73. Margin available: 41302.00. Check orderbook for open orders.
+2026-12-31 10:40:42 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.73 (top_bid from depth)
+2026-12-31 10:40:42 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 184 x LIQUIDCASE
+2026-12-31 10:40:42 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150460846
+2026-12-31 10:40:43 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.73
+2026-12-31 10:40:43 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 184 units @ ₹117.74
