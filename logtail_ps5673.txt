@@ -3,3 +3,19 @@
 2026-12-31 12:40:26 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150759872
 2026-12-31 12:40:26 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹228.25
 2026-12-31 12:40:27 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 26 × ₹228.25 = ₹5934 | LIMIT | Available Cash
+2026-12-31 12:41:26 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-97.6<=-80.0)]: ALPHA | Price=₹47.54 | PrevClose=₹49.78 | AvgBuy=₹49.51 | Slot 1/6
+2026-12-31 12:41:26 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-97.58 | ₹47.54
+2026-12-31 12:41:26 IST | INFO     | backend.strategy.executor |                          EXECUTING AUTOMATED BUY: ALPHA                         
+2026-12-31 12:41:26 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹47.55 for ALPHA (LTP was ₹47.54, top_ask from depth)
+2026-12-31 12:41:26 IST | INFO     | backend.orders.manager | smart_buy 420 × ALPHA @ ₹47.55 (cost ₹19,971.00) | Available cash: ₹41,302.00 (spendable after ₹15000 reserve: ₹26,302.00)
+2026-12-31 12:41:26 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 420 x ALPHA
+2026-12-31 12:41:26 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150762397
+2026-12-31 12:41:27 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 45907.01. Margin available: 41302.00. Check orderbook for open orders.
+2026-12-31 12:41:28 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.73 (top_bid from depth)
+2026-12-31 12:41:28 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 184 x LIQUIDCASE
+2026-12-31 12:41:29 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150762464
+2026-12-31 12:41:29 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.73
+2026-12-31 12:41:29 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 184 units @ ₹117.74
+2026-12-31 12:41:32 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹47.55 → ₹47.55 (top_ask from depth)
+2026-12-31 12:41:32 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 420 x ALPHA
+2026-12-31 12:41:32 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231150762559
