@@ -26,3 +26,16 @@
 2026-12-31 09:41:57 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190213673
 2026-12-31 09:41:58 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹47.81
 2026-12-31 09:41:58 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x418 @ ₹47.80
+2026-12-31 10:34:10 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-84.7<=-80.0)]: BANKBEES | Price=₹645.61 | PrevClose=₹648.33 | AvgBuy=₹652.31 | Slot 1/6
+2026-12-31 10:34:10 IST | INFO     | __main__             |   🟢 BUY: BANKBEES | W%R=-84.72 | ₹645.61
+2026-12-31 10:34:10 IST | INFO     | backend.strategy.executor |                        EXECUTING AUTOMATED BUY: BANKBEES                        
+2026-12-31 10:34:10 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹645.90 for BANKBEES (LTP was ₹645.61, top_ask from depth)
+2026-12-31 10:34:10 IST | INFO     | backend.orders.manager | smart_buy 30 × BANKBEES @ ₹645.90 (cost ₹19,377.00) | Available cash: ₹36,674.00 (spendable after ₹15000 reserve: ₹21,674.00)
+2026-12-31 10:34:10 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 30 x BANKBEES
+2026-12-31 10:34:10 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190417304
+2026-12-31 10:34:11 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 50468.98. Margin available: 36674.00. Check orderbook for open orders.
+2026-12-31 10:34:11 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.72 (top_bid from depth)
+2026-12-31 10:34:11 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 178 x LIQUIDCASE
+2026-12-31 10:34:11 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190417378
+2026-12-31 10:34:12 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.72
+2026-12-31 10:34:12 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 178 units @ ₹117.73
