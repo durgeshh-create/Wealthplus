@@ -40,3 +40,6 @@
 2026-12-31 10:34:12 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.72
 2026-12-31 10:34:12 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 178 units @ ₹117.73
 2026-12-31 10:35:52 IST | ERROR    | backend.strategy.executor | ✗ BUY FAILED after LIQUIDCASE sell [BANKBEES]: Margin not credited after 90s: live_balance ₹34,082.68 < required ₹34,377.00. LIQUIDCASE was sold (178 units) — cash should credit shortly.
+2026-12-31 12:04:38 IST | ERROR    | kiteconnect.ticker   | Connection error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-31 12:04:38 IST | ERROR    | backend.data.realtime | ❌ WebSocket error: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
+2026-12-31 12:04:38 IST | ERROR    | kiteconnect.ticker   | Connection closed: 1006 - connection was closed uncleanly (peer dropped the TCP connection without previous WebSocket closing handshake)
