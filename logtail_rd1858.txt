@@ -3,3 +3,12 @@
 2026-12-31 12:36:59 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190736998
 2026-12-31 12:36:59 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹228.25
 2026-12-31 12:37:00 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 26 × ₹228.25 = ₹5934 | LIMIT | Available Cash
+2026-12-31 12:37:59 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-95.0<=-80.0)]: HDFCSML250 | Price=₹175.37 | PrevClose=₹176.65 | AvgBuy=₹177.6 | Slot 1/6
+2026-12-31 12:37:59 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-98.5<=-80.0)]: ALPHA | Price=₹47.49 | PrevClose=₹49.78 | AvgBuy=₹49.5 | Slot 1/6
+2026-12-31 12:37:59 IST | INFO     | __main__             |   🟢 BUY: HDFCSML250 | W%R=-95.00 | ₹175.37
+2026-12-31 12:37:59 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-98.45 | ₹47.49
+2026-12-31 12:37:59 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: HDFCSML250                       
+2026-12-31 12:38:00 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹175.37 for HDFCSML250 (LTP was ₹175.37, top_ask from depth)
+2026-12-31 12:38:00 IST | INFO     | backend.orders.manager | smart_buy 114 × HDFCSML250 @ ₹175.37 (cost ₹19,992.18) | Available cash: ₹36,674.00 (spendable after ₹15000 reserve: ₹21,674.00)
+2026-12-31 12:38:00 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 114 x HDFCSML250
+2026-12-31 12:38:00 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190738725
