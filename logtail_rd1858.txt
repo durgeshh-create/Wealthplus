@@ -3,3 +3,18 @@
 2026-12-31 09:39:14 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190198692
 2026-12-31 09:39:14 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: MID150BEES @ ₹228.48973684
 2026-12-31 09:39:15 IST | INFO     | backend.strategy.intraday_engine | [MID150BEES] ✅ BUY 38 × ₹228.49 = ₹8683 | LIMIT | Available Cash
+2026-12-31 09:40:14 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-98.2<=-80.0)]: HDFCSML250 | Price=₹175.23 | PrevClose=₹176.65 | AvgBuy=₹177.6 | Slot 1/6
+2026-12-31 09:40:14 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-98.7<=-80.0)]: ALPHA | Price=₹47.77 | PrevClose=₹49.78 | AvgBuy=₹49.94 | Slot 1/6
+2026-12-31 09:40:14 IST | INFO     | __main__             |   🟢 BUY: HDFCSML250 | W%R=-98.18 | ₹175.23
+2026-12-31 09:40:14 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-98.72 | ₹47.77
+2026-12-31 09:40:14 IST | INFO     | backend.strategy.executor |                       EXECUTING AUTOMATED BUY: HDFCSML250                       
+2026-12-31 09:40:14 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹175.42 for HDFCSML250 (LTP was ₹175.23, top_ask from depth)
+2026-12-31 09:40:14 IST | INFO     | backend.orders.manager | smart_buy 114 × HDFCSML250 @ ₹175.42 (cost ₹19,997.88) | Available cash: ₹36,674.00 (spendable after ₹15000 reserve: ₹21,674.00)
+2026-12-31 09:40:14 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 114 x HDFCSML250
+2026-12-31 09:40:15 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190205144
+2026-12-31 09:40:15 IST | ERROR    | backend.orders.manager | ✗ Order REJECTED: Insufficient funds. Margin required: 52767.60. Margin available: 36674.00. Check orderbook for open orders.
+2026-12-31 09:40:15 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.73 (top_bid from depth)
+2026-12-31 09:40:15 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 184 x LIQUIDCASE
+2026-12-31 09:40:15 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 261231190205240
+2026-12-31 09:40:17 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.73
+2026-12-31 09:40:17 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 184 units @ ₹117.73
