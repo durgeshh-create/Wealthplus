@@ -11,6 +11,7 @@ Started from cloud_launcher.py:
 """
 
 import json
+import math
 import re
 import threading
 import time
@@ -85,24 +86,55 @@ def _load_settings() -> dict:
 
 
 
-def _safe_position_slots_used(signal_gen, sym, bnh_symbols):
-    """Safely read per-symbol slot usage for the CURRENT open position —
-    never raises, returns None on any error.
+def _safe_position_slots_used(signal_gen, sym, bnh_symbols, invested=0.0, max_tx=0.0):
+    """Slots used by the CURRENT open position. Never raises.
 
-    This intentionally reads the persistent PositionSlotTracker (via
-    get_position_slots_used), NOT SignalGenerator._get_buys_today(). The
-    latter is a daily trading-permission counter that resets at midnight —
-    correct for gating new buys, but wrong for the dashboard, where a
-    position built up over multiple days should keep showing its true slot
-    usage instead of dropping back to 0 every night.
+    One slot = one max_cash_per_transaction of money invested, worked out from
+    Zerodha's quantity and average price. No local file is needed, so it stays
+    right across restarts, fresh cloud runners, manual trades and sells.
+    The 0.05 allows for price slippage just above a full slot.
+
+    Falls back to the saved counter only if there is no per-transaction limit.
     """
-    if signal_gen is None or sym in bnh_symbols:
+    if sym in bnh_symbols:
         return None
     try:
+        if max_tx > 0 and invested > 0:
+            return max(1, math.ceil(invested / max_tx - 0.05))
+        if signal_gen is None:
+            return None
         signal_gen.ensure_position_slots_seeded(sym)
         return signal_gen.get_position_slots_used(sym)
     except Exception:
         return None
+
+
+def _with_todays_buys(holdings, net_positions):
+    """Copy of holdings with today's CNC buys added.
+
+    Zerodha keeps same-day buys in positions, not holdings, so without this a
+    buy made today is missing from the card value, P&L and slot count.
+    """
+    rows = {h.get("tradingsymbol", ""): dict(h) for h in (holdings or [])}
+    for p in (net_positions or []):
+        try:
+            sym   = p.get("tradingsymbol", "")
+            qty   = int(p.get("quantity") or 0)
+            price = float(p.get("average_price") or 0)
+            if p.get("product") != "CNC" or qty <= 0 or price <= 0:
+                continue
+            h = rows.setdefault(sym, {"tradingsymbol": sym,
+                                      "last_price": p.get("last_price") or price})
+            old_qty = sum(_safe_qty_field(h.get(k)) for k in
+                          ("quantity", "t1_quantity", "collateral_quantity"))
+            old_avg = float(h.get("average_price") or 0)
+            h["average_price"] = (old_qty * old_avg + qty * price) / (old_qty + qty)
+            h["t1_quantity"]   = _safe_qty_field(h.get("t1_quantity")) + qty
+            h["pnl"]           = None   # broker figure excludes today's buy
+            h["bought_qty"], h["bought_avg"] = qty, price
+        except (TypeError, ValueError):
+            continue
+    return list(rows.values())
 
 
 def _safe_qty_field(value, default=0):
@@ -172,7 +204,8 @@ def write_snapshot(dashboard_state: dict):
         held_set   = set()
 
         if portfolio:
-            for h in (portfolio.holdings or []):
+            net_positions = (getattr(portfolio, "positions", None) or {}).get("net", [])
+            for h in _with_todays_buys(portfolio.holdings, net_positions):
                 sym = h.get("tradingsymbol", "")
               # ✅ FIX: was `quantity + t1_quantity` only, and both used a
               # bare int() with no None/string guard. Kite's `quantity`
@@ -216,6 +249,11 @@ def write_snapshot(dashboard_state: dict):
                             except Exception:
                                 pass
                     today_move = round((ltp - prev_close) * qty, 2) if prev_close and prev_close > 0 else 0.0
+                    bought = h.get("bought_qty", 0)
+                    if bought and prev_close and prev_close > 0:
+                        # units bought today move from their buy price, not yesterday's close
+                        today_move = round((ltp - prev_close) * (qty - bought)
+                                           + (ltp - h["bought_avg"]) * bought, 2)
                     today_move_pct = round((ltp - prev_close) / prev_close * 100, 2) if prev_close and prev_close > 0 else 0.0
 
                     # Unrealised P&L — use Zerodha's pnl field directly (matches Kite)
@@ -241,7 +279,9 @@ def write_snapshot(dashboard_state: dict):
                         "unrealised_pnl":     unrealised_pnl,
                         "unrealised_pnl_pct": unrealised_pnl_pct,
                         "strategy":   "bnh" if sym in bnh_symbols else "active",
-                        "buys_today": _safe_position_slots_used(signal_gen, sym, bnh_symbols) or 0,
+                        "buys_today": _safe_position_slots_used(
+                            signal_gen, sym, bnh_symbols, invested=qty * avg,
+                            max_tx=float(settings.get("max_cash_per_transaction", 0) or 0)) or 0,
                         "max_slots":  int(settings.get("slots_count", slots_count)),
                     })
                 except Exception as _e:
