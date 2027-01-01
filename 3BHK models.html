@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3BHK in three styles</title>
+<meta name="claude:search" content="A rotatable 3D dollhouse model of a 3BHK flat converted from a 2BHK plan. Switch between warm minimal, Japandi, modern Indian, urban luxe, Scandinavian, coastal, mid-century, industrial and biophilic colour schemes and view the materials palette for each.">
+<style>
+:root{--bg:#eef0ee;--fg:#1f2a27;--line:#c5ccc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17201d;--fg:#e8ede9;--line:#3a4642;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17201d;--fg:#e8ede9;--line:#3a4642;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;padding:16px}
+main{max-width:900px;margin:auto}h1{font:600 24px Georgia,serif;margin:0 0 10px}
+button{font:inherit;color:var(--fg);background:none;border:1px solid var(--line);border-radius:6px;padding:7px 12px;margin:0 6px 8px 0;cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+canvas{display:block;width:100%;touch-action:none;cursor:grab}
+#sw span{display:inline-block;margin:0 14px 6px 0}#sw i{display:inline-block;width:14px;height:14px;margin-right:6px;border:1px solid var(--line);vertical-align:-2px}
+</style></head><body><main>
+<h1>Your 3BHK in nine styles</h1>
+<div id="tabs"></div>
+<p id="note"></p>
+<div id="v3"><canvas id="c" aria-label="3D model of the flat. Drag to rotate."></canvas>
+<div><button id="in">Zoom in</button><button id="out">Zoom out</button><button id="top">Top view</button></div>
+<div id="sw"></div></div>
+<h2>About each style</h2>
+<ul>
+<li><b>Scandinavian:</b> White, pale wood, soft grey-blue and cosy textiles. Helps the darker living room feel bright.</li>
+<li><b>Indo-coastal:</b> Cane, rattan, whitewashed wood and sea green. Airy and relaxed.</li>
+<li><b>Mid-century:</b> Walnut, tapered legs, mustard and olive. Raised furniture shows more floor.</li>
+<li><b>Industrial:</b> Concrete-finish paint, black metal and tan leather. Young and bold.</li>
+<li><b>Biophilic:</b> Plants, stone, wood and earthy greens. Ties the balcony into the interiors.</li>
+<li><b>Warm minimal:</b> Off-white walls, light oak, beige fabrics and concealed storage. Makes a compact flat feel bigger.</li>
+<li><b>Japandi:</b> Pale wood, cane shutters, low furniture and muted sage. Calm and uncluttered.</li>
+<li><b>Modern Indian:</b> Teak tones, terracotta or indigo accents, brass lights and a foldaway mandir.</li>
+<li><b>Urban luxe:</b> Greige, walnut veneer, marble-look panels and profile lighting. Richer, but costs more.</li>
+</ul>
+<div id="fp" hidden>
+<svg viewBox="55 20 575 590" width="100%" style="max-width:600px;fill:none;stroke:var(--line);display:block" role="img" aria-label="3BHK floor plan with new room 3 at the window end of the living room">
+<rect x="69" y="50" width="183" height="168" style="fill:#d9a441;fill-opacity:.2;stroke:#a8741a"/>
+<path d="M260 50h78v137h-78zM345 50h270v205H345zM345 261h270v199H345zM302 320h75v140h-75zM143 466h194v130H143zM69 224h183v236H69z"/>
+<path d="M69 221H205" style="stroke:#c8552d;stroke-width:5;stroke-dasharray:10 5"/>
+<g style="fill:var(--fg);stroke:none;font-size:14px;text-anchor:middle">
+<text x="160" y="34">Window side</text><text x="160" y="120">New room 3</text><text x="160" y="140">9'6" × 8'0"</text><text x="160" y="158">Kids / study</text><text x="228" y="214">door</text>
+<text x="299" y="112">M. toilet</text><text x="480" y="150">Master bedroom</text><text x="480" y="170">12'0" × 10'8"</text>
+<text x="160" y="320">Living + dining</text><text x="160" y="340">9'6" × approx. 13'4"</text><text x="276" y="395">Dining</text><text x="339" y="390">C. toilet</text>
+<text x="496" y="355">Bedroom 2</text><text x="496" y="375">11'6" × 10'6"</text><text x="240" y="530">Kitchen</text><text x="240" y="550">10'0" × 7'1"</text><text x="100" y="485">Entry</text>
+</g></svg></div>
+<p>Drag to rotate. The new third room is at the window end of the living room, behind the glass partition. The balcony runs outside it. Sizes are approximate.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const S={
+"Scandinavian":{c:{floor:'#dcc9a6',wall:'#f7f7f4',wood:'#d0ac7c',soft:'#c9cdd0',accent:'#7d9bb0',dark:'#3f4548'},n:'White walls, pale wood, soft grey and blue textiles.'},
+"Indo-coastal":{c:{floor:'#d8cbb0',wall:'#f4f1e6',wood:'#b98f5a',soft:'#e9dfc6',accent:'#5f9e96',dark:'#2f5d66'},n:'Cane and rattan, whitewashed surfaces and sea green.'},
+"Mid-century":{c:{floor:'#b89a74',wall:'#eee7da',wood:'#6e4126',soft:'#c79a2e',accent:'#6f7440',dark:'#2e2a26'},n:'Walnut, tapered legs, mustard and olive.'},
+"Industrial":{c:{floor:'#9c9a96',wall:'#c8c6c1',wood:'#8a6444',soft:'#a66a3f',accent:'#55585a',dark:'#1f1f1f'},n:'Concrete-finish paint, black metal and tan leather.'},
+"Biophilic":{c:{floor:'#bfae8e',wall:'#ebe9dc',wood:'#8d6b43',soft:'#a9b48f',accent:'#4f6b45',dark:'#5a5348'},n:'Plants, stone, wood and earthy greens.'},
+"Warm minimal":{c:{floor:'#d6c3a5',wall:'#f5f1e8',wood:'#c29a6b',soft:'#e4d8c5',accent:'#b9a48a',dark:'#6b5d4f'},n:'Off-white walls, light oak laminate and beige fabrics, with concealed storage and very little on display.'},
+"Japandi":{c:{floor:'#cdb693',wall:'#eeeae1',wood:'#b08d62',soft:'#d8d0c0',accent:'#8c9b84',dark:'#4a453d'},n:'Pale oak, linen and sage. Low furniture, cane shutters and a slatted frame around the glass partition.'},
+"Modern Indian":{c:{floor:'#b9ab98',wall:'#f3e9da',wood:'#7a4a2a',soft:'#e3c59b',accent:'#b5533c',dark:'#263a6b'},n:'Teak, terracotta and indigo with brass lights. A small foldaway mandir sits by the dining niche.'},
+"Urban luxe":{c:{floor:'#d9d6d1',wall:'#c9c1b6',wood:'#4b352a',soft:'#8f8a84',accent:'#1f4e48',dark:'#b59455'},n:'Marble-look floor, walnut veneer, emerald upholstery and champagne-gold trim.'}};
+const cv=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,500);
+sc.add(new THREE.HemisphereLight(0xffffff,0x777066,.75));const l=new THREE.DirectionalLight(0xffffff,.45);l.position.set(20,40,10);sc.add(l);
+const M={};['floor','wall','wood','soft','accent','dark'].forEach(k=>M[k]=new THREE.MeshLambertMaterial());
+M.white=new THREE.MeshLambertMaterial({color:'#fafafa'});M.green=new THREE.MeshLambertMaterial({color:'#5d7d4a'});M.deck=new THREE.MeshLambertMaterial({color:'#a88762'});
+M.glass=new THREE.MeshLambertMaterial({color:'#a9d4dc',transparent:true,opacity:.4});
+const g=new THREE.Group();sc.add(g);g.position.set(-14,0,-13);
+function B(x,z,w,d,h,m,y=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M[m]);o.position.set(x+w/2,y+h/2,z+d/2);g.add(o)}
+[[0,0,9.8,22],[9.8,0,18.8,22],[4,22,10,7]].forEach(a=>B(...a,.3,'floor',-.3));
+B(0,-3.5,28.6,3.5,.3,'deck',-.3);B(28.6,11,3,11,.3,'deck',-.3);B(14,22,6,7,.3,'soft',-.3);
+B(0,-3.5,28.6,.15,3,'glass');B(31.5,11,.15,11,3,'glass');
+[[-.4,0,.4,29],[9.5,0,.4,11],[14.2,0,.4,7.5],[9.5,7.2,2,.4],[14.4,10.7,14.2,.4],[28.2,0,.4,11],[16.3,11.1,.4,10.8],[12,14,.4,7.9],[12,14,1.5,.4],[4,21.6,10,.4],[16.3,21.6,12.3,.4],[14,22,.4,7],[4,29,10,.4],[4,22,.4,2],[4,27,.4,2]].forEach(a=>B(...a,4,'wall'));
+[[0,0],[10,0],[14.6,0]].forEach((p,i)=>B(p[0],-.1,[9.5,4.2,13.6][i],.2,4,'glass'));B(28.4,11,.2,10.6,4,'glass');
+B(0,8,9.5,.15,6,'glass');[0,3.1,6.3,9.35].forEach(x=>B(x,7.95,.15,.25,6,'wood'));B(0,7.95,9.5,.25,.2,'wood',6);
+function bed(x,z,w,d){B(x,z,w,d,1.2,'wood');B(x+.2,z+.2,w-.4,d-.4,.5,'white',1.2);B(x,z,.4,d,3,'accent');B(x+.6,z+.5,1.2,d/2-.8,.4,'soft',1.7);B(x+.6,z+d/2+.3,1.2,d/2-.8,.4,'soft',1.7);B(x+w*.6,z+.1,w*.3,d-.2,.15,'accent',1.7)}
+bed(14.8,2,6.5,5.5);bed(21.6,13.5,6.5,5.5);
+B(26.4,3,1.8,7,6,'wood');B(17,11.4,6,1.8,6,'wood');
+B(.1,.5,2.8,6,1.3,'accent');B(.1,.5,.7,6,2.5,'accent');B(7.4,.4,2,3.5,2.4,'wood');B(7.6,4.2,1.8,3,5.5,'soft');
+B(.2,10,2.6,6.5,1.4,'accent');B(.2,10,.8,6.5,2.8,'accent');B(3.6,11.5,2,3.5,1.2,'wood');B(3,10,4.5,6.5,.08,'soft');
+B(8.9,10.5,.6,5.5,1.5,'wood');B(9.2,11.5,.15,3.5,2,'dark',2);
+B(7,17,4,3,.2,'wood',2.3);B(8.7,18.2,.6,.6,2.3,'dark');[[7.3,15.9],[9.3,15.9],[7.3,20.2],[9.3,20.2]].forEach(p=>B(...p,1.4,1.1,1.5,'soft'));
+B(10,11.2,1.8,1.4,3.5,'wood');B(10.5,11.5,.8,.8,.8,'dark',3.5);
+B(4.4,27,9.4,2,2.8,'wood');B(11.8,22.2,2,4.8,2.8,'wood');B(4.4,27,9.4,2,.2,'dark',2.8);B(11.8,22.2,2,4.8,.2,'dark',2.8);B(4.4,22.2,2.2,2.2,5.5,'soft');
+[[10.3,.5],[13,15]].forEach(p=>{B(p[0],p[1],1.5,2,1.3,'white')});B(10,4.5,4,.15,5,'glass');B(12.5,19,3.5,2.3,2,'white');
+[[1,-2.8],[8,-2.8],[20,-2.8],[29.5,12],[29.5,20]].forEach(p=>{B(p[0],p[1],1,1,1,'dark');B(p[0]-.2,p[1]-.2,1.4,1.4,1.8,'green',1)});
+let th=-.5,ph=.75,r=68;
+function draw(){if(!cv.clientWidth)return;const w=cv.clientWidth,h=Math.max(320,w*.72);R.setPixelRatio(devicePixelRatio);R.setSize(w,h,false);cv.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();const k=r*Math.max(1,1.3/cam.aspect);cam.position.set(k*Math.sin(ph)*Math.sin(th),k*Math.cos(ph),k*Math.sin(ph)*Math.cos(th));cam.lookAt(0,0,0);R.render(sc,cam)}
+function style(n){const s=S[n];fp.hidden=true;v3.hidden=false;for(const k in s.c)M[k].color.set(s.c[k]);
+document.getElementById('note').textContent=s.n;
+document.getElementById('sw').innerHTML=Object.entries({floor:'Floor',wall:'Walls',wood:'Wood',soft:'Fabric',accent:'Accent',dark:'Trim'}).map(([k,v])=>`<span><i style="background:${s.c[k]}"></i>${v} ${s.c[k]}</span>`).join('');
+for(const b of document.getElementById('tabs').children)b.setAttribute('aria-pressed',b.textContent===n);draw()}
+Object.keys(S).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>style(n);document.getElementById('tabs').append(b)});
+const fb=document.createElement('button');fb.textContent='Floor plan';document.getElementById('tabs').prepend(fb);document.getElementById('note').after(fp);
+fb.onclick=()=>{fp.hidden=false;v3.hidden=true;for(const b of document.getElementById('tabs').children)b.setAttribute('aria-pressed',b===fb);document.getElementById('note').textContent='3BHK layout with new Room 3 at the window end of the living room.'};
+let p;cv.onpointerdown=e=>{p=e;cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>p=null;
+cv.onpointermove=e=>{if(!p)return;th-=(e.clientX-p.clientX)*.008;ph=Math.min(1.3,Math.max(.05,ph-(e.clientY-p.clientY)*.006));p=e;draw()};
+document.getElementById('in').onclick=()=>{r=Math.max(35,r-8);draw()};
+document.getElementById('out').onclick=()=>{r=Math.min(110,r+8);draw()};
+document.getElementById('top').onclick=()=>{th=0;ph=.05;draw()};
+addEventListener('resize',draw);style('Scandinavian');fb.onclick();
+</script></body></html>
