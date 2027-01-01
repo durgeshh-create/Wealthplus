@@ -1,0 +1,17 @@
+2027-01-01 10:14:05 IST | INFO     | backend.strategy.signal_generator | ✅ BUY SIGNAL [A(W%R=-87.1<=-80.0)]: ALPHA | Price=₹47.94 | PrevClose=₹47.62 | AvgBuy=₹49.5 | Slot 1/6
+2027-01-01 10:14:05 IST | INFO     | __main__             |   🟢 BUY: ALPHA | W%R=-87.06 | ₹47.94
+2027-01-01 10:14:05 IST | INFO     | backend.strategy.executor |                          EXECUTING AUTOMATED BUY: ALPHA                         
+2027-01-01 10:14:06 IST | INFO     | backend.strategy.executor | 💱 SWAP PLAN: spendable cash ₹14696.00 + sell 45 LIQUIDCASE × ₹117.80 = ₹5301.00 (shortfall) → Buy 417 ALPHA × ₹47.94 = ₹19990.98
+2027-01-01 10:14:06 IST | INFO     | backend.strategy.executor | LIMIT BUY: using top_ask ₹47.94 for ALPHA (LTP was ₹47.94, top_ask from depth)
+2027-01-01 10:14:06 IST | INFO     | backend.orders.manager | smart_buy 417 × ALPHA @ ₹47.94 (cost ₹19,990.98) | Available cash: ₹29,696.00 (spendable after ₹15000 reserve: ₹14,696.00)
+2027-01-01 10:14:06 IST | INFO     | backend.orders.manager | [smart_buy] LIQUIDCASE sell LIMIT ₹117.79 (top_bid from depth)
+2027-01-01 10:14:06 IST | INFO     | backend.orders.manager | Placing LIMIT SELL order: 49 x LIQUIDCASE
+2027-01-01 10:14:07 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 270101190272723
+2027-01-01 10:14:07 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: LIQUIDCASE @ ₹117.79
+2027-01-01 10:14:07 IST | INFO     | backend.orders.manager | ✓ LIQUIDCASE sell complete: 49 units @ ₹117.80
+2027-01-01 10:14:09 IST | INFO     | backend.orders.manager | [smart_buy] Refreshing stale LIMIT price after LIQUIDCASE sell: ₹47.94 → ₹47.94 (top_ask from depth)
+2027-01-01 10:14:09 IST | INFO     | backend.orders.manager | Placing LIMIT BUY order: 417 x ALPHA
+2027-01-01 10:14:09 IST | INFO     | backend.orders.manager | ✓ Order placed. ID: 270101190272821
+2027-01-01 10:14:10 IST | INFO     | backend.orders.manager | ✓ Order COMPLETE: ALPHA @ ₹47.94
+2027-01-01 10:14:10 IST | INFO     | backend.orders.manager | ✓ smart_buy complete: 417 × ALPHA @ ₹47.94
+2027-01-01 10:14:10 IST | INFO     | backend.strategy.executor | ✓ BUY SUCCESS: ALPHA x417 @ ₹47.94
