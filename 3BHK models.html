@@ -19,7 +19,7 @@ canvas{display:block;width:100%;touch-action:none;cursor:grab}
 <p id="note"></p>
 <div id="v3"><canvas id="c" aria-label="3D model of the flat. Drag to rotate."></canvas>
 <div><button id="in">Zoom in</button><button id="out">Zoom out</button><button id="top">Top view</button></div>
-<div id="sw"></div></div>
+<div id="sw"></div><p>🐈 Cat house, 🪑 Chairs, 🍖 BBQ, 🪔 Pooja, 🍳 Hob, 💻 Desk, 🏋️ Gym</p></div>
 <h2>About each style</h2>
 <ul>
 <li><b>Scandinavian:</b> White, pale wood, soft grey-blue and cosy textiles. Helps the darker living room feel bright.</li>
@@ -33,12 +33,14 @@ canvas{display:block;width:100%;touch-action:none;cursor:grab}
 <li><b>Urban luxe:</b> Greige, walnut veneer, marble-look panels and profile lighting. Richer, but costs more.</li>
 </ul>
 <div id="fp" hidden>
-<svg viewBox="55 20 575 590" width="100%" style="max-width:600px;fill:none;stroke:var(--line);display:block" role="img" aria-label="3BHK floor plan with new room 3 at the window end of the living room">
+<svg viewBox="55 14 640 596" width="100%" style="max-width:600px;fill:none;stroke:var(--line);display:block" role="img" aria-label="3BHK floor plan with new room 3 at the window end of the living room">
 <rect x="69" y="50" width="183" height="168" style="fill:#d9a441;fill-opacity:.2;stroke:#a8741a"/>
 <path d="M260 50h78v137h-78zM345 50h270v205H345zM345 261h270v199H345zM302 320h75v140h-75zM143 466h194v130H143zM69 224h183v236H69z"/>
+<path d="M69 20h183v26H69zM345 20h270v26H345zM620 261h56v199h-56z"/>
+<path d="M69 49H252M345 49H615M616 261v199" style="stroke:#3d8fa8;stroke-width:5"/>
 <path d="M69 221H205" style="stroke:#c8552d;stroke-width:5;stroke-dasharray:10 5"/>
 <g style="fill:var(--fg);stroke:none;font-size:14px;text-anchor:middle">
-<text x="160" y="34">Window side</text><text x="160" y="120">New room 3</text><text x="160" y="140">9'6" × 8'0"</text><text x="160" y="158">Kids / study</text><text x="228" y="214">door</text>
+<text x="160" y="36">🍖 BBQ + 🪑 chairs</text><text x="480" y="36">🐈 Cat house + 🪑 chairs</text><text x="648" y="355">🪑 Chairs</text><text x="276" y="248">🪔 Pooja</text><text x="480" y="245">Bed headboard</text><text x="312" y="530">🍳 Hob</text><text x="480" y="195">💻 Desk + 🏋️ gym corner</text><text x="160" y="120">New room 3</text><text x="160" y="140">9'6" × 8'0"</text><text x="160" y="158">Kids / study</text><text x="228" y="214">door</text>
 <text x="299" y="112">M. toilet</text><text x="480" y="150">Master bedroom</text><text x="480" y="170">12'0" × 10'8"</text>
 <text x="160" y="320">Living + dining</text><text x="160" y="340">9'6" × approx. 13'4"</text><text x="276" y="395">Dining</text><text x="339" y="390">C. toilet</text>
 <text x="496" y="355">Bedroom 2</text><text x="496" y="375">11'6" × 10'6"</text><text x="240" y="530">Kitchen</text><text x="240" y="550">10'0" × 7'1"</text><text x="100" y="485">Entry</text>
@@ -65,22 +67,36 @@ M.glass=new THREE.MeshLambertMaterial({color:'#a9d4dc',transparent:true,opacity:
 const g=new THREE.Group();sc.add(g);g.position.set(-14,0,-13);
 function B(x,z,w,d,h,m,y=0){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M[m]);o.position.set(x+w/2,y+h/2,z+d/2);g.add(o)}
 [[0,0,9.8,22],[9.8,0,18.8,22],[4,22,10,7]].forEach(a=>B(...a,.3,'floor',-.3));
-B(0,-3.5,28.6,3.5,.3,'deck',-.3);B(28.6,11,3,11,.3,'deck',-.3);B(14,22,6,7,.3,'soft',-.3);
-B(0,-3.5,28.6,.15,3,'glass');B(31.5,11,.15,11,3,'glass');
+B(0,-3.5,10,3.5,.3,'deck',-.3);B(14.4,-3.5,14.2,3.5,.3,'deck',-.3);B(28.6,11,3,11,.3,'deck',-.3);B(14,22,6,7,.3,'soft',-.3);
+
 [[-.4,0,.4,29],[9.5,0,.4,11],[14.2,0,.4,7.5],[9.5,7.2,2,.4],[14.4,10.7,14.2,.4],[28.2,0,.4,11],[16.3,11.1,.4,10.8],[12,14,.4,7.9],[12,14,1.5,.4],[4,21.6,10,.4],[16.3,21.6,12.3,.4],[14,22,.4,7],[4,29,10,.4],[4,22,.4,2],[4,27,.4,2]].forEach(a=>B(...a,4,'wall'));
 [[0,0],[10,0],[14.6,0]].forEach((p,i)=>B(p[0],-.1,[9.5,4.2,13.6][i],.2,4,'glass'));B(28.4,11,.2,10.6,4,'glass');
 B(0,8,9.5,.15,6,'glass');[0,3.1,6.3,9.35].forEach(x=>B(x,7.95,.15,.25,6,'wood'));B(0,7.95,9.5,.25,.2,'wood',6);
 function bed(x,z,w,d){B(x,z,w,d,1.2,'wood');B(x+.2,z+.2,w-.4,d-.4,.5,'white',1.2);B(x,z,.4,d,3,'accent');B(x+.6,z+.5,1.2,d/2-.8,.4,'soft',1.7);B(x+.6,z+d/2+.3,1.2,d/2-.8,.4,'soft',1.7);B(x+w*.6,z+.1,w*.3,d-.2,.15,'accent',1.7)}
-bed(14.8,2,6.5,5.5);bed(21.6,13.5,6.5,5.5);
+B(17,4.1,5.5,6.5,1.2,'wood');B(17.2,4.3,5.1,6.1,.5,'white',1.2);B(17,10.3,5.5,.4,3,'accent');B(17.5,8.8,1.9,1.2,.4,'soft',1.7);B(20.1,8.8,1.9,1.2,.4,'soft',1.7);B(17.1,5.5,5.3,1.9,.15,'accent',1.7);bed(21.6,13.5,6.5,5.5);
 B(26.4,3,1.8,7,6,'wood');B(17,11.4,6,1.8,6,'wood');
-B(.1,.5,2.8,6,1.3,'accent');B(.1,.5,.7,6,2.5,'accent');B(7.4,.4,2,3.5,2.4,'wood');B(7.6,4.2,1.8,3,5.5,'soft');
+B(.1,1.9,2.8,6,1.3,'accent');B(.1,1.9,.7,6,2.5,'accent');B(10,11.2,1.8,1.4,3.5,'wood');B(10.5,11.5,.8,.8,.8,'dark',3.5);B(10,11.2,1.8,1.4,.3,'wood',5.6);B(10.7,11.6,.4,.4,.5,'cat',4.3);B(7.4,.4,2,3.5,2.4,'wood');B(7.6,4.2,1.8,3,5.5,'soft');
 B(.2,10,2.6,6.5,1.4,'accent');B(.2,10,.8,6.5,2.8,'accent');B(3.6,11.5,2,3.5,1.2,'wood');B(3,10,4.5,6.5,.08,'soft');
 B(8.9,10.5,.6,5.5,1.5,'wood');B(9.2,11.5,.15,3.5,2,'dark',2);
 B(7,17,4,3,.2,'wood',2.3);B(8.7,18.2,.6,.6,2.3,'dark');[[7.3,15.9],[9.3,15.9],[7.3,20.2],[9.3,20.2]].forEach(p=>B(...p,1.4,1.1,1.5,'soft'));
-B(10,11.2,1.8,1.4,3.5,'wood');B(10.5,11.5,.8,.8,.8,'dark',3.5);
+
 B(4.4,27,9.4,2,2.8,'wood');B(11.8,22.2,2,4.8,2.8,'wood');B(4.4,27,9.4,2,.2,'dark',2.8);B(11.8,22.2,2,4.8,.2,'dark',2.8);B(4.4,22.2,2.2,2.2,5.5,'soft');
 [[10.3,.5],[13,15]].forEach(p=>{B(p[0],p[1],1.5,2,1.3,'white')});B(10,4.5,4,.15,5,'glass');B(12.5,19,3.5,2.3,2,'white');
-[[1,-2.8],[8,-2.8],[20,-2.8],[29.5,12],[29.5,20]].forEach(p=>{B(p[0],p[1],1,1,1,'dark');B(p[0]-.2,p[1]-.2,1.4,1.4,1.8,'green',1)});
+[[29.5,12],[29.5,20]].forEach(p=>{B(p[0],p[1],1,1,1,'dark');B(p[0]-.2,p[1]-.2,1.4,1.4,1.8,'green',1)});
+M.steel=new THREE.MeshLambertMaterial({color:'#8d979c'});M.frame=new THREE.MeshLambertMaterial({color:'#2c3032'});M.cat=new THREE.MeshLambertMaterial({color:'#e08a3c'});
+function grill(x,z,len,side){for(let i=0;i<=len;i+=.5)B(side?x:x+i,side?z+i:z,.05,.05,6,'steel');B(x,z,side?.15:len,side?len:.15,.15,'steel',6)}
+grill(0,-3.5,10,0);grill(14.4,-3.5,14.2,0);grill(31.5,11,11,1);
+function door(x,z,len,side){for(let i=0;i<=3;i++)B(side?x:x+i*len/3,side?z+i*len/3:z,.2,.2,6,'frame');B(x,z,side?.2:len,side?len:.2,.2,'frame',6)}
+door(0,-.1,9.4,0);door(14.6,-.1,13.5,0);door(28.4,11,10.5,1);
+B(.6,-3,2.4,1.3,2.6,'frame');B(.7,-2.9,2.2,1.1,.4,'steel',2.6);B(5,-3,3,1,3,'wood');[4.1,7.9].forEach(x=>{B(x,-2.6,1.2,1.2,1.3,'soft');B(x,-2.6,1.2,.25,2.6,'soft')});[19.6,23].forEach(x=>{B(x,-3.3,1.3,1.2,1.3,'soft');B(x,-3.3,1.3,.25,2.6,'soft')});B(21.5,-3,.9,.9,1.6,'wood');
+B(26.8,-1.2,.4,.4,5,'wood');[1.5,3,4.8].forEach((h,i)=>B(26.1+i%2*.6,-1.6,1.4,1.2,.2,'soft',h));B(15,-2,2.2,1.8,1.5,'wood');B(15.6,-.22,.9,.05,1,'frame');
+[[19,-1.9],[22.5,-1.9]].forEach(([x,z])=>{B(x,z,1.2,.6,.6,'cat');B(x+1,z+.05,.5,.5,.5,'cat',.5);B(x-.6,z+.2,.6,.15,.15,'cat',.5)});
+B(29.2,14.4,1.4,1.4,1.4,'soft');B(29.2,17.8,1.4,1.4,1.4,'soft');B(29.4,16.3,1,1,1.6,'wood');
+B(22,.4,4,1.8,.2,'wood',2.4);[22.1,25.7].forEach(x=>B(x,.5,.2,1.6,2.4,'frame'));B(23.4,.7,1.2,.8,.1,'frame',2.6);B(23.4,.7,1.2,.1,.8,'frame',2.7);B(23.5,2.6,1.1,1.1,1.5,'accent');
+B(22.9,4.2,3.3,6.2,.1,'frame');B(23.3,5,1.1,3.5,1.4,'accent');[5.4,6.4,7.4,8.4,9.4].forEach(z=>{B(24.9,z,.3,.5,.5,'steel',.1);B(25.7,z,.3,.5,.5,'steel',.1);B(25.2,z+.2,.5,.12,.12,'steel',.3)});
+B(12.2,23.8,1.2,1.8,.1,'frame',3);
+function tag(t,x,y,z){const c=document.createElement('canvas');c.width=256;c.height=180;const q=c.getContext('2d'),i=t.indexOf(' ');q.textAlign='center';q.textBaseline='middle';q.font='90px system-ui,sans-serif';q.fillText(t.slice(0,i),128,58);q.font='bold 40px system-ui,sans-serif';q.lineWidth=8;q.lineJoin='round';q.strokeStyle='#fff';q.fillStyle='#111';q.strokeText(t.slice(i+1),128,145);q.fillText(t.slice(i+1),128,145);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.position.set(x,y,z);s.scale.set(5.6,3.94,1);g.add(s)}
+tag('🐈 Cat house',17.5,5,-2);tag('🪑 Chairs',24.5,8,-2.5);tag('🍖 BBQ',1,5,-2.5);tag('🪑 Chairs',7,8,-2);tag('🪑 Chairs',30.5,5,17);tag('🪔 Pooja',10.9,8,11.9);tag('🍳 Hob',12.8,5,24.7);tag('💻 Desk',23.5,6,1.5);tag('🏋️ Gym',24.5,4.5,8);
 let th=-.5,ph=.75,r=68;
 function draw(){if(!cv.clientWidth)return;const w=cv.clientWidth,h=Math.max(320,w*.72);R.setPixelRatio(devicePixelRatio);R.setSize(w,h,false);cv.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();const k=r*Math.max(1,1.3/cam.aspect);cam.position.set(k*Math.sin(ph)*Math.sin(th),k*Math.cos(ph),k*Math.sin(ph)*Math.cos(th));cam.lookAt(0,0,0);R.render(sc,cam)}
 function style(n){const s=S[n];fp.hidden=true;v3.hidden=false;for(const k in s.c)M[k].color.set(s.c[k]);
@@ -89,7 +105,7 @@ document.getElementById('sw').innerHTML=Object.entries({floor:'Floor',wall:'Wall
 for(const b of document.getElementById('tabs').children)b.setAttribute('aria-pressed',b.textContent===n);draw()}
 Object.keys(S).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>style(n);document.getElementById('tabs').append(b)});
 const fb=document.createElement('button');fb.textContent='Floor plan';document.getElementById('tabs').prepend(fb);document.getElementById('note').after(fp);
-fb.onclick=()=>{fp.hidden=false;v3.hidden=true;for(const b of document.getElementById('tabs').children)b.setAttribute('aria-pressed',b===fb);document.getElementById('note').textContent='3BHK layout with new Room 3 at the window end of the living room.'};
+fb.onclick=()=>{fp.hidden=false;v3.hidden=true;for(const b of document.getElementById('tabs').children)b.setAttribute('aria-pressed',b===fb);document.getElementById('note').textContent='3BHK layout with new Room 3 at the window end of the living room. The window side faces roughly northeast.'};
 let p;cv.onpointerdown=e=>{p=e;cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>p=null;
 cv.onpointermove=e=>{if(!p)return;th-=(e.clientX-p.clientX)*.008;ph=Math.min(1.3,Math.max(.05,ph-(e.clientY-p.clientY)*.006));p=e;draw()};
 document.getElementById('in').onclick=()=>{r=Math.max(35,r-8);draw()};
