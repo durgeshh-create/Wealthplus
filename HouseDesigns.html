@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DESIGNS FOR AVANT HERITAGE V, FLAT C-1503 (v6)</title>
+<title>DESIGNS FOR AVANT HERITAGE V, FLAT C-1503</title>
 <meta name="claude:search" content="An enhanced rotatable 3D dollhouse and photorealistic video-style virtual tour of a 3BHK flat converted from a 2BHK plan with 12 interior design styles, real 3D chairs, cove lighting, fluted glass doors, marble backsplash, time-of-day lighting, Mumbai skyline backdrop, room jump menu, and materials palette.">
 <style>
 :root{--bg:#eef0ee;--fg:#1f2a27;--line:#c5ccc8;--card:#ffffffd9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -41,6 +41,77 @@ th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid
 ul.styles-list{columns:2;column-gap:24px;padding-left:18px;font-size:14px}
 ul.styles-list li{break-inside:avoid;margin-bottom:8px}
 @media(max-width:640px){ul.styles-list{columns:1}#cap{max-width:85%}}
+
+/* === Mobile-Friendly Enhancements (v7) === */
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#tabs button{margin:0;white-space:nowrap}
+@media(max-width:680px){
+  body{padding:8px}
+  h1{font-size:17px;margin:0 0 8px}
+  h2{font-size:15px;margin:14px 0 6px}
+  /* Horizontal swipeable single row of style tabs instead of stacking 5 rows tall */
+  #tabs{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:2px 2px 6px;
+    margin:0 -8px 8px;
+    padding-left:8px;
+    padding-right:8px;
+  }
+  #tabs::-webkit-scrollbar{display:none}
+  #tabs button{
+    flex:0 0 auto;
+    padding:6px 11px;
+    font-size:13px;
+    border-radius:999px;
+  }
+  /* Place 3D controls in a clean compact grid BELOW the canvas on mobile so canvas is uncluttered */
+  #v3 .view{display:flex;flex-direction:column}
+  #ctl{
+    position:static;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    padding:8px;
+    background:var(--card);
+    border-top:1px solid var(--line);
+  }
+  #ctl #tour{grid-column:1 / -1;font-weight:600;padding:8px 10px}
+  #ctl button,#ctl select{
+    width:100%;
+    padding:7px 6px;
+    font-size:12px;
+    text-align:center;
+    background:var(--bg);
+  }
+  /* Tour caption & controls compact dock on mobile */
+  #cap{
+    left:6px;top:6px;right:6px;max-width:none;
+    padding:6px 10px;font-size:12px;
+  }
+  #cap b{font-size:15px}
+  #bar{
+    position:static;
+    background:var(--card);
+    border-top:1px solid var(--line);
+    padding:8px 6px;
+    gap:5px;
+    justify-content:center;
+  }
+  #bar button,#bar select{
+    padding:6px 8px;
+    font-size:12px;
+    flex:1 1 auto;
+    max-width:48%;
+  }
+  #sw span{font-size:12px;margin:0 10px 4px 0}
+  .legend{font-size:12px;line-height:1.45}
+  #fp svg{max-width:100%;height:auto}
+  table{font-size:12px}
+  th,td{padding:6px 4px}
+}
 </style>
 </head>
 <body>
