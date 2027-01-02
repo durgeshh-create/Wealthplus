@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DESIGNS FOR AVANT HERITAGE V, FLAT C-1503 (v6)</title>
+<meta name="claude:search" content="An enhanced rotatable 3D dollhouse and photorealistic video-style virtual tour of a 3BHK flat converted from a 2BHK plan with 12 interior design styles, real 3D chairs, cove lighting, fluted glass doors, marble backsplash, time-of-day lighting, Mumbai skyline backdrop, room jump menu, and materials palette.">
+<style>
+:root{--bg:#eef0ee;--fg:#1f2a27;--line:#c5ccc8;--card:#ffffffd9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141c19;--fg:#e8ede9;--line:#33403b;--card:#1b2622d9;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141c19;--fg:#e8ede9;--line:#33403b;--card:#1b2622d9;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:12px}
+main{max-width:980px;margin:auto}
+h1{font:600 20px Georgia,serif;margin:0 0 10px;letter-spacing:.2px}
+h2{font:600 16px Georgia,serif;margin:18px 0 8px}
+button,select{font:inherit;color:var(--fg);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 11px;margin:0 5px 6px 0;cursor:pointer;transition:background .15s,color .15s}
+button:hover,select:hover{border-color:var(--fg)}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+select{background:var(--card)}
+#tabs{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:6px}
+#v3 .view{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#d8e6f0 0%,#eef2f0 100%)}
+canvas{display:block;width:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#ctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#ctl button,#ctl select{margin:0;padding:6px 10px;font-size:13px;background:var(--card);backdrop-filter:blur(6px)}
+#cap{position:absolute;left:10px;top:10px;max-width:64%;background:var(--card);backdrop-filter:blur(8px);padding:8px 12px;border-radius:8px;border:1px solid var(--line);font-size:13px;z-index:3;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+#cap b{font:700 20px Georgia,serif;display:block;margin-bottom:2px}
+#cap .sub{opacity:.85;font-size:12px}
+#bar{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:0 8px;z-index:3}
+#bar button,#bar select{background:var(--card);backdrop-filter:blur(8px);margin:0;padding:6px 10px;font-size:13px}
+#prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(128,128,128,.25);z-index:4}
+#prog i{display:block;height:100%;width:0;background:var(--fg);transition:width .08s linear}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2;transition:opacity .12s linear}
+#cap[hidden],#bar[hidden],#prog[hidden]{display:none}
+#sw{margin:8px 0}
+#sw span{display:inline-block;margin:0 14px 6px 0;font-size:13px}
+#sw i{display:inline-block;width:14px;height:14px;margin-right:6px;border:1px solid var(--line);border-radius:3px;vertical-align:-2px}
+.legend{font-size:13px;opacity:.85;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
+ul.styles-list{columns:2;column-gap:24px;padding-left:18px;font-size:14px}
+ul.styles-list li{break-inside:avoid;margin-bottom:8px}
+@media(max-width:640px){ul.styles-list{columns:1}#cap{max-width:85%}}
+</style>
+</head>
+<body>
+<main>
+<h1>DESIGNS FOR AVANT HERITAGE V, FLAT C-1503</h1>
+<div id="tabs"></div>
+
+<div id="v3">
+  <div class="view">
+    <canvas id="c" aria-label="3D model of the flat. Drag to rotate."></canvas>
+    <div id="fade"></div>
+    <div id="cap" hidden></div>
+    <div id="bar" hidden>
+      <button id="pv">‹ Back</button>
+      <button id="pz">Pause</button>
+      <button id="nx">Next ›</button>
+      <select id="jump" aria-label="Jump to room"></select>
+      <select id="todTour" aria-label="Time of day">
+        <option value="day">☀️ Morning</option>
+        <option value="golden">🌅 Golden Hour</option>
+        <option value="night">🌙 Evening Lamps</option>
+      </select>
+      <button id="spd">1×</button>
+      <button id="ex">Exit tour</button>
+    </div>
+    <div id="prog" hidden><i></i></div>
+    <div id="ctl">
+      <button id="tour">▶ Virtual tour</button>
+      <button id="in">Zoom in</button>
+      <button id="out">Zoom out</button>
+      <button id="top">Top view</button>
+      <select id="tod" aria-label="Lighting mode">
+        <option value="day">☀️ Morning</option>
+        <option value="golden">🌅 Golden Hour</option>
+        <option value="night">🌙 Evening Lamps</option>
+      </select>
+    </div>
+  </div>
+  <p id="note"></p>
+  <div id="sw"></div>
+  <p class="legend">🐈 Cat house, 🍖 BBQ, 🪔 Pooja, 🍳 Hob, 💻 Desk, 🏋️ Gym, 🚽 Toilet, 🧺 Washer/dryer, 🍽️ Dishwasher, 🧊 Fridge, 🚪 Wardrobe, 🍴 Dining</p>
+</div>
+
+<div id="fp" hidden>
+<svg viewBox="55 14 640 596" width="100%" style="max-width:620px;fill:none;stroke:var(--line);display:block" role="img" aria-label="3BHK floor plan with new room 3 at the window end of the living room">
+<rect x="69" y="50" width="183" height="168" style="fill:#d9a441;fill-opacity:.2;stroke:#a8741a"/>
+<path d="M260 50h78v137h-78zM345 50h270v205H345zM345 261h270v199H345zM337 466h114v130H337zM580 95h30v140h-30zM385 266h120v26H385zM100 408h120v30H100zM302 320h75v140h-75zM143 466h194v130H143zM69 224h183v236H69z"/>
+<path d="M69 20h183v26H69zM345 20h270v26H345zM620 261h56v199h-56z"/>
+<path d="M69 22H252M345 22H615M674 261v199" style="stroke:#3d8fa8;stroke-width:5"/>
+<path d="M69 221H205" style="stroke:#c8552d;stroke-width:5;stroke-dasharray:10 5"/>
+<g style="fill:var(--fg);stroke:none;font-size:14px;text-anchor:middle">
+<text x="160" y="36">🍖 BBQ + seating</text><text x="480" y="36">🐈 Cat house + 🏋️ gym</text><text x="648" y="355">Sit-out</text><text x="108" y="74">🪔 Pooja</text><text x="480" y="245">Bed headboard</text><text x="312" y="530">🍳 Hob</text><text x="480" y="195">💻 Study desk</text><text x="160" y="120">New room 3</text><text x="160" y="140">9'6" × 8'0"</text><text x="160" y="158">Kids / study</text><text x="228" y="214">door</text>
+<text x="299" y="112">M. toilet</text><text x="480" y="150">Master bedroom</text><text x="480" y="170">12'0" × 10'8"</text>
+<text x="160" y="315">Living + Dining</text><text x="160" y="335">9'6" × approx. 13'4"</text>
+<text x="160" y="398" style="font-weight:600">Dining Area</text>
+<text x="339" y="390">C. toilet</text>
+<text x="496" y="355">Bedroom 2</text><text x="496" y="375">11'6" × 10'6"</text><text x="240" y="530">Kitchen</text><text x="240" y="550">10'0" × 7'1"</text><text x="100" y="485">Entry</text>
+<text x="394" y="490">Utility</text><text x="394" y="520">🧺 Washer/</text><text x="394" y="538">dryer</text><text x="394" y="568">🍽️ Dish-</text><text x="394" y="586">washer</text>
+<text x="190" y="580">🧊 Fridge</text><text x="299" y="135">🚽 🚿</text><text x="339" y="413">🚽 🚿</text>
+<text transform="translate(600 165) rotate(-90)">🚪 Wardrobe</text><text x="445" y="283">🚪 Wardrobe</text>
+<text x="160" y="428" style="font-weight:600">🍴 Dining table</text>
+</g></svg>
+
+<h2>What goes where</h2>
+<table>
+<tr><th>Need</th><th>Where</th><th>Suggestion</th></tr>
+<tr><td>Quiet sliding doors</td><td>All three balconies, at the grill line</td><td>uPVC or system aluminium with laminated double glazing. Reflective tint for daytime privacy, curtains at night.</td></tr>
+<tr><td>Invisible grill</td><td>All balcony edges</td><td>Stainless steel cables about 2" apart, so the cats can’t squeeze through.</td></tr>
+<tr><td>2 cats</td><td>Master balcony</td><td>Cat tree and house at one end. Litter tray sheltered from rain.</td></tr>
+<tr><td>Barbecue</td><td>Balcony off Room 3</td><td>Electric grill, small counter and two chairs. Keep a dedicated 16A weatherproof socket.</td></tr>
+<tr><td>Study</td><td>Master bedroom</td><td>Desk near the window with concealed cable tray and task lamp.</td></tr>
+<tr><td>Gym</td><td>Master balcony</td><td>Mat, foldable bench and dumbbells, after a structural engineer confirms the load.</td></tr>
+<tr><td>Pooja</td><td>Room 3, north corner</td><td>Wall-hung wooden mandir with backlit jaali, away from the toilet wall.</td></tr>
+<tr><td>Kitchen &amp; Utility</td><td>Kitchen / utility niche</td><td>Slim fluted-glass sliding door to contain cooking smells, stacked washer/dryer, veined marble backsplash, fluted walnut uppers, and ducted chimney.</td></tr>
+<tr><td>Cooling</td><td>Living, Room 3, Bedrooms</td><td>Split inverter ACs with concealed copper piping; keep living room unit away from direct sofa draft.</td></tr>
+</table>
+
+<h2>About each style (12 Designs)</h2>
+<ul class="styles-list">
+<li><b>Scandinavian:</b> White, pale wood, soft grey-blue and cosy textiles. Helps the darker living room feel bright.</li>
+<li><b>Indo-coastal:</b> Cane, rattan, whitewashed wood and sea green. Airy and relaxed.</li>
+<li><b>Mid-century:</b> Walnut, tapered legs, mustard and olive. Raised furniture shows more floor.</li>
+<li><b>Industrial:</b> Concrete-finish paint, black metal and tan leather. Young and bold.</li>
+<li><b>Biophilic:</b> Plants, stone, wood and earthy greens. Ties the balcony into the interiors.</li>
+<li><b>Warm minimal:</b> Off-white walls, light oak, beige fabrics and concealed storage. Makes a compact flat feel bigger.</li>
+<li><b>Japandi:</b> Pale wood, cane shutters, low furniture and muted sage. Calm and uncluttered.</li>
+<li><b>Modern Indian:</b> Teak tones, terracotta or indigo accents, brass lights and a foldaway mandir.</li>
+<li><b>Urban luxe:</b> Greige, walnut veneer, marble-look panels and profile lighting. Richer, but costs more.</li>
+<li><b>Neo-Deco (Mumbai):</b> Soft cream walls, emerald or teal upholstery, brass trim and geometric terrazzo/marble floors inspired by South Mumbai Art Deco.</li>
+<li><b>Contemporary Monochrome:</b> Crisp white, slate tile floors, brushed steel, charcoal accents and warm walnut highlights for a sleek architectural look.</li>
+<li><b>Mediterranean:</b> Limewash walls, terracotta tiles, light oak, sage and cobalt accents for a sunlit coastal feel.</li>
+</ul>
+</div>
+<p style="font-size:13px;opacity:.8">Drag to rotate the 3D dollhouse. Tip: switch interior styles or lighting (Morning / Golden Hour / Evening Lamps) live even while inside the Virtual Tour. Sizes are approximate.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const S = {
+  "Scandinavian":{c:{floor:'#dcc9a6',wall:'#f7f7f4',wood:'#d0ac7c',soft:'#c9cdd0',accent:'#7d9bb0',dark:'#3f4548'},f:'plank',n:'White walls, pale wood, soft grey and blue textiles.'},
+  "Indo-coastal":{c:{floor:'#d8cbb0',wall:'#f4f1e6',wood:'#b98f5a',soft:'#e9dfc6',accent:'#5f9e96',dark:'#2f5d66'},f:'herringbone',n:'Cane and rattan, whitewashed surfaces and sea green.'},
+  "Mid-century":{c:{floor:'#b89a74',wall:'#eee7da',wood:'#6e4126',soft:'#c79a2e',accent:'#6f7440',dark:'#2e2a26'},f:'herringbone',n:'Walnut, tapered legs, mustard and olive.'},
+  "Industrial":{c:{floor:'#9c9a96',wall:'#c8c6c1',wood:'#8a6444',soft:'#a66a3f',accent:'#55585a',dark:'#1f1f1f'},f:'concrete',n:'Concrete-finish paint, black metal and tan leather.'},
+  "Biophilic":{c:{floor:'#bfae8e',wall:'#ebe9dc',wood:'#8d6b43',soft:'#a9b48f',accent:'#4f6b45',dark:'#5a5348'},f:'plank',n:'Plants, stone, wood and earthy greens.'},
+  "Warm minimal":{c:{floor:'#d6c3a5',wall:'#f5f1e8',wood:'#c29a6b',soft:'#e4d8c5',accent:'#b9a48a',dark:'#6b5d4f'},f:'tile',n:'Off-white walls, light oak laminate and beige fabrics, with concealed storage.'},
+  "Japandi":{c:{floor:'#cdb693',wall:'#eeeae1',wood:'#b08d62',soft:'#d8d0c0',accent:'#8c9b84',dark:'#4a453d'},f:'plank',n:'Pale oak, linen and sage. Low furniture, cane shutters and slatted glass partition.'},
+  "Modern Indian":{c:{floor:'#b9ab98',wall:'#f3e9da',wood:'#7a4a2a',soft:'#e3c59b',accent:'#b5533c',dark:'#263a6b'},f:'terracotta',n:'Teak, terracotta and indigo with brass lights and a foldaway mandir.'},
+  "Urban luxe":{c:{floor:'#d9d6d1',wall:'#c9c1b6',wood:'#4b352a',soft:'#8f8a84',accent:'#1f4e48',dark:'#b59455'},f:'marble',n:'Marble-look floor, walnut veneer, emerald upholstery and champagne-gold trim.'},
+  "Neo-Deco (Mumbai)":{c:{floor:'#e4dfd3',wall:'#f2ece1',wood:'#5c3c28',soft:'#d6cfc4',accent:'#1b5e5a',dark:'#c29b48'},f:'marble',n:'South Mumbai Art Deco vibe: cream walls, deep teal/emerald accents, brass trim and geometric marble.'},
+  "Contemporary Mono":{c:{floor:'#b8bcbd',wall:'#f4f5f6',wood:'#6b513e',soft:'#d4d7d9',accent:'#33393d',dark:'#1e2224'},f:'concrete',n:'Crisp white, brushed steel, slate floor, charcoal accents and warm walnut touches.'},
+  "Mediterranean":{c:{floor:'#cfa882',wall:'#f7f3eb',wood:'#c49a6c',soft:'#e6dfd1',accent:'#3b6d8c',dark:'#73563d'},f:'terracotta',n:'Limewash plaster, terracotta floor tiles, light oak, coastal blues and earthy accents.'}
+};
+
+const NAME = {plank:'wood plank',herringbone:'herringbone wood',concrete:'polished concrete',tile:'large beige tiles',terracotta:'terracotta squares',marble:'veined marble'};
+
+// Procedural photorealistic textures
+function makeFlutedGlassTex(){
+  const c=document.createElement('canvas');c.width=128;c.height=128;
+  const q=c.getContext('2d');
+  for(let x=0;x<128;x+=8){
+    const grad=q.createLinearGradient(x,0,x+8,0);
+    grad.addColorStop(0,'rgba(220,238,242,0.58)');
+    grad.addColorStop(0.5,'rgba(165,205,215,0.28)');
+    grad.addColorStop(1,'rgba(240,250,252,0.72)');
+    q.fillStyle=grad;q.fillRect(x,0,8,128);
+  }
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,1);
+  return t;
+}
+function makeFlutedWoodTex(base='#6b472d'){
+  const c=document.createElement('canvas');c.width=128;c.height=128;
+  const q=c.getContext('2d');q.fillStyle=base;q.fillRect(0,0,128,128);
+  for(let x=0;x<128;x+=6){
+    q.fillStyle='rgba(0,0,0,0.22)';q.fillRect(x,0,2,128);
+    q.fillStyle='rgba(255,220,180,0.09)';q.fillRect(x+2,0,2,128);
+  }
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1);
+  return t;
+}
+function makeMarbleBacksplashTex(){
+  const c=document.createElement('canvas');c.width=256;c.height=256;
+  const q=c.getContext('2d');q.fillStyle='#f6f4f0';q.fillRect(0,0,256,256);
+  q.strokeStyle='rgba(120,125,130,0.28)';q.lineWidth=2;
+  for(let i=0;i<7;i++){
+    q.beginPath();q.moveTo(0,i*40);
+    q.bezierCurveTo(90,i*40+35,160,i*40-25,256,i*40+15);q.stroke();
+  }
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  return t;
+}
+
+const cv = document.getElementById('c');
+const R = new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.shadowMap.enabled = true;
+R.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const sc = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(35,1,0.5,500);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x777066, 0.75);
+sc.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 0.45);
+sun.position.set(20, 42, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.near = 1;
+sun.shadow.camera.far = 120;
+sun.shadow.camera.left = -35;
+sun.shadow.camera.right = 35;
+sun.shadow.camera.top = 35;
+sun.shadow.camera.bottom = -35;
+sc.add(sun);
+
+const M = {};
+['floor','wall','wood','soft','accent','dark'].forEach(k => M[k] = new THREE.MeshStandardMaterial());
+M.white = new THREE.MeshStandardMaterial({color:'#fafafa', roughness:0.5});
+M.green = new THREE.MeshStandardMaterial({color:'#4d7340', roughness:0.85});
+M.deck = new THREE.MeshStandardMaterial({color:'#a88762', roughness:0.65});
+M.glass = new THREE.MeshStandardMaterial({color:'#a9d4dc', transparent:true, opacity:0.32, roughness:0.06, metalness:0.15});
+M.flutedGlass = new THREE.MeshStandardMaterial({map:makeFlutedGlassTex(), transparent:true, opacity:0.72, roughness:0.18, metalness:0.1});
+M.flutedWood = new THREE.MeshStandardMaterial({map:makeFlutedWoodTex('#7a5033'), roughness:0.52});
+M.marbleBack = new THREE.MeshStandardMaterial({map:makeMarbleBacksplashTex(), roughness:0.18});
+M.steel = new THREE.MeshStandardMaterial({color:'#bcc4c8', metalness:0.82, roughness:0.22});
+M.frame = new THREE.MeshStandardMaterial({color:'#232729', metalness:0.4, roughness:0.4});
+M.cat = new THREE.MeshStandardMaterial({color:'#e08a3c', roughness:0.9});
+M.tile = new THREE.MeshStandardMaterial({color:'#8fb3bd', roughness:0.22});
+M.ac = new THREE.MeshStandardMaterial({color:'#f2f2f0', roughness:0.38});
+M.tvGlow = new THREE.MeshStandardMaterial({color:'#1c2630', emissive:'#254259', emissiveIntensity:0.7, roughness:0.18});
+M.diya = new THREE.MeshBasicMaterial({color:'#ffcf75'});
+M.cove = new THREE.MeshBasicMaterial({color:'#ffe8b8'});
+M.brass = new THREE.MeshStandardMaterial({color:'#c9a24b', metalness:0.88, roughness:0.22});
+M.skyline = new THREE.MeshStandardMaterial({color:'#98aebc', roughness:0.95});
+M.skylineDark = new THREE.MeshStandardMaterial({color:'#6e8391', roughness:0.95});
+M.lamp = new THREE.MeshBasicMaterial({color:'#fff3d6'});
+M.ceilM = new THREE.MeshStandardMaterial({color:'#fbf9f4', emissive:'#4a4740', roughness:0.9});
+M.mir = new THREE.MeshStandardMaterial({color:'#cfe0e6', metalness:0.85, roughness:0.06});
+
+const g = new THREE.Group();
+sc.add(g);
+g.position.set(-14, 0, -13);
+
+let T = g;
+function B(x,z,w,d,h,m,y=0){
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), typeof m==='string'?M[m]:m);
+  o.position.set(x+w/2, y+h/2, z+d/2);
+  o.castShadow = o.receiveShadow = true;
+  T.add(o);
+  return o;
+}
+
+// Helper to build realistic 3D armchair/lounge chair (legs, seat cushion, backrest, armrests)
+function buildChair(x, z, rotY=0, seatMat='soft', frameMat='wood'){
+  const ch = new THREE.Group();
+  ch.position.set(x, 0, z);
+  ch.rotation.y = rotY;
+  g.add(ch);
+  const prevT = T;
+  T = ch;
+  // 4 tapered-style legs
+  [[-0.55,-0.55],[0.45,-0.55],[-0.55,0.45],[0.45,0.45]].forEach(([lx,lz])=>B(lx,lz,0.12,0.12,0.85,frameMat,0));
+  // Seat cushion
+  B(-0.62,-0.62,1.24,1.24,0.22,seatMat,0.85);
+  // Slightly tilted backrest
+  B(-0.62,-0.62,1.24,0.22,1.15,seatMat,1.05);
+  // Armrests
+  B(-0.62,-0.52,0.14,1.04,0.55,frameMat,1.05);
+  B(0.48,-0.52,0.14,1.04,0.55,frameMat,1.05);
+  T = prevT;
+}
+
+// Floors & Decks
+[[0,0,9.8,22],[9.8,0,18.8,22],[4,22,10,7]].forEach(a=>B(...a,.3,'floor',-.3));
+B(0,-3.5,10,3.5,.3,'deck',-.3);
+B(14.4,-3.5,14.2,3.5,.3,'deck',-.3);
+B(28.6,11,3,11,.3,'deck',-.3);
+B(14,22,6,7,.3,'soft',-.3);
+B(0,22,4,7,.3,'floor',-.3);
+
+// Walls
+[[-.4,0,.4,29],[9.5,0,.4,11],[14.2,0,.4,7.5],[9.5,7.2,2,.4],[14.4,10.7,14.2,.4],[28.2,0,.4,11],[16.3,11.1,.4,10.8],[12,14,.4,7.9],[12,14,1.5,.4],[4,21.6,10,.4],[16.3,21.6,12.3,.4],[14,22,.4,7],[4,29,10,.4],[4,22,.4,2],[4,27,.4,2],[0,29,4,.4]].forEach(a=>B(...a,4,'wall'));
+
+// Fluted glass partition between Living & Room 3
+B(10,-.1,4.2,.2,4,'glass');
+B(0,8,9.5,.15,6,'flutedGlass');
+[0,3.1,6.3,9.35].forEach(x=>B(x,7.95,.15,.25,6,'frame'));
+B(0,7.95,9.5,.25,.2,'frame',6);
+
+// Detailed 3D helper functions for real-looking furniture & amenities
+function cyl(x,z,rt,rb,h,m,y=0,seg=16){
+  const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),typeof m==='string'?M[m]:m);
+  o.position.set(x,y+h/2,z);o.castShadow=o.receiveShadow=true;T.add(o);return o;
+}
+function sph(x,z,r,m,y=0,sx=1,sy=1,sz=1){
+  const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,12),typeof m==='string'?M[m]:m);
+  o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;T.add(o);return o;
+}
+function pillow(x,z,w,d,y){
+  sph(x,z,1,'soft',y,w/2,0.22,d/2);
+}
+function nightstand(x,z){
+  B(x,z,1.1,1.1,1.3,'wood',0.2);
+  [[x+.12,z+.12],[x+.98,z+.12],[x+.12,z+.98],[x+.98,z+.98]].forEach(([lx,lz])=>cyl(lx,lz,0.06,0.04,0.2,'dark',0));
+  B(x+.1,z+.1,0.9,0.06,0.45,'dark',0.75);
+  cyl(x+0.55,z+0.55,0.14,0.18,0.45,'brass',1.5);
+  cyl(x+0.55,z+0.55,0.28,0.34,0.42,'lamp',1.95);
+}
+
+// Detailed Beds (wooden legs, recessed frame, thick mattress, upholstered tufted headboard, fluffy pillows, throw blanket, nightstands + lamps)
+function bed(x,z,w,d){
+  // 4 corner legs
+  [[x+.25,z+.25],[x+w-.25,z+.25],[x+.25,z+d-.25],[x+w-.25,z+d-.25]].forEach(([lx,lz])=>cyl(lx,lz,0.1,0.07,0.45,'dark',0));
+  // Bed base frame
+  B(x,z,w,d,0.75,'wood',0.45);
+  // Mattress with slight overhang & crisp sheet edge
+  B(x+.15,z+.15,w-.3,d-.3,0.62,'white',1.2);
+  // Upholstered headboard with vertical flute panels
+  B(x-.05,z,0.45,d,3.2,'accent',0.35);
+  for(let k=0;k<5;k++)B(x+0.38,z+0.15+k*(d-0.3)/5,0.08,(d-0.3)/5-0.08,2.6,'soft',0.85);
+  // Fluffy rounded pillows
+  pillow(x+1.15, z+d*0.28, 1.35, 1.8, 1.98);
+  pillow(x+1.15, z+d*0.72, 1.35, 1.8, 1.98);
+  // Folded throw blanket across foot of bed
+  B(x+w*0.58,z+.12,w*0.36,d-.24,0.22,'accent',1.82);
+}
+// Master Bedroom Queen Bed (headboard against z=10.7 wall)
+(function(x,z,w,d){
+  [[x+.25,z+.25],[x+w-.25,z+.25],[x+.25,z+d-.25],[x+w-.25,z+d-.25]].forEach(([lx,lz])=>cyl(lx,lz,0.1,0.07,0.45,'dark',0));
+  B(x,z,w,d,0.75,'wood',0.45);
+  B(x+.15,z+.15,w-.3,d-.3,0.62,'white',1.2);
+  B(x,z+d-0.42,w,0.45,3.2,'accent',0.35);
+  for(let k=0;k<5;k++)B(x+0.15+k*(w-0.3)/5,z+d-0.48,(w-0.3)/5-0.08,0.08,2.6,'soft',0.85);
+  pillow(x+w*0.28, z+d-1.15, 1.8, 1.35, 1.98);
+  pillow(x+w*0.72, z+d-1.15, 1.8, 1.35, 1.98);
+  B(x+.12,z+0.35,w-.24,w*0.38,0.22,'accent',1.82);
+  nightstand(x-1.25, z+d-1.2);
+  nightstand(x+w+0.15, z+d-1.2);
+})(17,4.1,5.5,6.5);
+// Bedroom 2 Bed
+bed(21.6,13.5,6.5,5.5);
+nightstand(21.6+0.1, 13.5-1.2);
+
+// Wardrobes
+B(26.4,3,1.8,7,6,'wood');
+B(17,11.4,6,1.8,6,'wood');
+[4.75,6.5,8.25].forEach(z=>B(26.3,z,.1,.08,6,'frame'));
+[18.5,20,21.5].forEach(x=>B(x,13.2,.08,.1,6,'frame'));
+
+// Room 3 + Pooja Mandir (with glowing diya)
+B(.1,1.9,2.8,6,1.3,'accent');
+B(.1,1.9,.7,6,2.5,'accent');
+B(0,.25,1.1,1.5,.25,'wood',2.9);
+B(0,.25,.15,1.5,1.8,'wood',2.9);
+B(0,.25,1.1,1.5,.2,'wood',4.7);
+B(.3,.85,.12,.12,.18,'diya',3.18);
+B(.4,.75,.4,.4,.6,'cat',3.15);
+B(7.4,.4,2,3.5,2.4,'wood');
+B(7.6,4.2,1.8,3,5.5,'soft');
+
+// Living Room (detailed sofa with legs, seat cushions, backrests, armrests, pillows & wooden coffee table with vase)
+(function(){
+  [[0.4,10.2],[2.5,10.2],[0.4,16.2],[2.5,16.2]].forEach(([lx,lz])=>cyl(lx,lz,0.08,0.06,0.35,'dark',0));
+  B(0.2,10,2.5,6.5,0.55,'wood',0.35);
+  // 3 individual plush seat cushions
+  for(let k=0;k<3;k++)B(0.75,10.12+k*2.12,1.9,2.04,0.45,'accent',0.9);
+  // Backrest & 3 back cushions
+  B(0.2,10,0.6,6.5,1.75,'accent',0.9);
+  for(let k=0;k<3;k++)B(0.78,10.18+k*2.1,0.38,1.92,1.25,'soft',1.35);
+  // Armrests
+  B(0.2,9.95,2.5,0.32,1.35,'accent',0.75);
+  B(0.2,16.23,2.5,0.32,1.35,'accent',0.75);
+  // Accent throw pillows
+  sph(1.1,10.75,0.42,'soft',1.65,0.75,0.9,0.55);
+  sph(1.1,15.75,0.42,'dark',1.65,0.75,0.9,0.55);
+  // Area rug
+  B(2.9,10,4.7,6.5,.06,'soft',0);
+  // Coffee table with tapered legs & brass vase + plant
+  [[3.8,11.7],[5.4,11.7],[3.8,14.8],[5.4,14.8]].forEach(([lx,lz])=>cyl(lx,lz,0.08,0.05,0.95,'dark',0));
+  B(3.6,11.5,2.0,3.5,0.18,'wood',0.95);
+  cyl(4.6,13.25,0.18,0.24,0.45,'brass',1.13);
+  sph(4.6,13.25,0.28,'green',1.7,1,0.85,1);
+  // Fluted TV unit & wall-mounted TV
+  B(8.9,10.5,.6,5.5,1.2,'flutedWood',0.25);
+  B(9.2,11.5,.15,3.5,2,'dark',2);
+  B(9.18,11.6,.05,3.3,1.8,'tvGlow',2.1);
+})();
+
+// Dining Table + 4 Realistic 3D Dining Chairs (facing table)
+B(7,17,4,3,.2,'wood',2.3);
+B(8.7,18.2,.6,.6,2.3,'dark');
+buildChair(8.0, 16.3, 0, 'soft', 'wood');
+buildChair(10.0, 16.3, 0, 'soft', 'wood');
+buildChair(8.0, 20.7, Math.PI, 'soft', 'wood');
+buildChair(10.0, 20.7, Math.PI, 'soft', 'wood');
+
+// Kitchen (realistic marble backsplash, base cabinets, stainless steel appliances)
+B(4.4,27,9.4,2,2.8,'accent');
+B(11.8,22.2,2,4.8,2.8,'accent');
+B(4.4,27,9.4,2,.2,'white',2.8);
+B(11.8,22.2,2,4.8,.2,'white',2.8);
+B(13.65,22.2,.15,6.8,2.8,'marbleBack',3.0);
+B(4.4,28.85,9.4,.15,2.8,'marbleBack',3.0);
+B(4.4,22.2,2.2,2.2,5.8,'steel');
+B(6.6,22.4,.1,1.8,.1,'frame',3.8);
+B(6.6,23.9,.1,.15,2,'frame',1.5);
+B(12.2,23.8,1.2,1.8,.1,'frame',3);
+// Brass urli shelf at foyer entry
+B(0.15,22.2,1.0,1.2,.12,'wood',2.6);
+B(0.45,22.6,.4,.4,.18,'brass',2.72);
+
+// Toilets & Utility (with circular drum washers & fluted glass door)
+B(10,0,4.2,7.2,.05,'tile');
+B(12.4,14.4,3.9,7.2,.05,'tile');
+[[10.3,.5],[13,15]].forEach(p=>{B(p[0],p[1],1.5,2,1.3,'white')});
+B(10,4.5,4,.15,5,'glass');
+B(12.5,19,3.5,2.3,2,'white');
+[[10.2,2.6],[12.5,16.4]].forEach(([x,z])=>{B(x,z,1.3,1.4,2.3,'wood');B(x+.1,z+.1,1.1,1.2,.3,'white',2.3)});
+[[13.9,6.6],[16,20.9]].forEach(([x,z])=>{B(x,z,.15,.15,5.5,'steel');B(x-.7,z,.8,.5,.15,'steel',5.5)});
+B(14,29,6,.15,3,'glass');
+B(20,22,.15,7,3,'glass');
+// Fluted glass sliding partition between kitchen and utility
+B(13.95,22.3,.12,4.4,6.4,'flutedGlass');
+B(13.92,22.3,.18,4.4,.14,'frame',6.4);
+B(13.92,22.3,.18,.14,6.4,'frame');
+// Stacked Washer / Dryer with realistic circular glass drums
+B(17.4,22.4,2.3,2.2,2.75,'white',0);
+B(17.4,22.4,2.3,2.2,2.75,'white',2.82);
+[1.38,4.2].forEach(y=>{
+  const d1=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,0.14,24),M.steel);
+  d1.rotation.x=Math.PI/2;d1.position.set(18.55,y,24.62);T.add(d1);
+  const d2=new THREE.Mesh(new THREE.CylinderGeometry(0.56,0.56,0.18,24),M.frame);
+  d2.rotation.x=Math.PI/2;d2.position.set(18.55,y,24.64);T.add(d2);
+});
+// Dishwasher
+B(14.5,26,2.3,2.3,2.8,'steel');
+B(14.7,25.9,1.9,.1,.15,'frame',2.3);
+
+// Plants & Balconies
+[[29.5,12],[29.5,20]].forEach(p=>{B(p[0],p[1],1,1,1,'dark');B(p[0]-.2,p[1]-.2,1.4,1.4,1.8,'green',1);B(p[0],p[1],1,1,1,'green',2.6)});
+function grill(x,z,len,side){for(let i=0;i<=len;i+=.5)B(side?x:x+i,side?z+i:z,.05,.05,6,'steel');B(x,z,side?.15:len,side?len:.15,.15,'steel',6)}
+grill(0,-3.5,10,0);grill(14.4,-3.5,14.2,0);grill(31.5,11,11,1);
+function door(x,z,len,side){for(let i=0;i<=3;i++)B(side?x:x+i*len/3,side?z+i*len/3:z,.2,.2,6,'frame');B(x,z,side?.2:len,side?len:.2,.2,'frame',6)}
+door(0,-3.35,10,0);door(14.4,-3.35,14.2,0);door(31.3,11,11,1);
+B(0,-3.3,10,.08,6,'glass');B(14.4,-3.3,14.2,.08,6,'glass');B(31.3,11,.08,11,6,'glass');
+
+// BBQ Balcony + 2 Realistic Lounge Chairs (no "Chairs" text label)
+B(.6,-3,2.4,1.3,2.6,'frame');B(.7,-2.9,2.2,1.1,.4,'steel',2.6);B(5,-3,3,1,3,'wood');
+buildChair(4.7, -1.8, Math.PI/6, 'accent', 'wood');
+buildChair(8.4, -1.8, -Math.PI/6, 'accent', 'wood');
+
+// Cat House & Gym Balcony
+B(15.1,-3,.4,.4,5,'wood');
+[1.5,3,4.8].forEach((h,i)=>B(14.5+i%2*.6,-3.2,1.4,1.2,.2,'soft',h));
+B(16.8,-3,2.2,1.8,1.5,'wood');
+B(17.4,-1.22,.9,.05,1,'frame');
+[[15.2,-.9],[17.6,-.9]].forEach(([x,z])=>{B(x,z,1.2,.6,.6,'cat');B(x+1,z+.05,.5,.5,.5,'cat',.5);B(x-.6,z+.2,.6,.15,.15,'cat',.5)});
+B(19.5,-3.1,8.8,2.8,.1,'frame');
+B(20.2,-2.4,3.5,1.1,1.4,'accent');
+[24.8,25.8,26.8,27.8].forEach(x=>{B(x,-2.4,.5,.3,.5,'steel',.1);B(x,-1.5,.5,.3,.5,'steel',.1);B(x+.2,-2.1,.12,.6,.12,'steel',.3)});
+
+// Sit-out Balcony + 2 Realistic Armchairs & Side Table (no "Chairs" text label)
+buildChair(29.9, 15.0, -Math.PI/2, 'soft', 'wood');
+buildChair(29.9, 18.4, -Math.PI/2, 'soft', 'wood');
+B(29.4, 16.3, 1, 1, 1.5, 'wood');
+
+// Master Study Desk + Realistic Desk Chair
+B(22,.4,4,1.8,.2,'wood',2.4);[22.1,25.7].forEach(x=>B(x,.5,.2,1.6,2.4,'frame'));
+B(23.4,.7,1.2,.8,.1,'frame',2.6);B(23.4,.7,1.2,.1,.8,'frame',2.7);
+buildChair(24.0, 2.8, Math.PI, 'accent', 'frame');
+
+// Accent walls
+[[0,9,.06,10],[17,21.5,11,.06],[28.15,.2,.06,2.6]].forEach(a=>B(...a,4,'accent'));
+
+// Labels for dollhouse view (removed "Chairs" titles; shifted "Dining" away from TV)
+function tag(t,x,y,z){
+  const c=document.createElement('canvas');c.width=256;c.height=180;
+  const q=c.getContext('2d'),i=t.indexOf(' ');
+  q.textAlign='center';q.textBaseline='middle';
+  q.font='90px system-ui,sans-serif';q.fillText(t.slice(0,i),128,58);
+  q.font='bold 40px system-ui,sans-serif';q.lineWidth=8;q.lineJoin='round';q.strokeStyle='#fff';q.fillStyle='#111';
+  q.strokeText(t.slice(i+1),128,145);q.fillText(t.slice(i+1),128,145);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));
+  s.position.set(x,y,z);s.scale.set(4.6,3.24,1);g.add(s);
+}
+tag('🐈 Cat house',16.5,5,-2);tag('🍖 BBQ',1,5,-2.5);
+tag('🪔 Pooja',1.2,8,1);tag('🍳 Hob',12.8,5,24.7);tag('💻 Desk',23.5,6,1.5);tag('🏋️ Gym',24.5,4.5,-2);
+tag('🚽 Toilet',12,5,3);tag('🚽 Toilet',14.4,5,18);tag('🧺 Washer/Dryer',18.6,8.5,23);
+tag('🍽️ Dishwasher',16,4.5,28);tag('🧊 Fridge',5.5,8,22.5);tag('🚪 Wardrobe',27.3,8,6.5);
+tag('🚪 Wardrobe',19,8,12);
+// Positioned cleanly over the dining table (z=18.5), well away from TV unit (z=13)
+tag('🍴 Dining',9.0,4.6,18.5);
+
+// Scale floor UVs & tag tall walls for tour mode
+g.children.forEach(o=>{
+  const q=o.geometry&&o.geometry.parameters;if(!q)return;
+  if(o.material===M.floor){
+    const u=o.geometry.attributes.uv;
+    for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*q.width/4,u.getY(i)*q.depth/4);
+  }
+  if(q.height==4&&(o.material===M.wall||o.material===M.accent||o.material===M.glass))
+    o.userData.tall=o.material===M.glass?1.5:2.25;
+});
+
+// Tour-only realism layer (ceilings, cove LED lighting, fluted uppers, fans, curtains, ACs, skyline)
+const ex = new THREE.Group();
+ex.visible = false;
+g.add(ex);
+T = ex;
+const fans = [];
+function C(x,z,w,d,h,mat,y){
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+  o.position.set(x+w/2,y+h/2,z+d/2);
+  ex.add(o);
+  return o;
+}
+// Ceilings, recessed downlights & warm cove lighting strips
+[[0,0,9.5,22],[9.5,0,18.7,22],[0,22,14,7]].forEach(([x,z,w,d])=>{
+  C(x,z,w,d,.15,M.ceilM,9).castShadow=false;
+  for(let a=x+2;a<x+w;a+=4.5)for(let b=z+2;b<z+d;b+=4.5)C(a,b,.5,.5,.04,M.lamp,8.96);
+  // Warm perimeter cove LED glow
+  C(x+.3,z+.3,w-.6,.12,.06,M.cove,8.90).castShadow=false;
+  C(x+.3,z+d-.42,w-.6,.12,.06,M.cove,8.90).castShadow=false;
+  C(x+.3,z+.3,.12,d-.6,.06,M.cove,8.90).castShadow=false;
+  C(x+w-.42,z+.3,.12,d-.6,.06,M.cove,8.90).castShadow=false;
+});
+[[0,-.1,28.4],[0,8,9.5]].forEach(([x,z,w])=>B(x,z,w,.2,3,'wall',6));
+B(28.3,11,.25,10.6,3,'wall',6);
+
+// Split AC units
+[[.02,11],[.02,3.4],[14.45,2],[16.75,16.5]].forEach(([x,z])=>{
+  B(x,z,.7,3,1,'ac',7);
+  B(x+.7,z+.15,.04,2.7,.15,'frame',7.15);
+});
+
+// Ceiling fans
+[[5,15],[5,4],[20,5],[23,16]].forEach(([x,z])=>{
+  const f=new THREE.Group();f.position.set(x,8.2,z);ex.add(f);T=f;
+  B(-.35,-.35,.7,.7,.25,'steel');B(-.05,-.05,.1,.1,.8,'steel',.2);
+  for(let k=0;k<3;k++){
+    const a=new THREE.Group();a.rotation.y=k*2.094;f.add(a);T=a;
+    B(.35,-.22,2,.44,.06,'wood',.05);
+  }
+  T=ex;fans.push(f);
+});
+
+// Pleated curtains
+[[.1,.1],[8.7,.1],[14.6,.1],[27.4,.1]].forEach(([x,z])=>{
+  for(let k=0;k<4;k++)B(x+k*.2,z+.25+(k%2)*.12,.22,.15,6.3,'soft');
+});
+
+// Kitchen fluted walnut uppers, under-cabinet LED strip & chimney
+B(11.8,22.2,1.1,4.8,2.4,'flutedWood',5.6);
+B(6.8,28,5,1,2.4,'flutedWood',5.6);
+C(11.85,22.3,.1,4.6,.06,M.cove,5.55).castShadow=false;
+C(6.9,28.1,4.8,.1,.06,M.cove,5.55).castShadow=false;
+B(12.2,23.6,1.6,2.2,.5,'steel',5.2);
+B(12.9,24.4,.6,.6,3,'steel',5.7);
+
+// Dining pendant, wall art & mirrors
+B(8.9,17.9,.1,.1,2.6,'frame',6.4);
+B(8.4,17.4,1.1,1.1,.5,'brass',5.9);
+C(8.65,17.65,.6,.6,.05,M.lamp,5.87);
+B(9.4,12,.1,2.6,2,'frame',4.2);
+B(9.38,12.15,.04,2.3,1.7,'accent',4.35);
+B(20,10.5,2.8,.08,2,'frame',4.6);
+B(20.15,10.45,2.5,.05,1.7,'soft',4.75);
+C(10.05,2.7,.08,1.2,2.4,M.mir,3.4);
+C(12.45,16.5,.08,1.2,2.4,M.mir,3.4);
+B(12.2,.15,1.2,.6,1.6,'white',6.5);
+B(13,21,1.2,.6,1.6,'white',6.5);
+B(0,24.3,.12,2.7,6.8,'wood');
+B(.12,26.4,.1,.15,.8,'brass',3.2);
+
+// Balcony roofs & outer mullions
+[[0,-3.5,10,3.5],[14.4,-3.5,14.2,3.5],[28.6,11,3,11]].forEach(([x,z,w,d])=>{C(x,z,w,d,.15,M.ceilM,9).castShadow=false});
+[[0,-3.45,10,.2],[14.4,-3.45,14.2,.2],[31.3,11,.2,11]].forEach(a=>B(...a,3,'wall',6));
+[[-.2,-3.5,.2,3.5],[10,-3.5,.2,3.5],[14.2,-3.5,.2,3.5],[28.6,-3.5,.2,3.5],[28.6,10.8,3,.2],[28.6,22,3,.2]].forEach(a=>B(...a,9,'wall'));
+
+// Distant Mumbai skyline silhouettes outside balconies
+[[-18,-36,12,8,34],[-4,-42,10,9,46],[10,-38,14,10,28],[28,-40,12,9,42],[44,-34,11,8,30],[52,6,10,14,36],[54,24,9,12,26]].forEach(([x,z,w,d,h],idx)=>{
+  C(x,z,w,d,h,idx%2?M.skyline:M.skylineDark,-18).castShadow=false;
+});
+
+T = g;
+const pl = new THREE.PointLight(0xffe4b8, 0, 38, 1.3);
+pl.shadow.mapSize.set(512,512);
+pl.shadow.bias = -0.004;
+sc.add(pl);
+
+let th=-0.5, ph=0.75, zm=1, on=false, tod='day', speed=1;
+const TOD = {
+  day:    {bg:'#cfe2ee', hemi:0.75, sun:0.45, sunCol:0xffffff, pl:0.55, ceil:'#55534e', sky:'#98aebc'},
+  golden: {bg:'#f0cfb0', hemi:0.65, sun:0.72, sunCol:0xffba73, pl:0.85, ceil:'#6e5842', sky:'#b58d78'},
+  night:  {bg:'#182436', hemi:0.30, sun:0.15, sunCol:0x6e8ab8, pl:1.45, ceil:'#2d2a24', sky:'#2a374a'}
+};
+
+function applyTOD(modeName){
+  tod = modeName;
+  const t = TOD[tod];
+  hemi.intensity = t.hemi;
+  sun.intensity = t.sun;
+  sun.color.set(t.sunCol);
+  M.ceilM.emissive.set(t.ceil);
+  M.skyline.color.set(t.sky);
+  if (on) {
+    sc.background = new THREE.Color(t.bg);
+    pl.intensity = t.pl;
+  } else {
+    sc.background = null;
+    pl.intensity = 0;
+  }
+  el('tod').value = tod;
+  el('todTour').value = tod;
+  draw();
+}
+
+function tex(k,col){
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const q=c.getContext('2d');q.fillStyle=col;q.fillRect(0,0,256,256);
+  q.strokeStyle='rgba(60,40,20,.30)';q.lineWidth=2;
+  const line=(a,b,x,y)=>{q.beginPath();q.moveTo(a,b);q.lineTo(x,y);q.stroke()};
+  if(k=='plank')for(let i=0;i<8;i++){line(0,i*32,256,i*32);line((i*97)%256,i*32,(i*97)%256,i*32+32)}
+  if(k=='herringbone')for(let x=0;x<256;x+=64)for(let y=-64;y<256;y+=22){line(x,y,x+32,y+32);line(x+32,y+32,x+64,y);line(x+32,0,x+32,256);line(x,0,x,256)}
+  if(k=='tile'||k=='terracotta'){const n=k=='tile'?128:64;q.lineWidth=k=='tile'?2:4;q.strokeStyle=k=='tile'?'rgba(0,0,0,.18)':'rgba(255,240,220,.75)';for(let i=0;i<=256;i+=n){line(i,0,i,256);line(0,i,256,i)}}
+  if(k=='marble'){q.strokeStyle='rgba(90,90,100,.42)';for(let i=0;i<6;i++){q.beginPath();q.moveTo(0,i*50);q.bezierCurveTo(80,i*50+70,160,i*50-50,256,i*50);q.stroke()}}
+  if(k=='concrete')for(let i=0;i<1800;i++){q.fillStyle=i%2?'rgba(0,0,0,.07)':'rgba(255,255,255,.09)';q.fillRect((i*73)%256,(i*151+i*i)%256,3,3)}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+}
+
+let cur;
+const el = id => document.getElementById(id);
+
+function draw(){
+  if(on || !cv.clientWidth) return;
+  const w = cv.clientWidth, h = Math.round(w<600 ? w*1.2 : w*0.68);
+  R.setPixelRatio(devicePixelRatio);
+  R.setSize(w, h, false);
+  cv.style.height = h+'px';
+  cam.aspect = w/h;
+  cam.updateProjectionMatrix();
+  const c = new THREE.Vector3(1.75, 0, -0.25);
+  const dir = new THREE.Vector3(Math.sin(ph)*Math.sin(th), Math.cos(ph), Math.sin(ph)*Math.cos(th));
+  let d = 90;
+  for(let i=0;i<4;i++){
+    cam.position.copy(c).addScaledVector(dir, d);
+    cam.lookAt(c); cam.updateMatrixWorld();
+    let m = 0;
+    for(const x of[-14,17.5])for(const y of[0,6])for(const z of[-16.5,16]){
+      const v = new THREE.Vector3(x,y,z).project(cam);
+      m = Math.max(m, Math.abs(v.x), Math.abs(v.y));
+    }
+    d *= m/0.96;
+  }
+  cam.position.copy(c).addScaledVector(dir, d*zm);
+  cam.lookAt(c);
+  R.render(sc, cam);
+}
+
+function style(n){
+  cur = n;
+  const s = S[n];
+  el('fp').hidden = true;
+  el('v3').hidden = false;
+  for(const k in s.c) M[k].color.set(s.c[k]);
+  if(M.floor.map) M.floor.map.dispose();
+  M.floor.map = tex(s.f, s.c.floor);
+  M.floor.color.set('#ffffff');
+  M.floor.needsUpdate = true;
+  el('note').textContent = s.n;
+  el('sw').innerHTML = Object.entries({floor:'Floor',wall:'Walls',wood:'Wood',soft:'Fabric',accent:'Accent',dark:'Trim'})
+    .map(([k,v])=>`<span><i style="background:${s.c[k]}"></i>${v} ${s.c[k]}</span>`).join('');
+  for(const b of el('tabs').children) b.setAttribute('aria-pressed', b.textContent===n);
+  if(!on) draw();
+}
+
+// Build Tabs
+Object.keys(S).forEach(n=>{
+  const b = document.createElement('button');
+  b.textContent = n;
+  b.onclick = () => style(n);
+  el('tabs').append(b);
+});
+const fb = document.createElement('button');
+fb.textContent = 'Floor plan';
+el('tabs').prepend(fb);
+el('tabs').after(el('fp'));
+fb.onclick = () => {
+  if(on) mode(false);
+  el('fp').hidden = false;
+  el('v3').hidden = true;
+  for(const b of el('tabs').children) b.setAttribute('aria-pressed', b===fb);
+  el('note').textContent = '3BHK layout with new Room 3 at the window end of the living room. The window side faces roughly northeast.';
+};
+
+// Orbit drag
+let p;
+cv.onpointerdown = e => { p = e; cv.setPointerCapture(e.pointerId); };
+cv.onpointerup = cv.onpointercancel = () => p = null;
+cv.onpointermove = e => {
+  if(!p || on) return;
+  th -= (e.clientX - p.clientX)*0.008;
+  ph = Math.min(1.3, Math.max(0.05, ph - (e.clientY - p.clientY)*0.006));
+  p = e;
+  draw();
+};
+el('in').onclick = () => { zm = Math.max(0.45, zm*0.85); draw(); };
+el('out').onclick = () => { zm = Math.min(1.8, zm/0.85); draw(); };
+el('top').onclick = () => { th = 0; ph = 0.05; draw(); };
+el('tod').onchange = e => applyTOD(e.target.value);
+el('todTour').onchange = e => applyTOD(e.target.value);
+addEventListener('resize', draw);
+
+// Enhanced Cinematic Virtual Tour Waypoints
+const W = [
+  ['Entrance',1,25.5,3.4,25.5,8,25,9,23.5,'Main foyer with brass urli shelf opening into kitchen & living'],
+  ['Kitchen',5,26.3,8,26.3,12,24,6,22.5,'Fluted walnut uppers, marble backsplash, cove LEDs & chimney'],
+  ['Utility Area',19.4,28.4,18,28.4,18,23,15,27,'Stacked washer/dryer & dishwasher behind fluted glass sliding door'],
+  ['Dining Area',3.5,14.5,3.8,16.5,9.5,18.2,8.5,18.8,'4-seater dining table with upholstered chairs under brass pendant'],
+  ['Living Room',7.5,20.5,6,17,1,12,8,12,'Cozy sofa wall, fluted wood TV unit & glass partition to Room 3'],
+  ['Room 3 & Pooja',8.5,7.4,6,7.4,1,2,5,0,'Convertible 3rd bedroom/study with backlit wall-hung mandir'],
+  ['Barbecue Balcony',9.6,-.6,8,-.6,0,-2.6,3,-3,'Electric grill, lounge chairs & invisible safety grill'],
+  ['Common Toilet',13,14.8,13.3,15.4,15.5,21,12.8,18,'Tiled shower zone, vanity mirror & ventilation'],
+  ['Bedroom 2',17.4,20.8,18,19,27,15,20,11,'Guest/kids bedroom with full-height wardrobe'],
+  ['Sit-out Balcony',30,21.2,30,20,30,14,30.5,11,'Green sit-out nook with armchairs overlooking Mumbai skyline'],
+  ['Master Bedroom',15,8,15.5,3,23,9,25,5,'Queen bed, headboard wall & perimeter cove lighting'],
+  ['Study Desk & Wardrobe',19,1,21,1,24,2,27,8,'Window-side work desk, ergonomic chair & full-height wardrobe'],
+  ['Master Toilet',11,6.6,11.5,6,12.5,.5,10.3,2.5,'Glass shower partition, modern sanitaryware & mirror'],
+  ['Cat House & Gym Balcony',15,-.6,17.5,-.6,25,-2,28,-1.5,'2-cat climbing tree, sheltered house & compact workout bench']
+];
+
+const jumpSel = el('jump');
+W.forEach((w,idx)=>{
+  const opt = document.createElement('option');
+  opt.value = idx;
+  opt.textContent = (idx+1) + '. ' + w[0];
+  jumpSel.append(opt);
+});
+jumpSel.onchange = e => { i = Number(e.target.value); t = 0.25; };
+
+let i=0, t=0, last=0, paused=false;
+const ease = k => k<0.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+
+function mode(v){
+  on = v;
+  ex.visible = v;
+  pl.castShadow = v;
+  g.children.forEach(o=>{
+    if(o.isSprite) o.visible = !v;
+    if(o.userData.tall){
+      o.scale.y = v ? o.userData.tall : 1;
+      o.position.y = v ? 2*o.userData.tall : 2;
+    }
+  });
+  cam.fov = v ? 68 : 35;
+  el('cap').hidden = el('bar').hidden = el('prog').hidden = !v;
+  el('ctl').hidden = v;
+  el('ctl').style.display = v ? 'none' : '';
+  el('fade').style.opacity = 0;
+  cam.updateProjectionMatrix();
+  applyTOD(tod);
+}
+
+function frame(now){
+  if(!on) return;
+  if(el('v3').hidden){ mode(false); return; }
+  const dt = Math.min(0.1, (now-last)/1000);
+  last = now;
+  const dur = 6 / speed;
+  if(!paused) t += dt;
+  if(t > dur){ t = 0; i = (i+1)%W.length; }
+
+  const a = W[i];
+  const k = ease(Math.min(1, Math.max(0, t/dur)));
+  const m = (x,y) => x + (y-x)*k;
+
+  // Subtle natural walking camera sway during tour
+  const bobY = paused ? 0 : Math.sin(t * 2.1) * 0.045;
+  cam.position.set(m(a[1],a[3])-14, 5.2 + bobY, m(a[2],a[4])-13);
+  cam.lookAt(m(a[5],a[7])-14, 3.8, m(a[6],a[8])-13);
+  pl.position.set((cam.position.x + m(a[5],a[7])-14)/2, 8.2, (cam.position.z + m(a[6],a[8])-13)/2);
+  fans.forEach(f => f.rotation.y += dt*3.8);
+
+  const fadeOut = Math.max(0, 1 - t*3.5, (t - (dur - 0.35))*3.5);
+  el('fade').style.opacity = fadeOut;
+  el('prog').firstElementChild.style.width = ((i + t/dur)/W.length * 100).toFixed(1) + '%';
+  jumpSel.value = i;
+  el('cap').innerHTML = `<b>${a[0]}</b><span class="sub">${a[9]}</span><br><span class="sub">${i+1}/${W.length} · ${cur} · ${NAME[S[cur].f]} floor</span>`;
+
+  R.render(sc, cam);
+  requestAnimationFrame(frame);
+}
+
+const go = d => { i = (i + d + W.length) % W.length; t = 0.25; };
+el('tour').onclick = () => {
+  i = 0; t = 0; paused = false;
+  el('pz').textContent = 'Pause';
+  mode(true);
+  last = performance.now();
+  requestAnimationFrame(frame);
+};
+el('nx').onclick = () => go(1);
+el('pv').onclick = () => go(-1);
+el('pz').onclick = () => { paused = !paused; el('pz').textContent = paused ? 'Play' : 'Pause'; };
+el('spd').onclick = () => {
+  speed = speed===1 ? 1.5 : speed===1.5 ? 2 : 1;
+  el('spd').textContent = speed + '×';
+};
+el('ex').onclick = () => mode(false);
+
+style('Scandinavian');
+fb.onclick();
+</script>
+</body>
+</html>
